@@ -18,7 +18,6 @@ services:
   
   rabbitmq:
     image: rabbitmq:3.12-management-alpine
-    container_name: rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: "admin"
       RABBITMQ_DEFAULT_PASS: "rabbitmq"
@@ -27,3 +26,23 @@ services:
         - 15672:15672
     volumes:
       - ./data/rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: rabbitmq-diagnostics check_port_connectivity
+      interval: 1s
+      timeout: 3s
+      retries: 30
+  
+  preprocess:
+    build:
+      dockerfile: ./preprocess/Dockerfile
+      context: ./services/
+      target: builder
+    environment:
+      PYTHONUNBUFFERED: 1
+      PREPROCESS_QUEUE: "preprocess_queue"
+      # TODO change
+      RABBITMQ_USER: "admin"
+      RABBITMQ_PWD: "rabbitmq"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy

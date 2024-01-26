@@ -1,0 +1,84 @@
+import pika
+import os
+import time
+import jsonschema
+import json
+from schemas import PREPROCESSING_JSON_SCHEMA
+
+print(' [x] Preprocessing Service Starting')
+
+connection = pika.BlockingConnection(
+    pika.ConnectionParameters(
+        host='rabbitmq',
+        port=5672,
+        credentials=pika.PlainCredentials(
+            username=os.environ['RABBITMQ_USER'],
+            password=os.environ['RABBITMQ_PWD'],
+        ),
+    )
+)
+channel = connection.channel()
+
+channel.queue_declare(queue=os.environ['PREPROCESS_QUEUE'], durable=True)
+
+print(' [*] Waiting for messages. To exit press CTRL+C')
+
+def parse_json(body: str):
+    try:
+        return json.loads(body)
+    except ValueError:
+        print(f' [err] Preproccessing msg not JSON')
+        return None
+
+def is_req_valid(req: dict):
+    try:
+        jsonschema.validate(req, schema=PREPROCESSING_JSON_SCHEMA)
+        return True
+    except jsonschema.ValidationError as e:
+        print(f' [err] Preproccessing Object Schema Validation Error {e.message}')
+        return False
+
+def preprocess(data: str):
+    print(" [x] Preprocessing data...")
+    time.sleep(1)
+    print(" [x] Preprocessing data done!")
+    return data
+
+def save_data(data):
+    print(" [x] Saving data...")
+    pass
+
+def reject_message(ch, method):
+    print(f' [x] Rejected message #{method.delivery_tag}')
+    ch.basic_reject(
+        delivery_tag=method.delivery_tag,
+        requeue=False,
+    )
+
+def callback(ch, method, properties, body):
+    preprocess_req = parse_json(body.decode())
+    
+    if preprocess is None:
+        reject_message(ch, method)
+        return
+
+    print(f" [x] Received message #{method.delivery_tag} {preprocess_req}")
+    
+    if not is_req_valid(preprocess_req):
+        reject_message(ch, method)
+        return
+    
+    preprocessed = preprocess(preprocess_req['data'])
+    save_data(preprocessed)
+    
+    print(" [x] Done")
+    
+    ch.basic_ack(delivery_tag=method.delivery_tag)
+
+channel.basic_qos(prefetch_count=1) # Used to process one message at time on worker
+channel.basic_consume(
+    queue=os.environ['PREPROCESS_QUEUE'],
+    on_message_callback=callback,
+)
+
+channel.start_consuming()
