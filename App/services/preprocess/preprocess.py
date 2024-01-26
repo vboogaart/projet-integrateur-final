@@ -56,18 +56,19 @@ def reject_message(ch, method):
     )
 
 def callback(ch, method, properties, body):
-    preprocess_req = parse_json(body.decode())
+    decoded = body.decode()
+    print(f" [x] Received message #{method.delivery_tag} {decoded}")
     
-    if preprocess is None:
+    preprocess_req = parse_json(decoded)
+    
+    if preprocess_req is None:
         reject_message(ch, method)
         return
 
-    print(f" [x] Received message #{method.delivery_tag} {preprocess_req}")
-    
     if not is_req_valid(preprocess_req):
         reject_message(ch, method)
         return
-    
+
     preprocessed = preprocess(preprocess_req['data'])
     save_data(preprocessed)
     
