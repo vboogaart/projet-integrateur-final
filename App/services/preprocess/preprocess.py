@@ -9,8 +9,8 @@ print(' [x] Preprocessing Service Starting')
 
 connection = pika.BlockingConnection(
     pika.ConnectionParameters(
-        host='rabbitmq',
-        port=5672,
+        host=os.environ['RABBITMQ_HOST'],
+        port=os.environ['RABBITMQ_PORT'],
         credentials=pika.PlainCredentials(
             username=os.environ['RABBITMQ_USER'],
             password=os.environ['RABBITMQ_PWD'],

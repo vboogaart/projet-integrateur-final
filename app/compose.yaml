@@ -40,6 +40,8 @@ services:
     environment:
       PYTHONUNBUFFERED: 1
       PREPROCESS_QUEUE: "preprocess_queue"
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
       # TODO change
       RABBITMQ_USER: "admin"
       RABBITMQ_PWD: "rabbitmq"
