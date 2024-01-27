@@ -4,8 +4,11 @@ import time
 import jsonschema
 import json
 from schemas import PREPROCESSING_JSON_SCHEMA
+import logger
 
-print(' [x] Preprocessing Service Starting')
+logger = logger.setup_logger(name=__name__)
+
+logger.info('Preprocessing Service Starting')
 
 connection = pika.BlockingConnection(
     pika.ConnectionParameters(
@@ -21,13 +24,13 @@ channel = connection.channel()
 
 channel.queue_declare(queue=os.environ['PREPROCESS_QUEUE'], durable=True)
 
-print(' [*] Waiting for messages. To exit press CTRL+C')
+logger.info('Waiting for messages.')
 
 def parse_json(body: str):
     try:
         return json.loads(body)
     except ValueError:
-        print(f' [err] Preproccessing msg not JSON')
+        logger.error('Preproccessing msg not JSON')
         return None
 
 def is_req_valid(req: dict):
@@ -35,21 +38,21 @@ def is_req_valid(req: dict):
         jsonschema.validate(req, schema=PREPROCESSING_JSON_SCHEMA)
         return True
     except jsonschema.ValidationError as e:
-        print(f' [err] Preproccessing Object Schema Validation Error {e.message}')
+        logger.error(f'Preproccessing Object Schema Validation Error {e.message}')
         return False
 
 def preprocess(data: str):
-    print(" [x] Preprocessing data...")
+    logger.info("Preprocessing data...")
     time.sleep(1)
-    print(" [x] Preprocessing data done!")
+    logger.info("Preprocessing data done!")
     return data
 
 def save_data(data):
-    print(" [x] Saving data...")
+    logger.info("Saving data...")
     pass
 
 def reject_message(ch, method):
-    print(f' [x] Rejected message #{method.delivery_tag}')
+    logger.info(f'Rejected message #{method.delivery_tag}')
     ch.basic_reject(
         delivery_tag=method.delivery_tag,
         requeue=False,
@@ -57,7 +60,7 @@ def reject_message(ch, method):
 
 def callback(ch, method, properties, body):
     decoded = body.decode()
-    print(f" [x] Received message #{method.delivery_tag} {decoded}")
+    logger.info(f"Received message #{method.delivery_tag} {decoded}")
     
     preprocess_req = parse_json(decoded)
     
@@ -72,7 +75,7 @@ def callback(ch, method, properties, body):
     preprocessed = preprocess(preprocess_req['data'])
     save_data(preprocessed)
     
-    print(" [x] Done")
+    logger.info(f'Preprocess done for msg #{method.delivery_tag}')
     
     ch.basic_ack(delivery_tag=method.delivery_tag)
 

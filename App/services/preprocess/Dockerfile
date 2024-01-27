@@ -8,7 +8,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 
 COPY ./preprocess/*.py .
 RUN ls ..
-COPY ./schemas.py .
+COPY ./*.py .
 
 CMD ["python3", "preprocess.py"]
 
