@@ -79,4 +79,4 @@ services:
       - mongo
     ports:
       - "9093:9093"
-    command: ["python", "/src/database_write_api/read_api.py 9093"]
+    command: ["python", "/src/database_read_api/read_api.py 9093"]
