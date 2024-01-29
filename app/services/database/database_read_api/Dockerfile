@@ -2,15 +2,15 @@
 FROM --platform=$BUILDPLATFORM python:3.10-alpine AS builder
 
 WORKDIR /src
-COPY ./preprocess/requirements.txt /src
+COPY ./requirements.txt /src
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip3 install -r requirements.txt
 
-COPY ./database/database_write_api/*.py .
+COPY ./*.py .
 RUN ls ..
 COPY ./*.py .
 
-CMD ["python3", "write_api.py"]
+CMD ["python3", "read_api.py"]
 
 FROM builder as dev-envs
 
@@ -19,4 +19,4 @@ apk update
 apk add git
 EOF
 
-CMD ["python3", "write_api.py", "9093"]
+CMD ["python3", "read_api.py", "9093"]
