@@ -6,3 +6,13 @@ PREPROCESSING_JSON_SCHEMA = {
     'required': ['data'],
     "additionalProperties": False,
 }
+
+USER_LOGIN_JSON_SCHEMA = {
+    'type': 'object',
+    'properties': {
+        'username': { 'type': 'string' },
+        'password': { 'type': 'string' },
+    },
+    'required': ['username', 'password'],   
+    "additionalProperties": False,
+}

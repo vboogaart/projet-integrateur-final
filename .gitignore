@@ -2,3 +2,4 @@
 .ipynb_checkpoints
 alldata_1_for_kaggle.csv
 App/data
+app/.env
