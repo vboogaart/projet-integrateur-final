@@ -2,13 +2,15 @@
 FROM --platform=$BUILDPLATFORM python:3.10-alpine AS builder
 
 WORKDIR /src
-COPY requirements.txt /src
+COPY /authentication/requirements.txt /src
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip3 install -r requirements.txt
 
-COPY . .
+COPY ./authentication/*.py .
+RUN ls ..
+COPY ./*.py .
 
-CMD ["python3", "server.py"]
+CMD ["python3", "auth_service.py"]
 
 FROM builder as dev-envs
 
@@ -25,4 +27,4 @@ EOF
 # install Docker tools (cli, buildx, compose)
 COPY --from=gloursdocker/docker / /
 
-CMD ["python3", "server.py"]
+CMD ["python3", "auth_service.py"]
