@@ -6,6 +6,10 @@ app = Flask(__name__)
 def insert_notes():
     return 'Insert notes'
 
+@app.route('/comment', methods=['POST'])
+def insert_comment():
+    return 'Insert comment'
+
 @app.route('/report', methods=['GET'])
 def download_final_report():
     return 'Download final report'
