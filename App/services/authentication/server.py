@@ -18,7 +18,7 @@ def insert_notes():
     return 'Insert notes'
 
 @app.route('/comment', methods=['POST'])
-@check_access(Role.BRAININNOV)
+@check_access(Role.HEALTHAGENT)
 def insert_comment():
     return 'Insert comment'
 
