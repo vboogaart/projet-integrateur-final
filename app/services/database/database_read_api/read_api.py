@@ -1,15 +1,13 @@
 from flask import Flask, request, jsonify, abort
-from database_write_api.save_report import save_report_wrapper
-from database_read_api.get_data import get_data_wrapper
+from get_report import get_report_wrapper
+from get_data import get_data_wrapper
 import sys
-
-import logger
+import logging
 
 app = Flask(__name__)
 
-logger = logger.setup_logger(name=__name__)
 
-logger.info('Preprocessing Service Starting')
+logging.info('Preprocessing Service Starting')
 
 """
 Athenticates the request before processing it.
@@ -44,7 +42,7 @@ def save_data_request() -> None:
     if not authenticate(incoming_request_data): 
         abort(401, description={"error": "Authentication failed", "message": "Authentification failed"})
      
-    logger.info('Processing request to save processed data')
+    logging.info('Processing request to save processed data')
     result = get_data_wrapper(incoming_request_data)
 
     if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
@@ -66,8 +64,8 @@ def save_report_request() -> None:
     if not authenticate(incoming_request_data): 
         abort(401, description={"error": "Authentication failed", "message": "Authentification failed"})
     
-    logger.info('Processing request to save report')
-    result = save_report_wrapper(incoming_request_data)
+    logging.info('Processing request to save report')
+    result = get_report_wrapper(incoming_request_data)
 
     if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
     return jsonify({"message": result[1]})
@@ -86,8 +84,8 @@ Returns:
 def authentification_request() -> None:
     incoming_request_data = request.args
     
-    logger.info('Processing request to save report')
-    result = save_report_wrapper(incoming_request_data)
+    logging.info('Processing request to authenticate')
+    result = get_report_wrapper(incoming_request_data)
 
     if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
     return jsonify({"message": result[1]})

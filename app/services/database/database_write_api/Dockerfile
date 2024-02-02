@@ -1,22 +1,12 @@
 # syntax=docker/dockerfile:1.4
 FROM --platform=$BUILDPLATFORM python:3.10-alpine AS builder
+RUN ls -a
+RUN pip install --no-cache-dir flask
+RUN pip install --no-cache-dir pymongo
+RUN pip install --no-cache-dir debugpy
 
-WORKDIR /src
-COPY ./requirements.txt /src
-RUN --mount=type=cache,target=/root/.cache/pip \
-    pip3 install -r requirements.txt
+COPY . .
 
-COPY ./*.py .
-RUN ls ..
-COPY ./*.py .
-
-CMD ["python3", "write_api.py"]
-
-FROM builder as dev-envs
-
-RUN <<EOF
-apk update
-apk add git
-EOF
-
-CMD ["python3", "write_api.py", "9092"]
+# Install additional dependencies for development (if needed)
+RUN apk update && \
+    apk add git

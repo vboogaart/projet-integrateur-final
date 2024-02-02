@@ -34,8 +34,8 @@ services:
   
   preprocess:
     build:
-      dockerfile: ./preprocess/Dockerfile
       context: ./services/
+      dockerfile: ./preprocess/Dockerfile
       target: builder
     environment:
       PYTHONUNBUFFERED: 1
@@ -51,34 +51,35 @@ services:
   
   database_write_api:
     build:
-      context: ./services/database/database_write_api
+      context: ./
+      dockerfile: services/database/database_write_api/Dockerfile
       target: builder
     stop_signal: SIGINT
     environment:
-      FLASK_SERVER_PORT: 9092
+      FLASK_PORT: 9095
+      FLASK_DEBUG: 1
       DATABASE_ENDPOINT: mongodb+srv://admin:admin@cluster0.41hvs.mongodb.net/?retryWrites=true&w=majority"
       DATABASE_NAME: LOG89xx-21
-    volumes:
-      - ./services/database/database_write_api:/src/database_write_api
     depends_on:
       - mongo
     ports:
-      - "9092:9092"
-    command: ["python", "/src/database_write_api/write_api.py 9092"]
-  
+      - "9095:9095"
+      - "5691:5691"  
+    command: ["python", "/services/database/database_write_api/write_api.py"]
   database_read_api:
     build:
-      context: ./services/database/database_read_api
+      context: ./
+      dockerfile: ./services/database/database_read_api/Dockerfile
       target: builder
     stop_signal: SIGINT
     environment:
-      FLASK_SERVER_PORT: 9093
-      DATABASE_ENDPOINT: mongodb+srv://admin:admin@cluster0.41hvs.mongodb.net/?retryWrites=true&w=majority"
+      FLASK_PORT: 9093
+      FLASK_DEBUG: 1
+      DATABASE_ENDPOINT: "mongodb+srv://admin:admin@cluster0.41hvs.mongodb.net/?retryWrites=true&w=majority"
       DATABASE_NAME: LOG89xx-21
-    volumes:
-      - ./services/database/database_read_api:/src/database_read_api
     depends_on:
       - mongo
     ports:
       - "9093:9093"
-    command: ["python", "/src/database_read_api/read_api.py 9093"]
+      - "5680:5680"
+    command: ["python", "/services/database/database_read_api/read_api.py"]

@@ -27,7 +27,7 @@ def save_data_wrapper(request_data: dict, db: Database = None) -> dict:
         client = MongoClient(os.environ["DATABASE_ENDPOINT"])
         db = client[os.environ["DATABASE_NAME"]]
     
-    return process_request(request_data)
+    return process_request(request_data, db)
 
 """
 Process a save report request.
@@ -45,9 +45,9 @@ Example:
     >>> print(result)
     [201, "Report has been saved"]
 """
-def process_request(request_data : dict) -> list:
+def process_request(request_data : dict, db: Database) -> list:
     if not validate_request(request_data): return [400, "Save data request is not well formatted"]
-    execute_request(request_data)
+    execute_request(request_data, db)
     return [201, "data has been saved"]
 
 """

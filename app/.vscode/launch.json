@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Docker: Attach to Remote Docker",
+            "type": "python",
+            "preLaunchTask":"docker-compose: build" ,
+            "request": "attach",
+            "port": 5691,
+            "host": "localhost",
+            "pathMappings": [
+                {
+                    "localRoot": "${workspaceFolder}",
+                    "remoteRoot": "/src"
+                }
+            ]
+        }
+    ]
+}

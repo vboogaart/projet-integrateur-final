@@ -21,7 +21,7 @@ Example:
     >>> print(result)
     [200, [list of MongoDB documents in JSON]]
 """
-def get_data_wrapper(request_data: dict, db: Database = None) -> dict:
+def get_report_wrapper(request_data: dict, db: Database = None) -> dict:
     if not db:
         client = MongoClient(os.environ["DATABASE_ENDPOINT"])
         db = client[os.environ["DATABASE_NAME"]]

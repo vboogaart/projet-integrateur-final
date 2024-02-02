@@ -1,15 +1,11 @@
+import os
 from flask import Flask, request, jsonify, abort
-from database_write_api.save_report import save_report_wrapper
-from database_write_api.save_treated_data import save_data_wrapper
-import sys
-
-import logger
+from save_report import save_report_wrapper
+from save_treated_data import save_data_wrapper
+from ..logger import  setup_logger
 
 app = Flask(__name__)
-
-logger = logger.setup_logger(name=__name__)
-
-logger.info('Preprocessing Service Starting')
+logger = setup_logger(name=__name__)
 
 """
 Athenticates the request before processing it.
@@ -74,9 +70,9 @@ def save_report_request() -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python script.py <port>")
-        sys.exit(1)
+    logger = setup_logger(name=__name__)
+    logger.info(os.environ["FLASK_PORT"])
+    logger.info(os.environ["FLASK_DEBUG"])
+    logger.info(os.environ["DATABASE_ENDPOINT"])
 
-    port = int(sys.argv[1])
-    app.run(host="0.0.0.0",port=port,debug=True)
+    app.run(host="0.0.0.0",port=9095, debug=1)
