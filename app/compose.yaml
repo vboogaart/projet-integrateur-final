@@ -78,6 +78,24 @@ services:
     environment:
       PYTHONUNBUFFERED: 1
       PREPROCESS_QUEUE: "preprocess_queue"
+      INFERENCE_QUEUE: "inference_queue"
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      # TODO change
+      RABBITMQ_USER: "admin"
+      RABBITMQ_PWD: "rabbitmq"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+  
+  inference:
+    build:
+      dockerfile: ./inference/Dockerfile
+      context: ./services/
+      target: builder
+    environment:
+      PYTHONUNBUFFERED: 1
+      INFERENCE_QUEUE: "inference_queue"
       RABBITMQ_HOST: rabbitmq
       RABBITMQ_PORT: 5672
       # TODO change

@@ -7,6 +7,8 @@ PREPROCESSING_JSON_SCHEMA = {
     "additionalProperties": False,
 }
 
+INFERENCE_JSON_SCHEMA = PREPROCESSING_JSON_SCHEMA
+
 USER_LOGIN_JSON_SCHEMA = {
     'type': 'object',
     'properties': {

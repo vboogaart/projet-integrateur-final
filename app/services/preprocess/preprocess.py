@@ -4,11 +4,11 @@ import time
 import jsonschema
 import json
 from schemas import PREPROCESSING_JSON_SCHEMA
-import logger
+from logger import setup_logger
 
-logger = logger.setup_logger(name=__name__)
+LOGGER = setup_logger(name=__name__)
 
-logger.info('Preprocessing Service Starting')
+LOGGER.info('Preprocessing Service Starting')
 
 connection = pika.BlockingConnection(
     pika.ConnectionParameters(
@@ -24,13 +24,13 @@ channel = connection.channel()
 
 channel.queue_declare(queue=os.environ['PREPROCESS_QUEUE'], durable=True)
 
-logger.info('Waiting for messages.')
+LOGGER.info('Waiting for messages.')
 
 def parse_json(body: str):
     try:
         return json.loads(body)
     except ValueError:
-        logger.error('Preproccessing msg not JSON')
+        LOGGER.error('Preproccessing msg not JSON')
         return None
 
 def is_req_valid(req: dict):
@@ -38,21 +38,37 @@ def is_req_valid(req: dict):
         jsonschema.validate(req, schema=PREPROCESSING_JSON_SCHEMA)
         return True
     except jsonschema.ValidationError as e:
-        logger.error(f'Preproccessing Object Schema Validation Error {e.message}')
+        LOGGER.error(f'Preproccessing Object Schema Validation Error {e.message}')
         return False
 
 def preprocess(data: str):
-    logger.info("Preprocessing data...")
-    time.sleep(1)
-    logger.info("Preprocessing data done!")
+    LOGGER.info("Preprocessing data...")
+    time.sleep(0.6)
+    LOGGER.info("Preprocessing data done!")
     return data
 
 def save_data(data):
-    logger.info("Saving data...")
+    LOGGER.info("Saving data...")
     pass
 
+def send_to_inference_queue(channel, data: str, tag):
+    body = json.dumps({
+        'data': data
+    })
+
+    channel.basic_publish(
+        exchange='',
+        routing_key=os.environ['INFERENCE_QUEUE'],
+        body=body,
+        properties=pika.BasicProperties(
+            delivery_mode=2, # make message persistent
+        )
+    )
+
+    LOGGER.info(f'Message #{tag} sent to inference queue')
+
 def reject_message(ch, method):
-    logger.info(f'Rejected message #{method.delivery_tag}')
+    LOGGER.info(f'Rejected message #{method.delivery_tag}')
     ch.basic_reject(
         delivery_tag=method.delivery_tag,
         requeue=False,
@@ -60,7 +76,7 @@ def reject_message(ch, method):
 
 def callback(ch, method, properties, body):
     decoded = body.decode()
-    logger.info(f"Received message #{method.delivery_tag} {decoded}")
+    LOGGER.info(f"Received message #{method.delivery_tag} {decoded}")
     
     preprocess_req = parse_json(decoded)
     
@@ -73,9 +89,16 @@ def callback(ch, method, properties, body):
         return
 
     preprocessed = preprocess(preprocess_req['data'])
+
     save_data(preprocessed)
+
+    send_to_inference_queue(
+        channel=channel,
+        data=preprocessed, 
+        tag=method.delivery_tag
+    )
     
-    logger.info(f'Preprocess done for msg #{method.delivery_tag}')
+    LOGGER.info(f'Preprocess done for msg #{method.delivery_tag}')
     
     ch.basic_ack(delivery_tag=method.delivery_tag)
 
