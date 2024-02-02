@@ -10,7 +10,7 @@ COPY ./authentication/*.py .
 RUN ls ..
 COPY ./*.py .
 
-CMD ["python3", "auth_service.py"]
+CMD ["python3", "server.py", "auth_service.py"]
 
 FROM builder as dev-envs
 
@@ -27,4 +27,4 @@ EOF
 # install Docker tools (cli, buildx, compose)
 COPY --from=gloursdocker/docker / /
 
-CMD ["python3", "auth_service.py"]
+CMD ["python3", "server.py", "auth_service.py"]

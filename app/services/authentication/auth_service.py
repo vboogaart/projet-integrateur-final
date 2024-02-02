@@ -50,20 +50,20 @@ def load_user_from_request(request):
         LOGGER.error(f'Login Manager Error : {e}')
         return None
     
-@app.route('/login', methods=['POST'])
-def login():
-    if not is_req_valid(request.json):
-        return 'Please provide a valid request', status.HTTP_400_BAD_REQUEST
+# @app.route('/login', methods=['POST'])
+# def login():
+#     if not is_req_valid(request.json):
+#         return 'Please provide a valid request', status.HTTP_400_BAD_REQUEST
     
-    user = validate_user(request.json["username"], request.json["password"])
-    if not user:
-        return 'User not found', status.HTTP_404_NOT_FOUND
+#     user = validate_user(request.json["username"], request.json["password"])
+#     if not user:
+#         return 'User not found', status.HTTP_404_NOT_FOUND
     
-    auth_token = encode_auth_token(str(user["_id"]))
-    if not auth_token:
-        return 'Error generating auth token', status.HTTP_500_INTERNAL_SERVER_ERROR
+#     auth_token = encode_auth_token(str(user["_id"]))
+#     if not auth_token:
+#         return 'Error generating auth token', status.HTTP_500_INTERNAL_SERVER_ERROR
     
-    return auth_token, status.HTTP_200_OK
+    # return auth_token, status.HTTP_200_OK
 
 # Should go in API GATEWAY
 @app.route('/preprocess', methods=['POST'], endpoint='preprocess_post')
@@ -139,5 +139,5 @@ def decode_auth_token(auth_token: str):
     
 if __name__ == "__main__":
     port = int(os.environ.get('AUTH_SERVER_PORT', 8080))
-    app.run(host='0.0.0.0', port=port, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=True)
 
