@@ -2,8 +2,11 @@ from pymongo import MongoClient
 from pymongo.database import Database
 import os
 import uuid
+import jsonschema
+from schemas import TREATED_DATA_JSON_SCHEMA
+from logger  import setup_logger
 
-
+logger = setup_logger(__name__)
 
 """
 Process a save report request.
@@ -64,12 +67,12 @@ Example:
     True
 """
 def validate_request(request_data: dict) -> bool:
-    if not request_data.get("labels"): return False
-    if not request_data.get("text"): return False
-    if request_data.get("id") and not isinstance(request_data["id"], str): return False
-    if not isinstance(request_data['labels'], dict): return False
-    if not isinstance(request_data['text'], str): return False
-    return True
+    try:
+        jsonschema.validate(request_data, schema=TREATED_DATA_JSON_SCHEMA)
+        return True
+    except Exception as e:
+          logger.error(e)
+          return False
 
 """
 Executes the report saving operation.

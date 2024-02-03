@@ -18,3 +18,42 @@ USER_LOGIN_JSON_SCHEMA = {
     'required': ['username', 'password'],   
     "additionalProperties": False,
 }
+
+TREATED_DATA_JSON_SCHEMA = {
+    'type': 'object',
+    'properties': {
+        'id': { 'type': 'string' },
+        'labels': {
+            'type': 'object',
+            'properties': {
+                'factor1': { "type": "number" }, 
+                'factor2': { "type": "number" },
+            },
+            'required': [],  
+            "additionalProperties": True,  
+        },
+        'text': { 'type': 'string' }
+    },
+    'required': ['labels', 'text'],   
+    "additionalProperties": False,
+}
+
+REPORT_JSON_SCHEMA = {
+    'type': 'object',
+    'properties': {
+        'id': { 'type': 'string' },
+        'prediction': { "type": "number" },
+        'has_feedback': { 'type': 'object'},
+        'feedback': { 'type': 'string' },
+        'prediction_factors': {
+            'type': 'object',
+            'properties': {
+                'factor1': { "type": "number" }, 
+                'factor2': { "type": "number" },
+            },
+            "additionalProperties": True,  
+        }
+    },
+    'required': ['prediction', 'prediction_factors'],   
+    "additionalProperties": False,
+}
