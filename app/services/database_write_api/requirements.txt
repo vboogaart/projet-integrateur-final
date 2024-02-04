@@ -1,0 +1,4 @@
+flask
+pymongo
+debugpy
+jsonschema==4.21.1
