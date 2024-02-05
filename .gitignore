@@ -3,4 +3,6 @@
 alldata_1_for_kaggle.csv
 app/data/*
 app/.env
+*.pt
+app/services/inference/model
 *.pyc

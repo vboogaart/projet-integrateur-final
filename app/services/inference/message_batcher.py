@@ -4,6 +4,17 @@ from logger import setup_logger
 LOGGER = setup_logger(name=__name__)
 
 class MessageBatcher:
+    """
+    Batches messages and executes batch operations.
+
+    Args:
+        channel: The channel for communication.
+        connection: The connection for communication.
+        on_batch_callback: The callback function to be executed on each batch.
+        batch_size (int): The maximum size of each batch.
+        batch_timeout (int, optional): The timeout for each batch in milliseconds. Defaults to 1000.
+    """
+
     batch = []
     timeout: Timer = None
     batch_lock = Lock()
@@ -16,6 +27,13 @@ class MessageBatcher:
         self.batch_timeout = batch_timeout
 
     def add(self, message: dict, delivery_tag):
+        """
+        Adds a message to the batch.
+
+        Args:
+            message (dict): The message to be added to the batch.
+            delivery_tag: The delivery tag of the message.
+        """
         self.batch_lock.acquire()
         
         if self.timeout is not None:
@@ -40,14 +58,31 @@ class MessageBatcher:
         self.timeout.start()
     
     def _add_to_batch(self, message: dict, delivery_tag):
+        """
+        Adds a message to the batch.
+
+        Args:
+            message (dict): The message to be added to the batch.
+            delivery_tag: The delivery tag of the message.
+        """
         LOGGER.debug(f'Add message #{delivery_tag} to batch')
         self.batch.append(message)
     
     def _reset_batch(self):
+        """
+        Resets the batch.
+        """
         self.batch = []
         self.timeout = None
 
     def finish_batch(self, batch, last_message):
+        """
+        Finishes the batch and executes the callback function.
+
+        Args:
+            batch: The batch of messages.
+            last_message: The delivery tag of the last message in the batch.
+        """
         self.batch_lock.acquire()
         
         if len(self.batch) == 0:
