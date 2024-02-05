@@ -121,6 +121,23 @@ services:
       ports:
         - "9093:9093"
         - "5680:5680"
+    #  file_converter:
+    #   build:
+    #     dockerfile: ./file_converter/Dockerfile
+    #     context: ./services/
+    #     target: builder
+    #   stop_signal: SIGINT
+    #   environment:
+    #      PYTHONUNBUFFERED: 1
+    #      INFERENCE_QUEUE: "file_conversion_queue"
+    #      RABBITMQ_HOST: rabbitmq
+    #      RABBITMQ_PORT: 5672
+    #      # TODO change
+    #      RABBITMQ_USER: "admin"
+    #      RABBITMQ_PWD: "rabbitmq"
+    #   ports:
+    #     - "9093:9093"
+    #     - "5680:5680"
 
 
 volumes:

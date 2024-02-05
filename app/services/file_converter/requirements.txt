@@ -2,3 +2,7 @@ pypdf
 simplify-docx
 requests
 python-docx
+pytesseract
+Pillow
+opencv-python
+pdf2image

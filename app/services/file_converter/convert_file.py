@@ -5,6 +5,7 @@ import uuid
 import docx
 import requests
 import os
+from convert_image import convert_image_pdf
 def convert_file(base64_file_str : str, extension: str) -> dict:
     path : str = save_file(base64_file_str, extension)
     if extension == "docx": data = convert_docx(path)
@@ -24,6 +25,7 @@ def convert_docx(path: str) -> dict:
 def convert_pdf(path: str) -> PdfReader:
     reader = PdfReader(path)
     text = extract_pdf_words(reader)
+    if not text: text = convert_image_pdf(path)
     data = format_data(text, {})
     save_data(data)
     return data
