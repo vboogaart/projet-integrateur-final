@@ -70,7 +70,7 @@ services:
          INFERENCE_QUEUE: "inference_queue"
          RABBITMQ_HOST: rabbitmq
          RABBITMQ_PORT: 5672
-          TODO change
+         # TODO change
          RABBITMQ_USER: "admin"
          RABBITMQ_PWD: "rabbitmq"
        depends_on:
@@ -87,7 +87,7 @@ services:
          INFERENCE_QUEUE: "inference_queue"
          RABBITMQ_HOST: rabbitmq
          RABBITMQ_PORT: 5672
-          TODO change
+         # TODO change
          RABBITMQ_USER: "admin"
          RABBITMQ_PWD: "rabbitmq"
        depends_on:
