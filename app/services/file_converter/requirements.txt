@@ -1,0 +1,4 @@
+pypdf
+simplify-docx
+requests
+python-docx

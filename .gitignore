@@ -3,4 +3,5 @@
 alldata_1_for_kaggle.csv
 app/data/*
 app/.env
+data
 *.pyc
