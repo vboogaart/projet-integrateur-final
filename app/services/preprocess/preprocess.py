@@ -48,9 +48,6 @@ def preprocess(data: dict):
     LOGGER.info("Preprocessing data done!")
     return data
 
-def save_data(data):
-    LOGGER.info("Saving data...")
-    pass
 
 def send_to_inference_queue(channel, data: str, tag):
     body = json.dumps({
@@ -90,8 +87,6 @@ def callback(ch, method, properties, body):
         return
 
     preprocessed = preprocess(preprocess_req['data'])
-
-    save_data(preprocessed)
 
     send_to_inference_queue(
         channel=channel,
