@@ -24,25 +24,6 @@ TREATED_DATA_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
         'id': { 'type': 'string' },
-        'labels': {
-            'type': 'object',
-            'properties': {
-                'factor1': { "type": "number" }, 
-                'factor2': { "type": "number" },
-            },
-            'required': [],  
-            "additionalProperties": True,  
-        },
-        'text': { 'type': 'string' }
-    },
-    'required': ['labels', 'text'],   
-    "additionalProperties": False,
-}
-
-REPORT_JSON_SCHEMA = {
-    'type': 'object',
-    'properties': {
-        'id': { 'type': 'string' },
         'prediction': { "type": "number" },
         'has_feedback': { 'type': 'object'},
         'feedback': { 'type': 'string' },
@@ -59,12 +40,50 @@ REPORT_JSON_SCHEMA = {
     "additionalProperties": False,
 }
 
-FILE_CONVERSION_SCHEMA = {
+REPORT_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
-        'extension': { 'type': 'string' },
-        'path': { "type": "string" },
+        'id': { 'type': 'string' },
+        'results': {
+            'type': 'object',
+            'properties': {
+                'prediction': {
+                    'type': 'array',
+                    'items': { 
+                        'type': 'object',
+                        'properties': {
+                            'label': { 'type': 'string' },
+                            'score': { 'type': 'number' },
+                        },
+                        'required': ['label', 'score'],
+                        'additionalProperties': False,   
+                    },
+                },
+                'attributions': {
+                    'type': 'array',
+                    'items': {
+                        'type': 'object',
+                        'properties': {
+                            'token': { 'type': 'string' },
+                            'attribution': { 'type': 'number' }
+                        },
+                        'required': ['token', 'attribution'],
+                        'additionalProperties': False,  
+                    }
+                },
+                'attributionsError': { 'type': 'number' },
+                'attributionsAlgo': { 'type': 'string' },
+            },
+            "additionalProperties": False,
+            'required': [
+                'prediction',
+                'attributions',
+                'attributionsError',
+                'attributionsAlgo'
+            ],
+        },
+        'text': { 'type': 'string' }
     },
-    'required': ['extension', 'path'],   
-    "additionalProperties": False
+    'required': ['results', 'text'],   
+    "additionalProperties": False,
 }

@@ -1,0 +1,1037 @@
+{
+    "TYPE": "document",
+    "VALUE": [
+        {
+            "TYPE": "body",
+            "VALUE": [
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Sp\u00e9cification du contexte"
+                        }
+                    ]
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Dans le document de vision de l'emphase a \u00e9t\u00e9 mis sur l'utilisation de deep learning Pourquoi?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quelle est la r\u00e9flexion qui r\u00e9sulte vers la m\u00e9thode des transformers?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Aurons-nous acc\u00e8s \u00e0 une plateforme Infonuagique pour le d\u00e9veloppement d'une solution?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "La recherche sur la m\u00e9thode de r\u00e9solution a-t-elle \u00e9t\u00e9 effectu\u00e9e? (Pour trouver que le deep-learning est la solution \u00e0 prendre) Si oui quel est le processus effectu\u00e9?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Il existe plusieurs m\u00e9thodes pour impl\u00e9menter une interface, est-ce que l'utilisation d'une framework tel que Angular, React ou Django serait utile?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Est-ce que les donn\u00e9es des dossiers m\u00e9dicaux sont standardis\u00e9es? Existe-il plut\u00f4t plusieurs standards?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Il est sp\u00e9cifi\u00e9 un acc\u00e8s \u00e0 un serveur de calcul, quel sont ces caract\u00e9ristiques?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Comment est ce que l'acc\u00e8s est-il effectu\u00e9?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Il y a-t-il des limites d'utilisation?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "S'agit-il d'un syst\u00e8me distribu\u00e9 (qui peux s'\u00e9largir de fa\u00e7on horizontale)?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Son utilisation nous est-il r\u00e9serv\u00e9"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Il est mentionn\u00e9 une liste de caract\u00e9ristique (features) pertinente li\u00e9e au cancer du poumon. S'agit-il des caract\u00e9ristiques de d\u00e9cisions pour notre mod\u00e8le?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Si oui quel est le processus qui a men\u00e9 \u00e0 leur d\u00e9termination?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Est-ce que les donn\u00e9es fournis sont labelis\u00e9s?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Si oui quels sont les labels fournis?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Si oui est ce que leur lab\u00e9lisation est standardis\u00e9?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quelle est la quantit\u00e9 (nombre) de donn\u00e9es offertes pour la r\u00e9alisation du mod\u00e8le?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quel sera l'environnement d'h\u00e9bergement de l'interface et du mod\u00e8le?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Ou sont les documentations sur le cancer du poumon?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Avez-vous pr\u00e9vu qu'on \u00e9ffectue nos propres recherches sur le cancer du poumon? (la recherche est-elle un t\u00e2che du projet)"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Sp\u00e9cification des requis Fonctionnels"
+                        }
+                    ]
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quel cas d'utilisations serait \u00e0 prioriser?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quelles fonctionnalit\u00e9s sont \u00e0 prioriser?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quels modules sont \u00e0 prioriser?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quelles sont les informations pertinentes \u00e0 ins\u00e9rer dans le rapport?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quel est le format de pr\u00e9f\u00e9rence pour les donn\u00e9es de pr\u00e9traitement?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quelles sont les m\u00e9triques d'\u00e9valuation (performance) du mod\u00e8le pr\u00e9dictif?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Sp\u00e9cifier la liste d'\u00e9l\u00e9ment que l'\u00e9tape de pr\u00e9traitement puisse reconna\u00eetre ex( jargon, sigle)"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Sp\u00e9cifier que signifie manipuler les dossiers m\u00e9dicaux brutes"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Serait-t-il pertinent de d\u00e9velopper une application par module?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quelles sont les plateformes dont l'interface doit supporter (Ordinateur, mobile)"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "S'il doit supporter mobile, un d\u00e9veloppement d'une application utilisant des language multiplateforme serait \u00e0 consid\u00e9rer"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Que devrait contenir le document technique?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Sp\u00e9cifications des requis non-Fonctionnelles"
+                        }
+                    ]
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "La documentation du code est mentionn\u00e9 comme un requis non-foncitonnel quel standard faut-il utiliser?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quel standard de qualit\u00e9 de code utiliser vous pour le code en Python et Javascript?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quel sont les standards de cybers\u00e9curit\u00e9 dont il faut se conformer pour-:"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "L'interface"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Le mod\u00e8le"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Les donn\u00e9es"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Le mod\u00e8le doit-elle pouvoir se mettre \u00e0 l'\u00e9chelle de fa\u00e7on horizontale ou verticale?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "L'interface?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "D\u00e9criver votre vision de modularit\u00e9?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quelles sont les contraintes de temps de calcul pour ces t\u00e2ches-:"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Traitement des donn\u00e9es"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "T\u00e9l\u00e9chargement des donn\u00e9es"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Chargement des donn\u00e9es"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Existe-il des normes d'industries dont il faut se conformer?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quel sont les exigences non fonctionnelles \u00e0 prioriser entre la flexibilit\u00e9, la maintenance, la s\u00e9curit\u00e9 etc?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Existe-il au sein de votre compagnie un processus de test logiciel dont il faut se conformer?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quelle importance de la Disponibilit\u00e9 pour chaque module quel est le SLA souhait\u00e9e?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "D\u00e9criver ce que vous penser par doit supporter de nouvelles fonctionnalit\u00e9s?"
+                        }
+                    ],
+                    "style": {
+                        "indent": {
+                            "TYPE": "CT_Ind",
+                            "left": 720
+                        },
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

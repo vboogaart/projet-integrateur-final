@@ -1,0 +1,1873 @@
+{
+    "TYPE": "document",
+    "VALUE": [
+        {
+            "TYPE": "body",
+            "VALUE": [
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Pr\u00e9paration entrevues de Q&A (ou AMA) avec les parties prenantes de SENTIOM (Donn\u00e9es)"
+                        }
+                    ]
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "CT_Empty",
+                            "VALUE": "[w:drawing]"
+                        },
+                        {
+                            "TYPE": "text",
+                            "VALUE": "-Collaborateurs"
+                        }
+                    ]
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Johanna Mariani"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Lisa Casino"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "David Garson"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Michel Savard"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 1
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "CT_Empty",
+                            "VALUE": "[w:drawing]"
+                        },
+                        {
+                            "TYPE": "text",
+                            "VALUE": "-Objectifs"
+                        }
+                    ]
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Pr\u00e9parer une liste de questions en vous inspirant de cette m\u00e9thodologie : https://crim-ca.atlassian.net/wiki/spaces/CRIMM/pages/8326428/Analyse+et+compr+hension+du+besoin#Outil-2-%3A-Questions%2Fr%C3%A9ponses-et-entrevues-avec-les-partie-prenantes afin de les envoyer au client au moins 3 jours avant la rencontres, pour qu'ils puissent se pr\u00e9parer."
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 2
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "CT_Empty",
+                            "VALUE": "[w:drawing]"
+                        },
+                        {
+                            "TYPE": "text",
+                            "VALUE": "-Sujets de discussion"
+                        }
+                    ]
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "L'objectif de ces questions est de r\u00e9pondre \u00e0 certaines questions comme :"
+                        }
+                    ]
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "\u00c0 quel point (prendre conscience que) les signaux sont-ils diversifi\u00e9s"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "En fonction des b\u00e2timents"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "En fonction des logements"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "En fonction du temps (heure / mois / jour de la semaine par ex)"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Qu'est-ce qui influe sur les signaux"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quels comportements des usagers (exemple motion activ\u00e9, douche, etc\u2026)"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Quels signaux sont corr\u00e9l\u00e9s entre eux. Exemple :"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "D\u00e9bit d'eau / humidit\u00e9 de la pi\u00e8ce"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 2,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Humidit\u00e9 / r\u00e9sistance des capteurs"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 2,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "D\u00e9bit d'eau / r\u00e9sistance des capteurs"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 2,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Motion / ouverture valve"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 2,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Fault state / r\u00e9sistance du c\u00e2ble"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 2,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Comprendre l'action humaine dans les donn\u00e9es. Comprendre la cons\u00e9quence des seuils dans les donn\u00e9es. Par exemple :"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Ouverture et fermeture (par pr\u00e9vention ou manuellement/alerte) des valves."
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Avoir des intuitions sur la d\u00e9tection de fuites au sol"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Pourquoi, \u00e0 l'oeil, c'est un faux positif \u2192 quels signaux ont permis de le comprendre"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Idem vrai positif."
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Futur : Quelles \u00e9tapes de pr\u00e9-traitement seront n\u00e9cessaires. Par exemple :"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Sur les donn\u00e9es ab\u00e9rantes"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "Sur les donn\u00e9es manquantes"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 1,
+                            "numId": 3
+                        }
+                    }
+                },
+                {
+                    "TYPE": "table",
+                    "VALUE": [
+                        {
+                            "TYPE": "table-row",
+                            "VALUE": [
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Sous-Th\u00e8mes"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Questions"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "R\u00e9ponse du client (ou en attente)"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "TYPE": "table-row",
+                            "VALUE": [
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Donn\u00e9es manquantes"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Peu de donn\u00e9es manquantes sur les deux \u00e9chantillons."
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Euler : de ce que je comprend ce capteur ne nous est pas de grande utilit\u00e9, est-ce que je me trompe ? Est-ce que vous vous appuyez dessus \u00e0 un moment pour la prise de d\u00e9cision ?"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 4
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Le Euler est un r\u00e9p\u00e9teur de signal. Il agit comme un booster pour augmenter la port\u00e9e du signal de nos appareils. Il poss\u00e8de peu ou aucun capteurs, cela n'est pas son r\u00f4le. Il y a donc en effet peu d'importance pour les donn\u00e9es d'un mod\u00e8le IA."
+                                                }
+                                            ],
+                                            "style": {
+                                                "indent": {
+                                                    "TYPE": "CT_Ind",
+                                                    "left": 720
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "TYPE": "table-row",
+                            "VALUE": [
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "aDescription des colonnes"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "bouton_id = qu'est-ce que c'est exactement ?"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 5
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "fault_state = reli\u00e9 \u00e0 quelle info ? Je comprend qu'elle semble changer en fonction de leak_cable_*_res mais pas s\u00fbre de comprendre comment la valeur est d\u00e9finie \u00e0 \"fault present but handled\" et \"fault\"."
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 5
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "ambient_light = Valeur soit nan soit -0.001, je comprend pas trop pourquoi le -0.001. Est-ce que ce capteur fonctionne ?"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 5
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "leak_cable_1_res et leak_cable_2_res quelle diff\u00e9rence avec leak_cable_res ?"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 5
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Est-ce seulement entre Archim\u00e8de (leak_cable_res) et Kepler (leak_cable_1_res et leak_cable_2_res) ?"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 1,
+                                                    "numId": 5
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Si oui, que repr\u00e9sente leak_cable_res ? Archim\u00e8de mesure aussi la r\u00e9sistance (eau sur c\u00e2ble) ? Il est pourtant situ\u00e9 \u00e0 un endroit diff\u00e9rent (portique)."
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 1,
+                                                    "numId": 5
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Si oui \u00e0 question a., est-ce qu'il y a plusieurs c\u00e2bles sur le m\u00eame endroit ? pourquoi 1 et 2 ?"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 1,
+                                                    "numId": 5
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "duration Pas dans l'\u00e9chantillon false_leak_2022_10_10_14619855. Idem packet_id et button_id. Pourquoi ? Qu'est-ce ?"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 5
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "power_* qu'est-ce (tension des batteries ?)"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 5
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "D'un point de vue d'expert, est-ce important = est-ce que la valeur vous aide \u00e0 d\u00e9terminer la pr\u00e9sence d'une fuite (je dis une b\u00eatise peut-\u00eatre mais si peu de batterie alors les valeurs sont moins bien r\u00e9cup\u00e9r\u00e9es)."
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 1,
+                                                    "numId": 6
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Devez-vous \u00e0 chaque fois aller chez le client et changer la batterie ? \u00c0 ce moment-l\u00e0, \u00e9teignez-vous les capteurs = pas de donn\u00e9es pendant quelques temps ?"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 1,
+                                                    "numId": 6
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "valve_state Quand vous coupez l'eau en pr\u00e9vention ce n'est pas dans tous le logement ? Besoin d'un peu plus de renseignement, comprendre la distribution entre Archim\u00e8de et Kepler."
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 5
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "C'est le ID du bouton qui a \u00e9t\u00e9 pes\u00e9. C'est une consid\u00e9ration future dans le cas qu'il y aille plusieurs boutons sur un appareil afin d'identifier lequel a \u00e9t\u00e9 appuy\u00e9"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 7
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Le fault state fait r\u00e9f\u00e9rence \u00e0 l'\u00e9tat d'incident de l'appareil"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 7
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "\u2026"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 7
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Les keplers (d\u00e9tecteurs de fuite) peuvent \u00eatre \u00e9quip\u00e9s de jusqu'\u00e0 deux cables d\u00e9tecteurs de fuite, les lectures du premier cable de fuite sont celles de leak_cable_1_res et le deuxi\u00e8me celui de leak_cable_2_res. Les archim\u00e8des (contr\u00f4leurs de valves) tant qu'\u00e0 eux  peuvent seulement avoir 1 cable de d\u00e9tection de fuite et leurs lectures de r\u00e9sistances sont donc dans leak_cable_res, pas besoin de sp\u00e9cifier la diff\u00e9rence entre les lectures. Les Archim\u00e8des et les keplers peuvent tout les deux faire la d\u00e9tection de fuite, c'est simplement que les contr\u00f4leurs de valves poss\u00e8dent des fonctionnalit\u00e9s suppl\u00e9mentaires et sont souvent branch\u00e9s tandis que les keplers sont plut\u00f4t souvent sur batteries (mais peuvent aussi \u00eatre branch\u00e9s)"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 7
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Je pense que le d\u00e9but de de cette documentation vous permettrait de comprendre-:"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 7
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:object]"
+                                                }
+                                            ],
+                                            "style": {
+                                                "indent": {
+                                                    "TYPE": "CT_Ind",
+                                                    "left": 720
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Documentation sur le voltage: "
+                                                },
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:object]"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 7
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "\u2026"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 1,
+                                                    "numId": 8
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Certains appareils sont branches, ils n'ont donc pas besoin de changer les batteries. Les autres sur batteries apr\u00e8s des optimisations peuvent durer plusieurs ann\u00e9es sans demand\u00e9 un changement de batteries, mais oui on \u00e9ffectue le changement de batterie."
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 1,
+                                                    "numId": 8
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Voici comment la prevention fonctionne. S'il n'a pas eu de d\u00e9tection de mouvement dans les derni\u00e8res 60 minutes, alors fermeture des valves par pr\u00e9vention. Des d\u00e9tecteurs de mouvements sont plac\u00e9s \u00e0 tous les acc\u00e8s d'eau d'un logement (salle de bain, cuisine) et un mouvement cause l'ouverture des valves. Lors d'une fermeture des valves par pr\u00e9vention tout l'eau du logement est coup\u00e9. Cette r\u00e9alit\u00e9 s'explique par le fait que des contr\u00f4leurs de valves (archim\u00e8des) sont install\u00e9s \u00e0 chaque entr\u00e9e  d'eau au sein du logement (apprivoisement). Bref, on ouvre les valves lors d'une activit\u00e9 humaine \u00e0 l'acc\u00e8s d'eau et on bloque l'eau \u00e0 sa source, son apprivoisement lorsqu'il n'as pas d'activit\u00e9"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 7
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "TYPE": "table-row",
+                            "VALUE": [
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Comprendre Timestamp"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Pour un timestamp de 2022-10-11T17:12:47.784Z on va avoir 4 valeurs pour certaines colonnes. Par exemple leak_cable_res = [3875932, 3874315, 3861998, 3833908]. Est-ce que ces 4 valeurs sont arriv\u00e9es dans cet ordre-l\u00e0 :"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "2022-10-11T17:12:02 = 3875932 (-45 secondes)"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 9
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "2022-10-11T17:12:17 = 3874315 (-30 secondes)"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 9
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "2022-10-11T17:12:32 = 3861998 (-15 secondes)"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 9
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "2022-10-11T17:12:47 = 3833908"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 9
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Parmi les valeurs lus dans le datalogging, il y a deux types de valeurs-: ceux qui sont lues \u00e0 une fr\u00e9quence d'une fois par minute et ceux qui sont lues \u00e0 une fr\u00e9quence de deux fois par minute. Pour l'exemple de la r\u00e9sistance de cable la lecture de r\u00e9sistance se fait 4 fois par minute. L'ordre des donn\u00e9es pr\u00e9sent\u00e9e est exact la derni\u00e8re valeur de lecture est la donn\u00e9e la plus r\u00e9cente (en comparant au moment pr\u00e9sent) et on recule dans le temps pour chercher les autres valeurs. Ils sont donc en ordre chronologique"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "TYPE": "table-row",
+                            "VALUE": [
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Prenons l'exemple de ces donn\u00e9es"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Dans l'optique o\u00f9 l'on veut \"\u00e9tirer\" les donn\u00e9es (=inverse de aggr\u00e9gation o\u00f9 l'on veut avoir les donn\u00e9es par minutes), comment se comporte ces colonnes :"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Est-ce correct de dire que valve_state est \"Closed manually/for alert\" \u00e0 exactement 2022-10-05 19:53:33 (date de la deuxi\u00e8me ligne) ? De votre avis d'expert, est-ce juste d'interpoler les autres colonnes pour chaque 15sec avec la valeur pr\u00e9sente \u00e0 la minute ?"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 10
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "L'exemple serait de dire qu'en explosant les donn\u00e9es on aurait cela :"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Qu'en pensez-vous, est-ce juste ? Note : On se doute que la relative_humidity etc varie dans la minute en r\u00e9alit\u00e9 mais nous n'avons pas ces informations = interpolation."
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "2. Par ailleurs, j'ai remarqu\u00e9 plusieurs exemples o\u00f9 les valeurs sont NaN pour relative_humidity, temperature, etc\u2026 au changement de valve_state. L'avez-vous remarqu\u00e9 aussi, y-a-t-il une explication ?"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Oui, \u00e0 quelque milliseconde pr\u00e8s. La g\u00e9n\u00e9ration de cet \u00e9v\u00e9nement signifie que l'appareil a re\u00e7u une demande de fermeture de valve et \u00e0 r\u00e9ussi \u00e0 fermer les valves. Faudrait que je demande \u00e0 Daniel pour m'assurer de cela, mais me semble que le Handled dans fault_state indique qu'il a r\u00e9ussi \u00e0 fermer les valves. Fault present indique le fait qu'un incident est pr\u00e9sent sur l'appareil"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 11
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Oui il y a une explication logique. La valeur est NaN puisqu'il ne s'agit pas d'un message de datalogging normal. Je m'explique. Normalement un message de datalogging est envoy\u00e9 au minutes. Lors d'une op\u00e9ration sur les valves (ouverture et fermeture), un \u00e9v\u00e9nement est g\u00e9n\u00e9r\u00e9 contenant l'\u00e9tat des valves et du fault state. Ce message n'est pas un datalogging mais simplement un \u00e9v\u00e8nement qui indique une op\u00e9ration a \u00e9t\u00e9 re\u00e7u et \u00e9ffectu\u00e9 sur l'appareil. Vous remarquerez que les datalogging qui contiennent les lectures des capteurs se font \u00e0 la 25e seconde, (1 fois par minute), et donc l'\u00e9v\u00e8nement entre ces deux datalogging ne contient pas la lecture des capteurs"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 11
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "TYPE": "table-row",
+                            "VALUE": [
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Compr\u00e9hension des comportements"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                },
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Pourquoi la temperature et relative_humidity baissent autant ?"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Explications logiques ou inconnues ? Quelle diff\u00e9rence avec NaN."
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 12
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Les deux s\u00e9ries sont corr\u00e9l\u00e9es (pic souvent au m\u00eame endroit) mais pas toujours, une id\u00e9e ?"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 12
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Les pics qui vont vers le z\u00e9ro absolu (-273 celcius pour temp\u00e9rature et 0 pour l'humidit\u00e9) sont des CRC error (Cyclic Redundancy Check). De ma compr\u00e9hension de la chose il s'agit d'une erreur de lecture du capteur d\u00fb \u00e0 un overFlow. Il s'agit donc de donn\u00e9es \u00e9ronn\u00e9es, mais dont le capteur est encore th\u00e9oriquement fonctionnel. Pour les NaN, cela repr\u00e9sente plut\u00f4t une erreur de lecture (la lecture n'as pas pu \u00eatre faite) ou encore  que le capteur est non-fonctionnel. Pour plus de d\u00e9tail sur les CRC error, faudrait demand\u00e9 \u00e0 Daniel, je connais seulement la base."
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "TYPE": "table-row",
+                            "VALUE": [
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "1. Que s'est-il pass\u00e9 au niveau de l'\u00e9vier en r\u00e9alit\u00e9 selon le client ? Est-ce reli\u00e9 au deux pics de la consommation d'eau chaude/froide avant chaque incident dans les deux graphiques ci-dessous ?"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                },
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "2. Comment est-ce possible comme la valve \u00e9tait ferm\u00e9e ? Quelqu'un a amen\u00e9 de l'eau d'un autre endroit ?"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "3. Pourquoi la valve g\u00e9n\u00e9rale de l'archim\u00e8de ne s'est-elle pas ferm\u00e9e tout au long de la d\u00e9tection ? Est-ce vous manuellement qui l'avait r\u00e9-ouverte ?"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "\u2026."
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 13
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Selon la configuration du client, les valves peuvent toujours \u00eatre ouverte de mani\u00e8re manuelle suite \u00e0 un appui de bouton sur le contr\u00f4leur de valve. D'autre configuration rend impossible l'ouverture de valve via le bouton. C'est une configuration au sein du firmware. Ainsi, c'est possible"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 13
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "\u2026."
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 13
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "TYPE": "table-row",
+                            "VALUE": [
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Que s'est-il pass\u00e9 ici selon votre expertise ? pendant ces ~16h"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 14
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "2. Idem, la valve est ferm\u00e9e par pr\u00e9vention"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                },
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Sachant que l'on a tr\u00e8s peu d'eau qui circule dans le d\u00e9bitm\u00e8tre"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Pour la r\u00e9sistance du cable, son comportement semble assez normal, il subit une baisse de r\u00e9sistance et d\u00e9clenche un incident"
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 15
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Pour l'\u00e9tat des valves, je comprend la confusion, ce n'est pas tr\u00e8s clair. Je sais pr\u00e8s de 80% faudrait demander \u00e0 Daniel pour le reste des d\u00e9tails. Dans le fond, les keplers (d\u00e9tecteurs de fuites) et les archim\u00e8des (contr\u00f4leurs de valves) poss\u00e8dent tous les deux dans leurs donn\u00e9es un donn\u00e9e appel\u00e9 valve_state. Cette valeur est suppos\u00e9e repr\u00e9sent\u00e9 la valeur actuelle de la valve. Or, \u00e0 ma connaissance seul la valeur de celle de l'archim\u00e8de (contr\u00f4leur de valve) est toujours valable. Cette r\u00e9alit\u00e9 s'explique par le fait que le contr\u00f4leur de valve est celui qui contr\u00f4le les valves et met donc \u00e0 jour cette valeur selon les \u00e9v\u00e8nements qu'il re\u00e7oit. Pour les keplers, je ne sais pas \u00e0 quelle moment cette valeur est mis \u00e0 jour, ils ne font pas d'op\u00e9ration de mise \u00e0 jour des valves. C'est peut-\u00eatre seulement lorsqu'il a un incident d\u00e9tect\u00e9 par un kepler que le valve_state est mis \u00e0 jour, faudrait demander \u00e0 Daniel. Je sais que les appareils ne communiquent pas entre eux pour rien (pour optimiser le nombre de messages envoy\u00e9 dans le r\u00e9seau), mais je connais pas tous les sc\u00e9narios de communication entre les appareils."
+                                                }
+                                            ],
+                                            "style": {
+                                                "indent": {
+                                                    "TYPE": "CT_Ind",
+                                                    "left": 720
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "\u00c0 ma connaissance, La consommation d'eau suite \u00e0 une fermeture de valve est un indicatif de deux probl\u00e8me physique sur les valves/ d\u00e9bitm\u00e8tre."
+                                                }
+                                            ],
+                                            "style": {
+                                                "numPr": {
+                                                    "TYPE": "numPr",
+                                                    "ilvl": 0,
+                                                    "numId": 15
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "En premier, Le signal de fermeture de valve a \u00e9t\u00e9 envoy\u00e9, mais n'as pas \u00e9t\u00e9 \u00e9x\u00e9cut\u00e9, ce sc\u00e9nario arrive lorsque les valves n'arrivent pas \u00e0 se ferm\u00e9s, elles sont coll\u00e9s. Cette situation parvient parfois  puisque l'eau n'est pas pure (elle contient des min\u00e9raux) qui peuvent s'accumuler et causer des d\u00e9p\u00f4ts dans la tuyauterie emp\u00eachant le fonctionnement normal des valves. Une autre possibilit\u00e9 est que l'eau chaude et l'usure ait endommag\u00e9 les valves et emp\u00eache sa fermeture normale."
+                                                }
+                                            ],
+                                            "style": {
+                                                "indent": {
+                                                    "TYPE": "CT_Ind",
+                                                    "left": 720
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "La derni\u00e8re explication beaucoup plus improbable est que le d\u00e9bitm\u00e8tre est d\u00e9fectueux et qu'il enregistre une consommation d'eau lorsqu'il n'en a pas. Le d\u00e9bitm\u00e8tre a ex\u00e9cut\u00e9 des tours lorsqu'il a un fluide qui passe \u00e0 travers. On a quelque pr\u00e9c\u00e9dent de d\u00e9bitm\u00e8tre hyper sensible (enregistre plusieurs tours pour 1 tour) ce qui peut donne des consommations d'eau ridicule (300L/min). Il serait donc possible, je pense qu'un mouvement minime de fluide pourrait mener \u00e0 une consommation d'eau minime. Il s'agit par contre d'un d\u00e9faut physique de l'appareil, il faudrait le remplacer dans ce sc\u00e9nario."
+                                                }
+                                            ],
+                                            "style": {
+                                                "indent": {
+                                                    "TYPE": "CT_Ind",
+                                                    "left": 720
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "TYPE": "table-row",
+                            "VALUE": [
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Quand la relative_humidity augmente d'un coup sur tous les capteurs (10-09), quelles sont les raisons ? \u2192 Quelqu'un peu prendre sa douche par exemple et donc humidit\u00e9 dans toute la pi\u00e8ce ?"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "CT_Empty",
+                                                    "VALUE": "[w:drawing]"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Est-ce possible que ce soit seulement l'humidit\u00e9 qui fait baisser la r\u00e9sistance du c\u00e2ble \u00e0 ce point ? Est-ce forc\u00e9ment de l'eau liquide en contact avec le capteur des toilettes pour que la r\u00e9sistance baisse autant ?"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": [
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Les raisons pour l'augmentation d'humidit\u00e9 sont assez \u00e9videntes-: prise de douche, ouverture de fen\u00eatre lors de pluie, s\u00e9chage de linge, lavage passer la mope sur le plancher. Tout ce qui introduit de l'eau au sein d'un logement peux faire augmenter l'humidit\u00e9."
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Non ce n'est pas possible que l'humidit\u00e9 soit le seul responsable pour une baisse de r\u00e9sistance. En fait l'eau elle-m\u00eame n'est pas la cause de la baisse de r\u00e9sistance. Je m'explique"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Le c\u00e2ble mesure sa r\u00e9sistance c'est-\u00e0-dire sa conductivit\u00e9 \u00e9lectrique des fils parsemant sa surface."
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "L'eau H2O \u00e0 l'\u00e9tat naturel n'est pas un conducteur, tremp\u00e9 le c\u00e2ble dans de l'eau distill\u00e9 n'aura aucun effet sur sa r\u00e9sistance"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Alors pourquoi est-ce qu'on l'eau qu'on boit conduit l'\u00e9lectricit\u00e9? C'est les ions ie les min\u00e9raux qui sont dissous dans l'eau. Plus l'eau contient des min\u00e9raux, mieux elle conduit l'\u00e9lectricit\u00e9. De l'eau de mer est donc un beaucoup meilleur conducteur que l'eau douce."
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Lorsque l'eau est sous forme gazeuze. Hors de condition environnementale extr\u00eame (ex-: geyser), elle ne comporte pr\u00e8s d'aucun ion et donc ne peut pas th\u00e9oriquement g\u00e9n\u00e9rer une baisse de la r\u00e9sistance du c\u00e2ble. C'est pourquoi le processus de distillation existe."
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Il y a cependant 3 ph\u00e9nom\u00e8nes qui reste \u00e0 expliquer qui pourrait expliquer une corr\u00e9lation entre une baisse de r\u00e9sistance et l'humidit\u00e9-:"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Tout d'abord l'eau chaude est plus conductrice que l'eau froide. Cette r\u00e9alit\u00e9 s'explique par le fait que les mol\u00e9cules d'eau chaude sont plus en mouvement (d\u00e9finition de la chaleur) et donc aussi instable. Cette instabilit\u00e9 facilite le transfert d'\u00e9lectron entre les mol\u00e9cules d'eau et (d\u00e9finition d'un courant \u00e9lectrique)"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Puis, une autre r\u00e9alit\u00e9 est que la vapeur d'eau peut devenir un liquide gr\u00e2ce au processus de condensation. Lorsque de la vapeur perd de l'\u00e9nergie thermique, elle ne poss\u00e8de pas assez d'\u00e9nergie thermique pour demeurer sous \u00e9tat gazeuse, elle se condense donc en un liquide de l'eau. Cette eau est cependant pure puisque la vapeur est libre d'impuret\u00e9 et de min\u00e9raux. Ainsi, dans une situation pratique ou un individu prend une douche chaude dans un logement, la vapeur qui s'est propag\u00e9 \u00e0 l'enti\u00e8ret\u00e9 de la salle va se condenser sur toutes les surfaces de la pi\u00e8ce (incluant le c\u00e2ble) formant une fine couche d'eau. Il y aura donc pr\u00e9sence d'eau sur le c\u00e2ble."
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "TYPE": "paragraph",
+                                            "VALUE": [
+                                                {
+                                                    "TYPE": "text",
+                                                    "VALUE": "Finalement, bien que les gouttelettes d'eau soient pures, rien n'emp\u00eache le c\u00e2ble de r\u00e9sistance lui-m\u00eame de contenir des contaminants ou des ions \u00e0 sa surface ou dans son int\u00e9rieur. Des ions situ\u00e9s sur le c\u00e2ble pourraient donc se dissoudre dans les gouttelettes formant un m\u00e9lange ionique conducteur pouvant faire baisser la r\u00e9sistance du c\u00e2ble."
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "TYPE": "table-row",
+                            "VALUE": [
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                }
+                            ]
+                        },
+                        {
+                            "TYPE": "table-row",
+                            "VALUE": [
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                }
+                            ]
+                        },
+                        {
+                            "TYPE": "table-row",
+                            "VALUE": [
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                }
+                            ]
+                        },
+                        {
+                            "TYPE": "table-row",
+                            "VALUE": [
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                },
+                                {
+                                    "TYPE": "table-cell",
+                                    "VALUE": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "CT_Empty",
+                            "VALUE": "[w:drawing]"
+                        },
+                        {
+                            "TYPE": "text",
+                            "VALUE": "-\u00c9l\u00e9ments d'action"
+                        }
+                    ]
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "text",
+                            "VALUE": "-"
+                        }
+                    ],
+                    "style": {
+                        "numPr": {
+                            "TYPE": "numPr",
+                            "ilvl": 0,
+                            "numId": 16
+                        }
+                    }
+                },
+                {
+                    "TYPE": "paragraph",
+                    "VALUE": [
+                        {
+                            "TYPE": "CT_Empty",
+                            "VALUE": "[w:drawing]"
+                        },
+                        {
+                            "TYPE": "text",
+                            "VALUE": "-D\u00e9cisions"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

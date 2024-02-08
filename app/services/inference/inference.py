@@ -1,13 +1,15 @@
 import pika
 import os
-import time
 import jsonschema
 import json
 from schemas import INFERENCE_JSON_SCHEMA
 from logger import setup_logger
 from message_batcher import MessageBatcher
+from inference_handler import InferenceHandler
+import requests
 
-BATCH_SIZE = 8
+BATCH_SIZE = int(os.environ['INFERENCE_BATCH_SIZE'])
+WRITE_API_URL = f'http://{os.environ["WRITE_API_HOST"]}/save_report'
 
 LOGGER = setup_logger(name=__name__)
 
@@ -31,6 +33,15 @@ channel.queue_declare(queue=os.environ['INFERENCE_QUEUE'], durable=True)
 LOGGER.info('Waiting for messages.')
 
 def parse_json(body: str):
+    """
+    Parses a JSON string into a Python dictionary.
+
+    Args:
+        body (str): The JSON string to be parsed.
+
+    Returns:
+        dict: The parsed JSON as a Python dictionary, or None if the string is not valid JSON.
+    """
     try:
         return json.loads(body)
     except ValueError:
@@ -38,6 +49,15 @@ def parse_json(body: str):
         return None
 
 def is_req_valid(req: dict):
+    """
+    Validates an inference request against a JSON schema.
+
+    Args:
+        req (dict): The inference request to be validated.
+
+    Returns:
+        bool: True if the request is valid, False otherwise.
+    """
     try:
         jsonschema.validate(req, schema=INFERENCE_JSON_SCHEMA)
         return True
@@ -46,19 +66,75 @@ def is_req_valid(req: dict):
         return False
 
 def reject_message(ch, method):
+    """
+    Rejects a message from the RabbitMQ queue.
+
+    Args:
+        ch: The RabbitMQ channel.
+        method: The RabbitMQ method containing delivery tag information.
+    """
     LOGGER.info(f'Rejected message #{method.delivery_tag}')
     ch.basic_reject(
         delivery_tag=method.delivery_tag,
         requeue=False,
     )
 
-def batch_callback(batch: list[dict]):
+def process_batch(batch: list[dict], inference_handler: InferenceHandler):
+    """
+    Processes a batch of inference requests.
+
+    Args:
+        batch (list[dict]): The batch of inference requests to be processed.
+        inference_handler (InferenceHandler): The inference handler object.
+
+    """
     LOGGER.info('Batch Ready to be processed')
     LOGGER.info(f'Batch length {len(batch)}')
-    time.sleep(3)
+    
+    unpacked = [item['data'] for item in batch]
+    results = inference_handler.process(unpacked)
+
+    LOGGER.debug(f'Predictions: {results}')
+
+    save_predictions(text_batch=unpacked, batch_results=results)
+    
     LOGGER.info('Batch done!')
 
+def save_predictions(text_batch: list[str], batch_results: list[dict]):
+    """
+    Saves the predictions to the write API.
+
+    Args:
+        text_batch (list[str]): The list of text inputs.
+        batch_results (list[dict]): The list of prediction results.
+    """
+    def send_prediction(body: dict):
+        requests.put(
+            WRITE_API_URL,
+            json=body,
+        )
+
+    bodies = [
+        {
+            'results': results,
+            'text': text,
+        } for results, text in zip(batch_results, text_batch)
+    ]
+
+    for body in bodies:
+        send_prediction(body)
+
 def handle_message(ch, method, properties, body, batcher: MessageBatcher):
+    """
+    Handles a message received from the RabbitMQ queue.
+
+    Args:
+        ch: The RabbitMQ channel.
+        method: The RabbitMQ method containing delivery tag information.
+        properties: The RabbitMQ message properties.
+        body: The message body.
+        batcher (MessageBatcher): The message batcher object.
+    """
     decoded = body.decode()
     LOGGER.info(f"Received message #{method.delivery_tag} {decoded}")
     
@@ -74,10 +150,12 @@ def handle_message(ch, method, properties, body, batcher: MessageBatcher):
 
     batcher.add(inference_req, method.delivery_tag)
 
+inference_handler = InferenceHandler()
+
 batcher = MessageBatcher(
     connection=connection,
     channel=channel,
-    on_batch_callback=batch_callback,
+    on_batch_callback=lambda batch: process_batch(batch, inference_handler),
     batch_size=BATCH_SIZE,
 )
 

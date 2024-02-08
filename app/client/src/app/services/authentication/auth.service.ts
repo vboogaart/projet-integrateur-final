@@ -1,0 +1,56 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable, of } from 'rxjs';
+import { catchError, map, tap } from 'rxjs/operators';
+import { environment } from 'src/environments/environment';
+import { UserCreds } from './userCredentials.interface';
+
+@Injectable({
+    providedIn: 'root',
+})
+export class AuthService {
+    private isAuthSubject = new BehaviorSubject(false);
+    get isAuthenticated$(): Observable<boolean> {
+        return this.isAuthSubject;
+    }
+
+    constructor(private http: HttpClient) {}
+
+    /**
+     * Logs in the user.
+     * @param userCreds - The user credentials.
+     * @returns The response from the server.
+     */
+    public login(userCreds: UserCreds) {
+        console.log('creds:', userCreds);
+        const res = this.http.post(`${environment.proxyUrl}/login`, userCreds);
+        res.subscribe({
+            next: (token) => {
+                localStorage.setItem('token', token as string); 
+                this.setIsAuth(true);
+            },
+            error: () => {
+                this.setIsAuth(false);
+            },
+        });
+    }
+
+    /**
+     * Logs out the user.
+     */
+    public logout() {
+        localStorage.removeItem('token');
+        this.setIsAuth(false);
+    }
+
+    /**
+     * Set the user authentication status.
+     * @param value - The authentication status.
+     */
+    private setIsAuth(value: boolean) {
+        if (this.isAuthSubject.value === value) {
+            return;
+        }
+        this.isAuthSubject.next(value);
+    }
+}
