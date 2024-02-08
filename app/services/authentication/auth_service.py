@@ -2,6 +2,7 @@
 import os
 
 from bson import ObjectId
+from flask import jsonify
 from flask_api import status
 from pymongo import MongoClient
 from datetime import datetime, timedelta
@@ -13,7 +14,7 @@ from schemas import USER_LOGIN_JSON_SCHEMA
 
 USERS_COLLECTION = "users"
 JWT_ALGORITHM = 'HS256'
-TOKEN_EXPIRATION_MINUTES = 1
+TOKEN_EXPIRATION_MINUTES = 5
 SECRET_KEY = os.environ['SECRET_KEY']
 
 LOGGER = setup_logger(name=__name__)
@@ -33,7 +34,7 @@ def get_user_from_request(request):
     try:
         user_id = _validate_auth_token(request)
         if not user_id:  
-            return None          
+            return None         
         user_info = users_collection.find_one({"_id": ObjectId(user_id)})
         user = User(user_info["username"], Role(user_info["role"]))
         return user
@@ -49,11 +50,12 @@ def login_user_from_request(request):
     if not user:
         return 'User not found', status.HTTP_404_NOT_FOUND
     
-    auth_token = _encode_auth_token(str(user["_id"]))
-    if not auth_token:
+    token = _encode_auth_token(str(user["_id"]))
+    if not token:
         return 'Error generating auth token', status.HTTP_500_INTERNAL_SERVER_ERROR
     
-    return auth_token, status.HTTP_200_OK
+    LOGGER.info(f'User {user["username"]} logged in')
+    return jsonify(token), status.HTTP_200_OK
 
 def _is_req_valid(req: dict):
     try:
