@@ -5,6 +5,7 @@ import jsonschema
 import json
 from schemas import PREPROCESSING_JSON_SCHEMA
 from logger import setup_logger
+from convert_file import convert_file
 
 LOGGER = setup_logger(name=__name__)
 
@@ -41,9 +42,9 @@ def is_req_valid(req: dict):
         LOGGER.error(f'Preproccessing Object Schema Validation Error {e.message}')
         return False
 
-def preprocess(data: str):
+def preprocess(data: dict):
     LOGGER.info("Preprocessing data...")
-    time.sleep(0.6)
+    convert_file(data["file_content"], data['extension'])
     LOGGER.info("Preprocessing data done!")
     return data
 

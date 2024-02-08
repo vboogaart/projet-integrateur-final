@@ -1,2 +1,12 @@
+pypdf
+simplify-docx
+requests
+python-docx
+Pillow
+opencv-python
+pdf2image
 pika==1.3.2
 jsonschema==4.21.1
+paddlepaddle
+numpy
+shapely

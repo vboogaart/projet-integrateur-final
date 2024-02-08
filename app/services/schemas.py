@@ -57,3 +57,13 @@ REPORT_JSON_SCHEMA = {
     'required': ['prediction', 'prediction_factors'],   
     "additionalProperties": False,
 }
+
+FILE_CONVERSION_SCHEMA = {
+    'type': 'object',
+    'properties': {
+        'extension': { 'type': 'string' },
+        'path': { "type": "string" },
+    },
+    'required': ['extension', 'path'],   
+    "additionalProperties": False
+}
