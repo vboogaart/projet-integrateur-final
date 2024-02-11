@@ -3,8 +3,9 @@ import os
 import time
 import jsonschema
 import json
-from schemas import PREPROCESSING_JSON_SCHEMA
+from schemas import PREPROCESSING_JSON_SCHEMA, TREATED_DATA_JSON_SCHEMA
 from logger import setup_logger
+import requests
 
 LOGGER = setup_logger(name=__name__)
 
@@ -26,30 +27,45 @@ channel.queue_declare(queue=os.environ['PREPROCESS_QUEUE'], durable=True)
 
 LOGGER.info('Waiting for messages.')
 
-def parse_json(body: str):
+def parse_json(body: str | bytes):
     try:
         return json.loads(body)
-    except ValueError:
-        LOGGER.error('Preproccessing msg not JSON')
+    except ValueError as e:
+        LOGGER.error(f'Preproccessing msg not JSON: {e}')
         return None
 
-def is_req_valid(req: dict):
+def is_req_valid(req: dict, schema):
     try:
-        jsonschema.validate(req, schema=PREPROCESSING_JSON_SCHEMA)
+        jsonschema.validate(req, schema)
         return True
     except jsonschema.ValidationError as e:
         LOGGER.error(f'Preproccessing Object Schema Validation Error {e.message}')
         return False
 
-def preprocess(data: str):
+def preprocess(data: bytes):
     LOGGER.info("Preprocessing data...")
+    #TODO: Apply preprocessing to file
     time.sleep(0.6)
     LOGGER.info("Preprocessing data done!")
     return data
 
-def save_data(data):
-    LOGGER.info("Saving data...")
-    pass
+def get_data(filename: str):
+    try:
+        response = requests.get(f'http://{os.environ["RAW_STORAGE_URL"]}/raw/{filename}')
+        if response.status_code == 200:
+            return response.content
+        return None
+    except requests.exceptions.RequestException as e:
+        LOGGER.error(f'Error getting data from Minio: {e}')
+        return None
+
+def save_data(data:dict):
+    try:
+        LOGGER.info("Saving data...")
+        response = requests.put(f'http://{os.environ["WRITE_API_URL"]}/save_data', json=data)
+        LOGGER.info(f'Save preprocessed data done!')
+    except requests.exceptions.RequestException as e:
+        LOGGER.error(f'Error savind data: {e}')
 
 def send_to_inference_queue(channel, data: str, tag):
     body = json.dumps({
@@ -74,22 +90,41 @@ def reject_message(ch, method):
         requeue=False,
     )
 
+def get_preprocessed_content(file: json):
+    preprocessed = parse_json(file)
+    if preprocessed is None:
+        return None
+    return preprocessed if is_req_valid(file, TREATED_DATA_JSON_SCHEMA) else None
+
 def callback(ch, method, properties, body):
     decoded = body.decode()
     LOGGER.info(f"Received message #{method.delivery_tag} {decoded}")
-    
     preprocess_req = parse_json(decoded)
     
     if preprocess_req is None:
         reject_message(ch, method)
         return
-
-    if not is_req_valid(preprocess_req):
+    
+    if not is_req_valid(preprocess_req, PREPROCESSING_JSON_SCHEMA):
         reject_message(ch, method)
         return
+    
+    file = get_data(preprocess_req['data'])
+    LOGGER.info(f'File length: {len(file)}')
 
-    preprocessed = preprocess(preprocess_req['data'])
-
+    is_preprocessed = False
+    if ".json" in preprocess_req['data']:
+        preprocessed = get_preprocessed_content(file)
+        if preprocessed:
+            is_preprocessed = True
+        
+    if not is_preprocessed:
+        preprocessed = preprocess(file)
+    
+    if preprocessed is None:
+        reject_message(ch, method)
+        return
+    
     save_data(preprocessed)
 
     send_to_inference_queue(
