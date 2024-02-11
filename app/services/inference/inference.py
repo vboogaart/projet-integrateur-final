@@ -10,6 +10,7 @@ import requests
 
 BATCH_SIZE = int(os.environ['INFERENCE_BATCH_SIZE'])
 WRITE_API_URL = f'http://{os.environ["WRITE_API_HOST"]}/save_report'
+READ_API_URL = f'http://{os.environ["READ_API_HOST"]}/get_data'
 
 LOGGER = setup_logger(name=__name__)
 
@@ -92,11 +93,12 @@ def process_batch(batch: list[dict], inference_handler: InferenceHandler):
     LOGGER.info(f'Batch length {len(batch)}')
     
     unpacked = [item['data'] for item in batch]
-    results = inference_handler.process(unpacked)
+    data = [get_data(filename).decode() for filename in unpacked]
+    results = inference_handler.process(data)
 
     LOGGER.debug(f'Predictions: {results}')
 
-    save_predictions(text_batch=unpacked, batch_results=results)
+    save_predictions(text_batch=data, batch_results=results)
     
     LOGGER.info('Batch done!')
 
@@ -124,6 +126,24 @@ def save_predictions(text_batch: list[str], batch_results: list[dict]):
     for body in bodies:
         send_prediction(body)
 
+def get_data(filename: str):
+    """
+    Fetches data from the read API.
+
+    Args:
+        filename (str): The name of the file to be fetched.
+    Returns:
+        str: The fetched data.
+    """
+    try:
+        response = requests.get(READ_API_URL,params={'filename': filename})
+        if response.status_code == 200:
+            return response.content
+        return None
+    except requests.exceptions.RequestException as e:
+        LOGGER.error(f'Error getting data from Minio: {e}')
+        return None
+
 def handle_message(ch, method, properties, body, batcher: MessageBatcher):
     """
     Handles a message received from the RabbitMQ queue.
@@ -143,11 +163,11 @@ def handle_message(ch, method, properties, body, batcher: MessageBatcher):
     if inference_req is None:
         reject_message(ch, method)
         return
-
+    
     if not is_req_valid(inference_req):
         reject_message(ch, method)
         return
-
+    
     batcher.add(inference_req, method.delivery_tag)
 
 inference_handler = InferenceHandler()

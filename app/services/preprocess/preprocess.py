@@ -8,6 +8,8 @@ from logger import setup_logger
 import requests
 
 LOGGER = setup_logger(name=__name__)
+WRITE_API_URL = f'http://{os.environ["WRITE_API_HOST"]}/save_data'
+RAW_API_URL = f'http://{os.environ["RAW_STORAGE_HOST"]}/raw'
 
 LOGGER.info('Preprocessing Service Starting')
 
@@ -51,7 +53,7 @@ def preprocess(data: bytes):
 
 def get_data(filename: str):
     try:
-        response = requests.get(f'http://{os.environ["RAW_STORAGE_URL"]}/raw/{filename}')
+        response = requests.get(f'{RAW_API_URL}/{filename}')
         if response.status_code == 200:
             return response.content
         return None
@@ -59,10 +61,10 @@ def get_data(filename: str):
         LOGGER.error(f'Error getting data from Minio: {e}')
         return None
 
-def save_data(data:dict):
+def save_data(data: dict):
     try:
         LOGGER.info("Saving data...")
-        response = requests.put(f'http://{os.environ["WRITE_API_URL"]}/save_data', json=data)
+        response = requests.put(WRITE_API_URL, json=data)
         LOGGER.info(f'Save preprocessed data done!')
     except requests.exceptions.RequestException as e:
         LOGGER.error(f'Error savind data: {e}')
@@ -109,11 +111,12 @@ def callback(ch, method, properties, body):
         reject_message(ch, method)
         return
     
-    file = get_data(preprocess_req['data'])
+    filename = preprocess_req['data']
+    file = get_data(filename)
     LOGGER.info(f'File length: {len(file)}')
 
     is_preprocessed = False
-    if ".json" in preprocess_req['data']:
+    if ".json" in filename:
         preprocessed = get_preprocessed_content(file)
         if preprocessed:
             is_preprocessed = True
@@ -129,7 +132,7 @@ def callback(ch, method, properties, body):
 
     send_to_inference_queue(
         channel=channel,
-        data=preprocessed, 
+        data=filename, 
         tag=method.delivery_tag
     )
     
