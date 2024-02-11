@@ -1,61 +1,92 @@
 import os
-from flask import Flask, request, jsonify
+import requests
+from flask import Flask, request, jsonify, Response
 from flask_cors import CORS, cross_origin
 from flask_login import LoginManager, login_user
 from auth_service import login_user_from_request, get_user_from_request
 from rbac import check_access, Role
 from logger import setup_logger
+import pika
+import json
+
+SECRET_KEY = os.environ['SECRET_KEY']
+RAW_STORAGE_URL = os.environ['RAW_STORAGE_URL']
 
 LOGGER = setup_logger(name=__name__)
-SECRET_KEY = os.environ['SECRET_KEY']
 app = Flask(__name__)
+cors = CORS(app)
+app.config['CORS_HEADERS'] = 'Content-Type'
+app.config['MAX_CONTENT_LENGTH'] = 2 * 1000 * 1000 * 1000 # 2GB 
 app.secret_key = SECRET_KEY
 login_manager = LoginManager()
 login_manager.init_app(app)
-cors = CORS(app)
-app.config['CORS_HEADERS'] = 'Content-Type'
 
+connection = pika.BlockingConnection(
+    pika.ConnectionParameters(
+        host=os.environ['RABBITMQ_HOST'],
+        port=os.environ['RABBITMQ_PORT'],
+        credentials=pika.PlainCredentials(
+            username=os.environ['RABBITMQ_USER'],
+            password=os.environ['RABBITMQ_PWD'],
+        ),
+    )
+)
+channel = connection.channel()
+
+
+# ROUTES
 @app.route('/reports/<id>/comment', methods=['POST']) # Module de rapport
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
 def insert_comment(id):
     LOGGER.info(f'Insert comment to report {id}')
+    # TODO
     return jsonify('Insert comment to report')
 
-@app.route('/reports', methods=['GET']) # Module de rapport
+@app.route('/reports', methods=['GET']) # Module de rapport 
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
 def download_final_report():
     LOGGER.info(f'Download all reports')
+    # TODO
     return jsonify('Download all reports')
-
+    
 @app.route('/reports/<id>', methods=['GET']) # Module de rapport
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
 def download_reports(id):
     LOGGER.info(f'Download reports for user {id}')
+    # TODO
     return jsonify('Download final report')
 
-@app.route('/preprocess', methods=['GET']) # Module Minio
+@app.route('/preprocess/<filename>', methods=['GET']) # Module Minio
 @cross_origin()
 @check_access(Role.BRAININNOV)
-def download_preprocessed_data():
-    LOGGER.info(f'Download preprocessed data')
-    return jsonify('Download preprocessed data')
+def download_preprocessed_data(filename:str):
+    LOGGER.info(f'Download Preprocessing Data')
+    response = requests.get(f'http://{RAW_STORAGE_URL}/raw/{filename}')
+    return Response(response.content, mimetype='application/octet-stream', headers={"Content-Disposition": f"attachment;filename={filename}"})
 
 @app.route('/preprocess', methods=['POST']) # Module de Preprocessing
 @cross_origin()
 @check_access(Role.BRAININNOV)
 def load_data():
-    LOGGER.info(f'Load data')
-    return jsonify('Load data (preprocessed or raw)')
+    file = request.files['data']
+    filename = file.filename
+    
+    LOGGER.info(f'Upload for file: {filename}')
+    
+    req = requests.post(f'http://{RAW_STORAGE_URL}/raw/{filename}', file)
+    if req.status_code == 200:
+        _publish_to_preprocess_queue(filename)
+    return req.json(), req.status_code
 
 @app.route('/files', methods=['GET']) # Module: READ API
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
-def getFiles():
-    LOGGER.info(f'Get files')
-    return jsonify('Get files from db (Mongo) for user')
+def get_raw_files_name():
+    req = requests.get(f'http://{RAW_STORAGE_URL}/raw/filenames')
+    return req.json(), req.status_code
 
 @app.route('/login', methods=['POST'])
 @cross_origin()
@@ -70,6 +101,22 @@ def load_user(request):
         return None
     login_user(user)
     return user
+
+def _publish_to_preprocess_queue(data: str):
+    body = json.dumps({
+        'data': data
+    })
+
+    channel.basic_publish(
+        exchange='',
+        routing_key=os.environ['PREPROCESS_QUEUE'],
+        body=body,
+        properties=pika.BasicProperties(
+            delivery_mode=2, # make message persistent
+        )
+    )
+
+    LOGGER.info(f'Message sent to preprocess queue')
 
 if __name__ == '__main__':
     port = int(os.environ.get('GATEWAY_SERVER_PORT', 8080))
