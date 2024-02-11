@@ -72,8 +72,8 @@ services:
         # TODO change
         RABBITMQ_USER: "admin"
         RABBITMQ_PWD: "rabbitmq"
-        RAW_STORAGE_URL: raw-storage:9003
-        WRITE_API_URL: "database_write_api:9095"
+        RAW_STORAGE_HOST: raw-storage:9003
+        WRITE_API_HOST: "database_write_api:9095"
       depends_on:
         rabbitmq:
           condition: service_healthy
@@ -87,6 +87,7 @@ services:
         PYTHONUNBUFFERED: 1
         INFERENCE_BATCH_SIZE: 8 # TODO adjust with respect to the host
         WRITE_API_HOST: "database_write_api:9095"
+        READ_API_HOST: "database_read_api:9093"
         INFERENCE_QUEUE: "inference_queue"
         RABBITMQ_HOST: rabbitmq
         RABBITMQ_PORT: 5672
