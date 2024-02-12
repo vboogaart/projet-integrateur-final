@@ -73,7 +73,7 @@ def preprocess(data: dict) -> dict:
         dict: The preprocessed data.
     """
     LOGGER.info("Preprocessing data...")
-    convert_file(data["file_content"], data['extension'])
+    data = convert_file(data["file_content"], data['extension'])
     LOGGER.info("Preprocessing data done!")
     return data
 

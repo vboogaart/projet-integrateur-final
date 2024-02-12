@@ -68,8 +68,8 @@ def download_preprocessed_data(filename:str):
     return Response(response.content, mimetype='application/octet-stream', headers={"Content-Disposition": f"attachment;filename={filename}"})
 
 @app.route('/preprocess', methods=['POST']) # Module de Preprocessing
-#@cross_origin()
-#@check_access(Role.BRAININNOV)
+@cross_origin()
+@check_access(Role.BRAININNOV)
 def load_data():
     file = request.files['data']
     filename = file.filename

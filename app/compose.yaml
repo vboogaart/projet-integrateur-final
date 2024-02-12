@@ -15,7 +15,7 @@ services:
         SECRET_KEY: ${SECRET_KEY}
         RAW_STORAGE_URL: raw-storage:9000
 
-        #RABBIT MQ PARAM
+        RABBIT MQ PARAM
         PREPROCESS_QUEUE: "preprocess_queue"
         RABBITMQ_HOST: rabbitmq
         RABBITMQ_PORT: 5672
@@ -69,7 +69,7 @@ services:
         INFERENCE_QUEUE: "inference_queue"
         RABBITMQ_HOST: rabbitmq
         RABBITMQ_PORT: 5672
-        # TODO change
+         TODO change
         RABBITMQ_USER: "admin"
         RABBITMQ_PWD: "rabbitmq"
         RAW_STORAGE_URL: raw-storage:9000
@@ -78,59 +78,59 @@ services:
         rabbitmq:
           condition: service_healthy
 
-    # inference:
-    #   build:
-    #     dockerfile: ./inference/Dockerfile
-    #     context: ./services/
-    #     target: builder
-    #   environment:
-    #     PYTHONUNBUFFERED: 1
-    #     INFERENCE_BATCH_SIZE: 8 # TODO adjust with respect to the host
-    #     WRITE_API_HOST: "database_write_api:9095"
-    #     INFERENCE_QUEUE: "inference_queue"
-    #     RABBITMQ_HOST: rabbitmq
-    #     RABBITMQ_PORT: 5672
-    #     # TODO change
-    #     RABBITMQ_USER: "admin"
-    #     RABBITMQ_PWD: "rabbitmq"
-    #   depends_on:
-    #     rabbitmq:
-    #       condition: service_healthy
-    #   deploy:
-    #     resources:
-    #       limits:
-    #         cpus: "8"
-    #         memory: 16GB
+    inference:
+       build:
+         dockerfile: ./inference/Dockerfile
+         context: ./services/
+         target: builder
+       environment:
+         PYTHONUNBUFFERED: 1
+         INFERENCE_BATCH_SIZE: 8  TODO adjust with respect to the host
+         WRITE_API_HOST: "database_write_api:9095"
+         INFERENCE_QUEUE: "inference_queue"
+         RABBITMQ_HOST: rabbitmq
+         RABBITMQ_PORT: 5672
+          TODO change
+         RABBITMQ_USER: "admin"
+         RABBITMQ_PWD: "rabbitmq"
+       depends_on:
+         rabbitmq:
+           condition: service_healthy
+       deploy:
+         resources:
+           limits:
+             cpus: "8"
+             memory: 16GB
 
-    # database_write_api:
-    #   build:
-    #     dockerfile: ./database_write_api/Dockerfile
-    #     context: ./services/
-    #     target: builder
-    #   stop_signal: SIGINT
-    #   environment:
-    #     FLASK_PORT: 9095
-    #     FLASK_DEBUG: 1
-    #     DATABASE_ENDPOINT: mongodb+srv://user:admin2@cluster0.41hvs.mongodb.net/?retryWrites=true&w=majority
-    #     DATABASE_NAME: LOG89xx-21
-    #   ports:
-    #     - "9095:9095"
-    #     - "5691:5691"
+    database_write_api:
+       build:
+         dockerfile: ./database_write_api/Dockerfile
+         context: ./services/
+         target: builder
+       stop_signal: SIGINT
+       environment:
+         FLASK_PORT: 9095
+         FLASK_DEBUG: 1
+         DATABASE_ENDPOINT: mongodb+srv://user:admin2@cluster0.41hvs.mongodb.net/?retryWrites=true&w=majority
+         DATABASE_NAME: LOG89xx-21
+       ports:
+         - "9095:9095"
+         - "5691:5691"
 
-    # database_read_api:
-    #   build:
-    #     dockerfile: ./database_read_api/Dockerfile
-    #     context: ./services/
-    #     target: builder
-    #   stop_signal: SIGINT
-    #   environment:
-    #     FLASK_PORT: 9093
-    #     FLASK_DEBUG: 1
-    #     DATABASE_ENDPOINT: mongodb+srv://admin2:admin2@cluster0.41hvs.mongodb.net/?retryWrites=true&w=majority
-    #     DATABASE_NAME: LOG89xx-21
-    #   ports:
-    #     - "9093:9093"
-    #     - "5680:5680"
+    database_read_api:
+       build:
+         dockerfile: ./database_read_api/Dockerfile
+         context: ./services/
+         target: builder
+       stop_signal: SIGINT
+       environment:
+         FLASK_PORT: 9093
+         FLASK_DEBUG: 1
+         DATABASE_ENDPOINT: mongodb+srv://admin2:admin2@cluster0.41hvs.mongodb.net/?retryWrites=true&w=majority
+         DATABASE_NAME: LOG89xx-21
+       ports:
+         - "9093:9093"
+         - "5680:5680"
 
     raw-storage:
       build: 
