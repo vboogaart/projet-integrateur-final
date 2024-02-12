@@ -6,3 +6,5 @@ app/.env
 *.pt
 app/services/inference/model
 *.pyc
+model/public/wandb
+model/public/db
