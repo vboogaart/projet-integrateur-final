@@ -59,14 +59,6 @@ def get_data(filename: str):
         LOGGER.error(f'Error getting data from Minio: {e}')
         return None
 
-def save_data(data:dict):
-    try:
-        LOGGER.info("Saving data...")
-        response = requests.put(f'http://{os.environ["WRITE_API_URL"]}/save_data', json=data)
-        LOGGER.info(f'Save preprocessed data done!')
-    except requests.exceptions.RequestException as e:
-        LOGGER.error(f'Error savind data: {e}')
-
 def send_to_inference_queue(channel, data: str, tag):
     body = json.dumps({
         'data': data
@@ -109,30 +101,23 @@ def callback(ch, method, properties, body):
         reject_message(ch, method)
         return
 
+    path = preprocess_req["path"]
+    extension = preprocess_req["path"].split(".")[-1]
+    file_content = get_data(path)
+    LOGGER.info(f'File length: {len(file_content)}')
+    data = {"file_content": file_content, "extension": extension}
     
-    file = get_data(preprocess_req['data'])
-    LOGGER.info(f'File length: {len(file)}')
-
-    is_preprocessed = False
-    if ".json" in preprocess_req['data']:
-        preprocessed = get_preprocessed_content(file)
-        if preprocessed:
-            is_preprocessed = True
-        
-    if not is_preprocessed:
-        preprocessed = preprocess(file)
+    preprocessed = preprocess(data)
     
     if preprocessed is None:
         reject_message(ch, method)
         return
-    
-    save_data(preprocessed)
 
-    send_to_inference_queue(
-        channel=channel,
-        data=preprocessed, 
-        tag=method.delivery_tag
-    )
+    # send_to_inference_queue(
+    #     channel=channel,
+    #     data=preprocessed, 
+    #     tag=method.delivery_tag
+    # )
     
     LOGGER.info(f'Preprocess done for msg #{method.delivery_tag}')
     

@@ -1,10 +1,9 @@
 PREPROCESSING_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
-        'data': { 'type': 'string' }, # TODO Change for file location
-        'extension': {'type': 'string'},
+        'path': { 'type': 'string' },
     },
-    'required': ['data'],
+    'required': ['path'],
     "additionalProperties": False,
 }
 

@@ -1,22 +1,14 @@
 # syntax=docker/dockerfile:1.4
-FROM --platform=$BUILDPLATFORM python:3.10-alpine AS builder
+FROM python:3 AS builder
 
 WORKDIR /src
 COPY ./preprocess/requirements.txt /src
+RUN apt update
+RUN apt-get update && apt-get install -y swig && apt-get install -y libgl1-mesa-glx && apt-get install -y  poppler-utils
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip3 install -r requirements.txt
 
 COPY ./preprocess/*.py .
-RUN ls ..
 COPY ./*.py .
-
-CMD ["python3", "preprocess.py"]
-
-FROM builder as dev-envs
-
-RUN <<EOF
-apk update
-apk add git
-EOF
 
 CMD ["python3", "preprocess.py"]

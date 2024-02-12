@@ -1,10 +1,10 @@
 import uuid
 from pdf2image import convert_from_path
 import cv2
-import pytesseract
-pytesseract.pytesseract.tesseract_cmd = r'/usr/bin/tesseract'
 from paddleocr import PaddleOCR
+from logger import setup_logger
 
+LOGGER = setup_logger(name=__name__)
 
 def do_image_ocr(path: str) -> list:
     ocr = PaddleOCR(use_angle_cls=False, lang='fr')
@@ -12,20 +12,25 @@ def do_image_ocr(path: str) -> list:
     results = ocr.ocr(image, cls=True)
     digital_text = []
     handwritten_text = []
-    for result in results:
-        if result[1][1] > 90: 
-            digital_text.append(result)
-            continue
-        handwritten_text.append(result)
+    for idx in range(len(results)):
+        res = results[idx]
+        for line in res:
+            LOGGER.info(line[1][1])
+            if line[1][1] > 0.90: 
+                digital_text.append(line)
+                continue
+            handwritten_text.append(line)
+    
     return [digital_text, handwritten_text]
         
 
 def convert_image_pdf(path: str) -> str:
+    LOGGER.info("EXTRACTING_PDF_IMAGEs...")
     images = convert_to_image(path)
     text = ''
     for image_path in images:
-        results = do_image_ocr(image_path)[0]
-        for result in results:
+        results = do_image_ocr(image_path)
+        for result in results[0]:
             text += result[1][0]
     return text
 
