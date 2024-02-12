@@ -1,3 +1,5 @@
+import json
+import jsonschema
 from simplify_docx import simplify
 import base64
 from pypdf import PdfReader
@@ -7,6 +9,7 @@ import requests
 import os
 from logger import setup_logger
 from convert_image import convert_image_pdf
+from schemas import TREATED_DATA_JSON_SCHEMA
 
 LOGGER = setup_logger(name=__name__)
 
@@ -56,7 +59,15 @@ def convert_json(path: str) -> dict:
     Returns:
         dict: Converted data.
     """
-    return format_data("", {})
+    is_preprocessed = False
+    with open(path, 'r') as file:
+        file_content = parse_json(file)
+    preprocessed = get_preprocessed_content(file_content)
+    if preprocessed:
+        is_preprocessed = True
+    #TODO: implement json processing?    
+    #if not is_preprocessed:
+        #preprocessed = preprocess(file)
 
 def convert_pdf(path: str) -> dict:
     """
@@ -166,3 +177,54 @@ def delete_temp_file(path: str) -> None:
         path (str): The path to the file to be deleted.
     """
     os.remove(path)
+
+
+def get_preprocessed_content(path : str):
+    """
+    Get preprocessed content.
+
+    Parameters:
+        file (json): The JSON file.
+
+    Returns:
+        dict | None: The preprocessed content if successful, None otherwise.
+    """
+    with open(path, 'r') as file:
+        preprocessed = parse_json(file)
+    if preprocessed is None:
+        return None
+    return preprocessed if is_req_valid(file, TREATED_DATA_JSON_SCHEMA) else None
+
+def parse_json(body: str | bytes) -> dict | None:
+    """
+    Parse JSON data from a string or bytes.
+
+    Parameters:
+        body (str | bytes): The JSON data to parse.
+
+    Returns:
+        dict | None: The parsed JSON data if successful, None if parsing fails.
+    """
+    try:
+        return json.loads(body)
+    except ValueError as e:
+        LOGGER.error(f'Preprocessing msg not JSON: {e}')
+        return None
+
+def is_req_valid(req: dict, schema) -> bool:
+    """
+    Validate a request against a JSON schema.
+
+    Parameters:
+        req (dict): The request to validate.
+        schema: The JSON schema to validate against.
+
+    Returns:
+        bool: True if the request is valid according to the schema, False otherwise.
+    """
+    try:
+        jsonschema.validate(req, schema)
+        return True
+    except jsonschema.ValidationError as e:
+        LOGGER.error(f'Preprocessing Object Schema Validation Error {e.message}')
+        return False

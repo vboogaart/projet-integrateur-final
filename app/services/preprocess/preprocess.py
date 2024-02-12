@@ -5,10 +5,12 @@ import jsonschema
 import json
 from schemas import PREPROCESSING_JSON_SCHEMA, TREATED_DATA_JSON_SCHEMA
 from logger import setup_logger
-from convert_file import convert_file
+from convert_file import convert_file, parse_json, is_req_valid
 import requests
 
 LOGGER = setup_logger(name=__name__)
+WRITE_API_URL = f'http://{os.environ["WRITE_API_HOST"]}/save_data'
+RAW_API_URL = f'http://{os.environ["RAW_STORAGE_HOST"]}/raw'
 
 LOGGER.info('Preprocessing Service Starting')
 
@@ -27,40 +29,6 @@ channel = connection.channel()
 channel.queue_declare(queue=os.environ['PREPROCESS_QUEUE'], durable=True)
 
 LOGGER.info('Waiting for messages.')
-
-def parse_json(body: str | bytes) -> dict | None:
-    """
-    Parse JSON data from a string or bytes.
-
-    Parameters:
-        body (str | bytes): The JSON data to parse.
-
-    Returns:
-        dict | None: The parsed JSON data if successful, None if parsing fails.
-    """
-    try:
-        return json.loads(body)
-    except ValueError as e:
-        LOGGER.error(f'Preprocessing msg not JSON: {e}')
-        return None
-
-def is_req_valid(req: dict, schema) -> bool:
-    """
-    Validate a request against a JSON schema.
-
-    Parameters:
-        req (dict): The request to validate.
-        schema: The JSON schema to validate against.
-
-    Returns:
-        bool: True if the request is valid according to the schema, False otherwise.
-    """
-    try:
-        jsonschema.validate(req, schema)
-        return True
-    except jsonschema.ValidationError as e:
-        LOGGER.error(f'Preprocessing Object Schema Validation Error {e.message}')
-        return False
 
 def preprocess(data: dict) -> dict:
     """
@@ -88,7 +56,7 @@ def get_data(filename: str) -> bytes | None:
         bytes | None: The content of the file if retrieval is successful, None otherwise.
     """
     try:
-        response = requests.get(f'http://{os.environ["RAW_STORAGE_URL"]}/raw/{filename}')
+        response = requests.get(f'{RAW_API_URL}/{filename}')
         if response.status_code == 200:
             return response.content
         return None
@@ -142,21 +110,6 @@ def reject_message(ch, method):
     )
 
 
-def get_preprocessed_content(file: json):
-    """
-    Get preprocessed content.
-
-    Parameters:
-        file (json): The JSON file.
-
-    Returns:
-        dict | None: The preprocessed content if successful, None otherwise.
-    """
-    preprocessed = parse_json(file)
-    if preprocessed is None:
-        return None
-    return preprocessed if is_req_valid(file, TREATED_DATA_JSON_SCHEMA) else None
-
 
 def callback(ch, method, properties, body):
     """
@@ -190,7 +143,7 @@ def callback(ch, method, properties, body):
     data = {"file_content": file_content, "extension": extension}
 
     preprocessed = preprocess(data)
-
+    
     if preprocessed is None:
         reject_message(ch, method)
         return
