@@ -1,16 +1,4 @@
 services:
-    web:
-      image: nginx
-      volumes:
-        - ./services/nginx/nginx.conf:/tmp/nginx.conf
-      environment: 
-        - AUTH_SERVER_ADDR=authentication:8080  
-      command: /bin/bash -c "envsubst < /tmp/nginx.conf > /etc/nginx/conf.d/default.conf && nginx -g 'daemon off;'" 
-      ports:
-        - 80:80
-      depends_on:
-        - authentication
-
     authentication:
       build: 
         context: ./services
@@ -25,10 +13,21 @@ services:
         MONGODB_AUTH_PASSWORD: ${MONGODB_AUTH_PASSWORD}
         MONGODB_HOSTNAME: mongo_auth
         SECRET_KEY: ${SECRET_KEY}
+        RAW_STORAGE_URL: raw-storage:9003
+
+        #RABBIT MQ PARAM
+        PREPROCESS_QUEUE: "preprocess_queue"
+        RABBITMQ_HOST: rabbitmq
+        RABBITMQ_PORT: 5672
+        RABBITMQ_USER: "admin"
+        RABBITMQ_PWD: "rabbitmq"
       ports:
-        - 8080:8080
+        - 80:8080
       depends_on:
-        - mongo_auth
+        mongo_auth:
+          condition: service_started
+        rabbitmq:
+          condition: service_healthy
 
     mongo_auth:
         image: mongo
@@ -73,6 +72,8 @@ services:
         # TODO change
         RABBITMQ_USER: "admin"
         RABBITMQ_PWD: "rabbitmq"
+        RAW_STORAGE_HOST: raw-storage:9003
+        WRITE_API_HOST: "database_write_api:9095"
       depends_on:
         rabbitmq:
           condition: service_healthy
@@ -86,6 +87,7 @@ services:
         PYTHONUNBUFFERED: 1
         INFERENCE_BATCH_SIZE: 8 # TODO adjust with respect to the host
         WRITE_API_HOST: "database_write_api:9095"
+        READ_API_HOST: "database_read_api:9093"
         INFERENCE_QUEUE: "inference_queue"
         RABBITMQ_HOST: rabbitmq
         RABBITMQ_PORT: 5672
@@ -131,5 +133,32 @@ services:
         - "9093:9093"
         - "5680:5680"
 
+    raw-storage:
+      build: 
+        context: ./services
+        dockerfile: ./blob_storage/Dockerfile
+        target: builder
+      environment:
+        MINIO_PORT: 9003
+        MINIO_SERVER_URL: minio:9000
+        MINIO_ACCESS_KEY_ID : ${MINIO_ROOT_USER}
+        MINIO_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+        MINIO_BUCKET_NAME: "file-storage"
+      depends_on:
+        - minio
+
+    minio:
+      image: minio/minio
+      environment:
+        MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+        MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      ports:
+        - '9000:9000'
+        - '9001:9001'
+      volumes:
+        - 'minio_data:/data'
+      command: server --console-address ":9001" /data
+
 volumes:
   mongodb_auth:
+  minio_data:
