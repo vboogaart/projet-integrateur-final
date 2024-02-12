@@ -10,15 +10,34 @@ from convert_image import convert_image_pdf
 
 LOGGER = setup_logger(name=__name__)
 
-def convert_file(file_bytes : bytes, extension: str) -> dict:
-    path : str = save_file(file_bytes, extension)
-    if extension == "docx": return convert_docx(path)
-    data = convert_pdf(path)
+def convert_file(file_bytes: bytes, extension: str) -> dict:
+    """
+    Convert the file bytes to the specified format.
+
+    Parameters:
+        file_bytes (bytes): The bytes of the file to be converted.
+        extension (str): The extension of the file.
+
+    Returns:
+        dict: Converted data.
+    """
+    path = save_file(file_bytes, extension)
+    if extension == "docx": data = convert_docx(path)
+    elif extension == "pdf": data = convert_pdf(path)
+    elif extension == "json": data = convert_json(path)
     delete_temp_file(path)
     return data
-    
 
 def convert_docx(path: str) -> dict:
+    """
+    Convert a DOCX file to text.
+
+    Parameters:
+        path (str): The path to the DOCX file.
+
+    Returns:
+        dict: Converted data.
+    """
     LOGGER.info("EXTRACTING_WORD...")
     my_doc = docx.Document(path)
     json_file = simplify(my_doc)
@@ -27,18 +46,48 @@ def convert_docx(path: str) -> dict:
     save_data(data)
     return data
 
-def convert_pdf(path: str) -> PdfReader:
+def convert_json(path: str) -> dict:
+    """
+    Convert a JSON file to text. NOT_IMPLEMENTED
+
+    Parameters:
+        path (str): The path to the PDF file.
+
+    Returns:
+        dict: Converted data.
+    """
+    return format_data("", {})
+
+def convert_pdf(path: str) -> dict:
+    """
+    Convert a PDF file to text.
+
+    Parameters:
+        path (str): The path to the PDF file.
+
+    Returns:
+        dict: Converted data.
+    """
     LOGGER.info("EXTRACTING_PDF...")
     reader = PdfReader(path)
     text = extract_pdf_words(reader)
-    if not text: text = convert_image_pdf(path)
+    if not text:
+        text = convert_image_pdf(path)
     data = format_data(text, {})
     save_data(data)
     return data
 
-
-
 def save_file(file_bytes: bytes, extension: str) -> str:
+    """
+    Save the file to a temporary directory.
+
+    Parameters:
+        file_bytes (bytes): The bytes of the file.
+        extension (str): The extension of the file.
+
+    Returns:
+        str: The path to the saved file.
+    """
     directory = './data/temp/'
     os.makedirs(directory, exist_ok=True)
     path = f"./data/temp/{str(uuid.uuid1())}.{extension}"
@@ -46,10 +95,20 @@ def save_file(file_bytes: bytes, extension: str) -> str:
         output_file.write(file_bytes)
     return path
 
+def extract_docx_words(object: dict, text='') -> str:
+    """
+    Extract text from a DOCX file.
 
-def extract_docx_words(object: dict, text = '') -> str:
+    Parameters:
+        object (dict): The JSON representation of the DOCX file.
+        text (str): Accumulated text.
+
+    Returns:
+        str: Extracted text.
+    """
     if isinstance(object, dict):
-        if object["TYPE"] == "text": return text + object["VALUE"]
+        if object["TYPE"] == "text":
+            return text + object["VALUE"]
         text = extract_docx_words(object["VALUE"], text)
     if isinstance(object, list):
         for elem in object:
@@ -57,22 +116,53 @@ def extract_docx_words(object: dict, text = '') -> str:
     return text
 
 def extract_pdf_words(reader: PdfReader) -> str:
+    """
+    Extract text from a PDF file.
+
+    Parameters:
+        reader (PdfReader): The PdfReader object representing the PDF file.
+
+    Returns:
+        str: Extracted text.
+    """
     text = ""
-    for page in reader.pages: text = text + page.extract_text()
+    for page in reader.pages:
+        text += page.extract_text()
     return text
 
-
 def format_data(text: str, labels: dict = {}) -> dict:
-    return { "labels": labels, "text": text }
+    """
+    Format the data.
+
+    Parameters:
+        text (str): The extracted text.
+        labels (dict): Optional labels for the text.
+
+    Returns:
+        dict: Formatted data.
+    """
+    return {"labels": labels, "text": text}
 
 def save_data(data: dict) -> None:
+    """
+    Save the data.
+
+    Parameters:
+        data (dict): The data to be saved.
+    """
     try:
         LOGGER.info("Saving data...")
         LOGGER.info(data)
         response = requests.put(f'http://{os.environ["WRITE_API_URL"]}/save_data', json=data)
         LOGGER.info(f'Save preprocessed data done!')
     except requests.exceptions.RequestException as e:
-        LOGGER.error(f'Error savind data: {e}')
+        LOGGER.error(f'Error saving data: {e}')
 
 def delete_temp_file(path: str) -> None:
+    """
+    Delete the temporary file.
+
+    Parameters:
+        path (str): The path to the file to be deleted.
+    """
     os.remove(path)

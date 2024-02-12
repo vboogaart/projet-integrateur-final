@@ -7,6 +7,15 @@ from logger import setup_logger
 LOGGER = setup_logger(name=__name__)
 
 def do_image_ocr(path: str) -> list:
+    """
+    Perform OCR (Optical Character Recognition) on an image.
+
+    Parameters:
+        path (str): The path to the image file.
+
+    Returns:
+        list: A list containing digital and handwritten text recognized from the image.
+    """
     ocr = PaddleOCR(use_angle_cls=False, lang='fr')
     image = cv2.imread(path)
     results = ocr.ocr(image, cls=True)
@@ -16,16 +25,24 @@ def do_image_ocr(path: str) -> list:
         res = results[idx]
         for line in res:
             LOGGER.info(line[1][1])
-            if line[1][1] > 0.90: 
+            if line[1][1] > 0.90:
                 digital_text.append(line)
                 continue
             handwritten_text.append(line)
     
     return [digital_text, handwritten_text]
-        
 
 def convert_image_pdf(path: str) -> str:
-    LOGGER.info("EXTRACTING_PDF_IMAGEs...")
+    """
+    Convert images embedded in a PDF to text using OCR.
+
+    Parameters:
+        path (str): The path to the PDF file containing images.
+
+    Returns:
+        str: Extracted text from the images in the PDF.
+    """
+    LOGGER.info("EXTRACTING_PDF_IMAGES...")
     images = convert_to_image(path)
     text = ''
     for image_path in images:
@@ -34,10 +51,16 @@ def convert_image_pdf(path: str) -> str:
             text += result[1][0]
     return text
 
-
-
-
 def convert_to_image(path: str) -> list:
+    """
+    Convert each page of a PDF to an image.
+
+    Parameters:
+        path (str): The path to the PDF file.
+
+    Returns:
+        list: A list of paths to the converted image files.
+    """
     pdfs = rf"{path}"
     pages = convert_from_path(pdfs, 350)
     image_list = []
