@@ -92,8 +92,8 @@ def process_batch(batch: list[dict], inference_handler: InferenceHandler):
     LOGGER.info('Batch Ready to be processed')
     LOGGER.info(f'Batch length {len(batch)}')
     
-    unpacked = [item['data'] for item in batch]
-    data = [get_data(filename).decode() for filename in unpacked]
+    unpacked = [item['id'] for item in batch]
+    data = [get_text(data_id) for data_id in unpacked]
     results = inference_handler.process(data)
 
     LOGGER.debug(f'Predictions: {results}')
@@ -126,7 +126,7 @@ def save_predictions(text_batch: list[str], batch_results: list[dict]):
     for body in bodies:
         send_prediction(body)
 
-def get_data(filename: str):
+def get_text(data_id: str):
     """
     Fetches data from the read API.
 
@@ -136,9 +136,9 @@ def get_data(filename: str):
         str: The fetched data.
     """
     try:
-        response = requests.get(READ_API_URL,params={'filename': filename})
+        response = requests.get(READ_API_URL, params={'id': data_id})
         if response.status_code == 200:
-            return response.content
+            return json.loads(response.content.decode())[0]['text']
         return None
     except requests.exceptions.RequestException as e:
         LOGGER.error(f'Error getting data from Minio: {e}')
