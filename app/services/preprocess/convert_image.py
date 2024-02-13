@@ -24,7 +24,6 @@ def do_image_ocr(path: str) -> list:
     for idx in range(len(results)):
         res = results[idx]
         for line in res:
-            LOGGER.info(line[1][1])
             if line[1][1] > 0.90:
                 digital_text.append(line)
                 continue
