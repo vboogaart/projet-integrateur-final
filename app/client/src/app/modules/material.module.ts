@@ -1,7 +1,7 @@
 // import { DragDropModule } from '@angular/cdk/drag-drop';
 import { NgModule } from '@angular/core';
 // import { MatAutocompleteModule } from '@angular/material/autocomplete';
-// import { MatButtonModule } from '@angular/material/button';
+import { MatButtonModule } from '@angular/material/button';
 // import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatCardModule } from '@angular/material/card';
 // import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -10,12 +10,11 @@ import { MatCardModule } from '@angular/material/card';
 // import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 // import { MatDividerModule } from '@angular/material/divider';
 // import { MatExpansionModule } from '@angular/material/expansion';
-// import { MatFormFieldModule } from '@angular/material/form-field';
-// import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatFormFieldModule } from '@angular/material/form-field';
 // import { MatRippleModule } from '@angular/material/core';
 // import { MatGridListModule } from '@angular/material/grid-list';
-// import { MatIconModule } from '@angular/material/icon';
-// import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 // import { MatListModule } from '@angular/material/list';
 // import { MatMenuModule } from '@angular/material/menu';
 // import { MatPaginatorModule } from '@angular/material/paginator';
@@ -31,12 +30,12 @@ import { MatCardModule } from '@angular/material/card';
 // import { MatStepperModule } from '@angular/material/stepper';
 // import { MatTableModule } from '@angular/material/table';
 // import { MatTabsModule } from '@angular/material/tabs';
-// import { MatToolbarModule } from '@angular/material/toolbar';
-// import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 const modules = [
     // MatAutocompleteModule,
-    // MatButtonModule,
+    MatButtonModule,
     // MatButtonToggleModule,
     MatCardModule,
     // MatCheckboxModule,
@@ -46,11 +45,10 @@ const modules = [
     // MatDialogModule,
     // MatDividerModule,
     // MatExpansionModule,
-    // MatFormFieldModule,
-    // MatFormFieldModule,
+    MatFormFieldModule,
     // MatGridListModule,
-    // MatIconModule,
-    // MatInputModule,
+    MatIconModule,
+    MatInputModule,
     // MatListModule,
     // MatMenuModule,
     // MatPaginatorModule,
@@ -66,8 +64,8 @@ const modules = [
     // MatStepperModule,
     // MatTableModule,
     // MatTabsModule,
-    // MatToolbarModule,
-    // MatTooltipModule,
+    MatToolbarModule,
+    MatTooltipModule,
     // MatRippleModule,
     // DragDropModule,
 ];
