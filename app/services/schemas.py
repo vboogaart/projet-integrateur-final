@@ -1,13 +1,20 @@
 PREPROCESSING_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
-        'data': { 'type': 'string' } # TODO Change for file location
+        'path': { 'type': 'string' },
+    },
+    'required': ['path'],
+    "additionalProperties": False,
+}
+
+INFERENCE_JSON_SCHEMA = {
+    'type': 'object',
+    'properties': {
+        'data': { 'type': 'string' },
     },
     'required': ['data'],
     "additionalProperties": False,
 }
-
-INFERENCE_JSON_SCHEMA = PREPROCESSING_JSON_SCHEMA
 
 USER_LOGIN_JSON_SCHEMA = {
     'type': 'object',
