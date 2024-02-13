@@ -44,7 +44,7 @@ def save_data_request() -> None:
     result = save_data_wrapper(incoming_request_data)
 
     if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
-    return jsonify({"message": result[1]})
+    return jsonify(result[1])
 
 """
 Flask route to save treated_data.

@@ -9,8 +9,8 @@ from convert_file import convert_file, parse_json, is_req_valid
 import requests
 
 LOGGER = setup_logger(name=__name__)
-WRITE_API_URL = f'http://{os.environ["WRITE_API_HOST"]}/save_data'
-RAW_API_URL = f'http://{os.environ["RAW_STORAGE_HOST"]}/raw'
+WRITE_API_URL = f'http://{os.environ["WRITE_API_URL"]}/save_data'
+RAW_API_URL = f'http://{os.environ["RAW_STORAGE_URL"]}/raw'
 
 LOGGER.info('Preprocessing Service Starting')
 
@@ -64,7 +64,7 @@ def get_data(filename: str) -> bytes | None:
         LOGGER.error(f'Error getting data from Minio: {e}')
         return None
 
-def send_to_inference_queue(channel, data: str, tag):
+def send_to_inference_queue(channel, message: dict, tag):
     """
     Send data to the inference queue.
 
@@ -76,9 +76,7 @@ def send_to_inference_queue(channel, data: str, tag):
     Returns:
         None
     """
-    body = json.dumps({
-        'data': data
-    })
+    body = json.dumps(message)
 
     channel.basic_publish(
         exchange='',
@@ -142,7 +140,7 @@ def callback(ch, method, properties, body):
     LOGGER.info(f'File length: {len(file_content)}')
     data = {"file_content": file_content, "extension": extension}
 
-    preprocessed = preprocess(data)
+    preprocessed= preprocess(data)
     
     if preprocessed is None:
         reject_message(ch, method)
@@ -150,7 +148,7 @@ def callback(ch, method, properties, body):
 
     send_to_inference_queue(
         channel=channel,
-        data=preprocessed,
+        message=preprocessed,
         tag=method.delivery_tag
     )
 

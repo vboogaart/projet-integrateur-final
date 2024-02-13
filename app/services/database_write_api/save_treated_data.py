@@ -50,8 +50,8 @@ Example:
 """
 def process_request(request_data : dict, db: Database) -> list:
     if not validate_request(request_data): return [400, "Save data request is not well formatted"]
-    execute_request(request_data, db)
-    return [201, "data has been saved"]
+    request_data = execute_request(request_data, db)
+    return [201, request_data]
 
 """
 Validate an incoming report to save.
@@ -81,6 +81,7 @@ Args:
     request_data (dict): The request data containing information for saving the report.
 
 """
-def execute_request(request_data: dict, db: Database) -> None:
+def execute_request(request_data: dict, db: Database) -> dict:
     if not request_data.get("id"): request_data["id"] = str(uuid.uuid4())
-    db["treated_data"].insert_one(request_data)
+    db["treated_data"].insert_one(request_data.copy())
+    return request_data
