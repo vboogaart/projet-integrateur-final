@@ -10,8 +10,6 @@ COPY ./database_read_api/*.py .
 RUN ls ..
 COPY ./*.py .
 
-COPY . .
-
 CMD ["python3", "read_api.py"]
 
 FROM builder as dev-envs

@@ -10,8 +10,6 @@ COPY ./database_write_api/*.py .
 RUN ls ..
 COPY ./*.py .
 
-COPY . .
-
 CMD ["python3", "write_api.py"]
 
 FROM builder as dev-envs

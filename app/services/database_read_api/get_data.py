@@ -18,7 +18,7 @@ Returns:
         - A list of MongoDB document in JSON format.
 
 Example:
-    >>> result = process_request({id: 1, "labels": "lung_cancer:True,liver_cancer:False"})
+    >>> result = process_request({id: 1})
     >>> print(result)
     [200, [list of MongoDB documents in JSON]]
 """
@@ -100,11 +100,6 @@ def build_query(request_data : dict) -> dict:
     if request_data.get("or"): operator = "$or"
     query = {operator: []}
     if request_data.get("id"): query[operator].append({"id": request_data.get("id") })
-    if request_data.get("labels"):
-        for label in request_data.get("labels").split(","):
-            key, value = label.split(":")
-            query[operator].append({f"labels.{key}": value })
-    
     if request_data.get("text"): query[operator].append({"text": {"$regex": re.compile(request_data.get("text"), re.IGNORECASE)}})
     if not len(query[operator]): return {}
     return query

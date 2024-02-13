@@ -45,9 +45,8 @@ def convert_docx(path: str) -> dict:
     my_doc = docx.Document(path)
     json_file = simplify(my_doc)
     text = extract_docx_words(json_file)
-    data = format_data(text, {})
-    save_data(data)
-    return data
+    data_id : str = save_data(text)
+    return format_data(data_id)
 
 def convert_json(path: str) -> dict:
     """
@@ -84,9 +83,9 @@ def convert_pdf(path: str) -> dict:
     text = extract_pdf_words(reader)
     if not text:
         text = convert_image_pdf(path)
-    data = format_data(text, {})
-    save_data(data)
-    return data
+
+    data_id = save_data(text)
+    return format_data(data_id)
 
 def save_file(file_bytes: bytes, extension: str) -> str:
     """
@@ -141,20 +140,19 @@ def extract_pdf_words(reader: PdfReader) -> str:
         text += page.extract_text()
     return text
 
-def format_data(text: str, labels: dict = {}) -> dict:
+def format_data(data_id: str) -> dict:
     """
     Format the data.
 
     Parameters:
         text (str): The extracted text.
-        labels (dict): Optional labels for the text.
 
     Returns:
         dict: Formatted data.
     """
-    return {"labels": labels, "text": text}
+    return { "id": data_id }
 
-def save_data(data: dict) -> None:
+def save_data(text: str) -> str:
     """
     Save the data.
 
@@ -163,9 +161,10 @@ def save_data(data: dict) -> None:
     """
     try:
         LOGGER.info("Saving data...")
-        LOGGER.info(data)
-        response = requests.put(f'http://{os.environ["WRITE_API_URL"]}/save_data', json=data)
+        response = requests.put(f'http://{os.environ["WRITE_API_URL"]}/save_data', json={"text": text})
+        print('response', response.text)
         LOGGER.info(f'Save preprocessed data done!')
+        return json.loads(response.text)['id']
     except requests.exceptions.RequestException as e:
         LOGGER.error(f'Error saving data: {e}')
 
