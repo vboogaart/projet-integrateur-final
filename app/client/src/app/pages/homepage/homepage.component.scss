@@ -1,0 +1,16 @@
+#home {
+  display: flex;
+  flex-direction: row;
+  flex-basis: 50%;
+  border: 2px solid black;
+}
+
+#logo {
+  flex-grow: 1.75;
+  border: 2px solid red;
+}
+
+#login {
+  flex-grow: 1;
+  border: 2px solid yellow;
+}

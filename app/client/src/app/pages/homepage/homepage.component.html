@@ -1,0 +1,26 @@
+<div id="home">
+  <div id="logo">
+    <img src="../assets/images/logo.png" alt="logo" />
+  </div>
+  <form id="login">
+    <mat-form-field>
+      <mat-label>{{ displayFrench ? displayController.LOGIN.EMAIL.LABEL.FR : displayController.LOGIN.EMAIL.LABEL.EN }}</mat-label>
+      <input matInput [formControl]="email" required>
+      <mat-error *ngIf="email.invalid && (email.dirty || email.touched)">
+        {{getEmailErrorMessage()}}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>{{ displayFrench ? displayController.LOGIN.PASSWORD.LABEL.FR : displayController.LOGIN.PASSWORD.LABEL.EN }}</mat-label>
+      <input matInput [formControl]="password" [type]="hidePassword ? 'password' : 'text'" required>
+      <mat-error *ngIf="password.invalid && (password.dirty || password.touched)">
+        {{getPasswordErrorMessage()}}
+      </mat-error>
+
+      <button mat-icon-button matSuffix (click)="switchHiddenPassword()" [attr.aria-label]="displayFrench ? displayController.LOGIN.PASSWORD.HIDE.AREA_LABEL.FR : displayController.LOGIN.PASSWORD.HIDE.AREA_LABEL.EN" [attr.aria-pressed]="hidePassword">
+        <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+      </button>
+    </mat-form-field>
+  </form>
+</div>
