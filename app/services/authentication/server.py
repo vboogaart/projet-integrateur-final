@@ -102,9 +102,9 @@ def load_user(request):
     login_user(user)
     return user
 
-def _publish_to_preprocess_queue(data: str):
+def _publish_to_preprocess_queue(path: str):
     body = json.dumps({
-        'data': data
+        'path': path
     })
 
     channel.basic_publish(
