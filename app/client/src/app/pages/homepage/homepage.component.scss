@@ -96,3 +96,8 @@ mat-form-field {
     transform: translateY(0);
   }
 }
+
+button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

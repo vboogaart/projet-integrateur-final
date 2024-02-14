@@ -5,11 +5,13 @@ import { Router } from '@angular/router';
 import { Credentials } from '@app/classes/credentials';
 import { Language } from '@app/classes/language';
 import { __Routes } from '@app/classes/routes';
+import { StorageKeys } from '@app/classes/storage-keys';
 import { AppRoutingModule } from '@app/modules/app-routing.module';
 import { AuthService } from '@app/services/authentication/auth.service';
 import { LanguageService } from '@app/services/language/language.service';
 import { PreprocessService } from '@app/services/preprocess/preprocess.service';
 import { ReportService } from '@app/services/report/report.service';
+import { StorageManagerService } from '@app/services/storage-manager/storage-manager.service';
 import { StorageService } from '@app/services/storage/storage.service';
 
 @Component({
@@ -54,17 +56,12 @@ export class HomepageComponent implements OnInit {
     this.refreshDisplayLanguage();
   }
 
-  @ViewChild('logo', { static: true }) logoElement!: ElementRef;
-
   private refreshDisplayLanguage(): void {
     this.displayFrench = this.languageService.getLanguage() === Language.FR;
   }
 
   ngOnInit(): void {
-    // Examples for login
-    // const email = "brainInnov"; // health
-    // const password = 'test';
-    // this.authService.login({email, password})
+    this.email.setValue(HomepageComponent.getCredentialsRichPresence());
   }
 
   switchHiddenPassword(): void {
@@ -73,6 +70,10 @@ export class HomepageComponent implements OnInit {
 
   email = new FormControl('', Validators.required);
   password = new FormControl('', [Validators.required]);
+
+  isValidLoginButton(): boolean {
+    return this.email.valid && this.password.valid;
+  }
 
   getEmailErrorMessage() {
     if (!this.email.hasError('required') && !this.email.hasError('email')) return;
@@ -96,7 +97,17 @@ export class HomepageComponent implements OnInit {
 
     if (!this.authService.isAuthenticated$) return;
 
+    this.saveCredentials();
+
     this.router.navigate(__Routes.DASHBOARD);
+  }
+
+  private static getCredentialsRichPresence(): string {
+    return StorageManagerService.getItem(StorageKeys.EMAIL) ?? '';
+  }
+
+  private saveCredentials(): void {
+    StorageManagerService.setItem(StorageKeys.EMAIL, String(this.email.value));
   }
 
   private isValidLogin(credentials: Credentials, enforceRegex: boolean = false): boolean {

@@ -10,7 +10,7 @@
     </div>
     <mat-form-field appearance="fill">
       <mat-label>{{ displayFrench ? displayController.LOGIN.EMAIL.LABEL.FR : displayController.LOGIN.EMAIL.LABEL.EN }}</mat-label>
-      <input matInput [formControl]="email" required>
+      <input matInput [formControl]="email" value="this.getCredentialsRichPresence()" required>
       <mat-error *ngIf="email.invalid && (email.dirty || email.touched)">
         {{getEmailErrorMessage()}}
       </mat-error>
@@ -28,7 +28,7 @@
       </button>
     </mat-form-field>
 
-    <button mat-raised-button color="primary" (click)="submitLogin()">
+    <button mat-raised-button color="primary" (click)="submitLogin()" [disabled]="!isValidLoginButton()" #connectionButton>
       {{ displayFrench ? 'Se connecter' : 'Log in' }}
     </button>
   </form>
