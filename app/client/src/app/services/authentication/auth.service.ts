@@ -37,7 +37,7 @@ export class AuthService {
 
     /**
      * Logs out the user.
-     */
+    */
     public logout() {
         localStorage.removeItem('token');
         this.setIsAuth(false);

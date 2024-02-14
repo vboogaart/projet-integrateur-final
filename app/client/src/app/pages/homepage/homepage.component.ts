@@ -1,8 +1,11 @@
 // import { HttpErrorResponse } from '@angular/common/http';
 import { Component, ElementRef, OnInit, ViewChild, HostListener } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { Credentials } from '@app/classes/credentials';
 import { Language } from '@app/classes/language';
+import { __Routes } from '@app/classes/routes';
+import { AppRoutingModule } from '@app/modules/app-routing.module';
 import { AuthService } from '@app/services/authentication/auth.service';
 import { LanguageService } from '@app/services/language/language.service';
 import { PreprocessService } from '@app/services/preprocess/preprocess.service';
@@ -46,6 +49,7 @@ export class HomepageComponent implements OnInit {
     private readonly preprocessService: PreprocessService,
     private readonly reportService: ReportService,
     private readonly languageService: LanguageService,
+    private readonly router: AppRoutingModule,
   ) {
     this.refreshDisplayLanguage();
   }
@@ -67,7 +71,7 @@ export class HomepageComponent implements OnInit {
     this.hidePassword = !this.hidePassword;
   }
 
-  email = new FormControl('', [Validators.required, Validators.email]);
+  email = new FormControl('', Validators.required);
   password = new FormControl('', [Validators.required]);
 
   getEmailErrorMessage() {
@@ -86,9 +90,13 @@ export class HomepageComponent implements OnInit {
       password: this.password.value,
     } as Credentials;
 
-    if (this.isValidLogin(userCreds)) {
-      this.authService.login(userCreds);
-    }
+    if (!this.isValidLogin(userCreds)) return;
+
+    this.authService.login(userCreds);
+
+    if (!this.authService.isAuthenticated$) return;
+
+    this.router.navigate(__Routes.DASHBOARD);
   }
 
   private isValidLogin(credentials: Credentials, enforceRegex: boolean = false): boolean {
