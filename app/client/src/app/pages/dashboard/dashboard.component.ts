@@ -20,6 +20,12 @@ export class DashboardComponent implements OnInit {
     // TODO link this... this.checkAuthentication();
   }
 
+  FILES = [
+    {
+
+    }
+  ]
+
   checkAuthentication() {
     this.authService.isAuthenticated$
       .pipe(take(1))

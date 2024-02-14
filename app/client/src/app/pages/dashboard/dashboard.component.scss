@@ -5,7 +5,7 @@ html, body {
 
 #dashboard {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   height: 98.65vh;
   text-align: center;
   align-items: center;
@@ -13,28 +13,37 @@ html, body {
   animation: fadeInScaleRotate 1.2s ease-out forwards;
 }
 
+#main-view {
+  flex: 1;
+  flex-grow: 4;
+}
+
 #dashboard > header {
   display: flex;
+  flex: 1;
+  flex-grow: 0.5;
   flex-direction: row;
   justify-content: space-around;
   text-align: center;
   align-items: center;
   vertical-align: middle;
   animation: fadeInScaleRotate 1.5s ease-out forwards;
-  background: black;
+  background: linear-gradient(to bottom, black, black, black, black, white);
   height: 100%;
   width: 100%;
   color: white;
   padding: 10px;
+  padding-bottom: 40px;
 }
 
 #dashboard > header > h1 {
   font-family: 'Parisienne', cursive;
   font-size: 400%;
+  margin-top: 1.25%;
+  margin-right: 10%;
 }
 
 #logoutButton {
-  margin-top: 20px;
   animation: fadeInScaleRotate 1.8s ease-out forwards;
 }
 
@@ -48,3 +57,13 @@ html, body {
     transform: scale(1) rotate(0deg);
   }
 }
+
+.card {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+
