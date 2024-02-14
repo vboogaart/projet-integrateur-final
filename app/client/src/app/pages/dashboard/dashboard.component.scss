@@ -66,4 +66,31 @@ html, body {
   text-align: center;
 }
 
+@keyframes eternalBlob {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.03);
+  }
+}
 
+.status-in-preprocessing, .status-waiting-for-inference, .status-generating-report {
+  animation: eternalBlob 4s infinite;
+}
+
+.status-in-preprocessing, .status-waiting-for-inference, .status-generating-report, .status-error, .status-success {
+  padding: 12px;
+  border-radius: 4px;
+  color: white;
+  font-family: 'Consolas', cursive;
+  font-size: 1em;
+ }
+
+.status-in-preprocessing { background-color: orange; color: black; }
+.status-waiting-for-inference { background-color: yellow; color: black; }
+.status-generating-report { background-color: blue; }
+.status-success { background-color: green; }
+.status-error { background-color: red; }

@@ -11,9 +11,10 @@
   </header>
   <section id="main-view">
     <mat-card class="card" *ngFor="let file of FILES">
-      <mat-card-content>Simple card</mat-card-content>
-      <mat-card-content>Simple card2</mat-card-content>
-      <mat-card-actions>afa</mat-card-actions>
+      <mat-card-content>{{ file.name }}</mat-card-content>
+      <mat-card-content>{{ convertDateToString(file.uploadedDate) }}</mat-card-content>
+      <mat-card-content>{{ file.size }} {{ isFrenchLanguage() ? 'Mo' : 'MB' }}</mat-card-content>
+      <mat-card-content [ngClass]="setStatusClass(file.status)">{{ printFileStatus(file.status) }}</mat-card-content>
     </mat-card>
   </section>
 </section>
