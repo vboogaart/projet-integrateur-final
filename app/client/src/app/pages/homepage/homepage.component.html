@@ -1,9 +1,14 @@
 <div id="home">
-  <div id="logo">
-    <img src="../assets/images/logo.png" alt="logo" />
+  <div id="logo" #logo>
+    <div>
+      <img src="../assets/images/logo.png" alt="logo" />
+    </div>
   </div>
   <form id="login">
-    <mat-form-field>
+    <div>
+      <h1>{{ displayFrench ? 'Connexion' : 'Login' }}</h1>
+    </div>
+    <mat-form-field appearance="fill">
       <mat-label>{{ displayFrench ? displayController.LOGIN.EMAIL.LABEL.FR : displayController.LOGIN.EMAIL.LABEL.EN }}</mat-label>
       <input matInput [formControl]="email" required>
       <mat-error *ngIf="email.invalid && (email.dirty || email.touched)">
@@ -11,7 +16,7 @@
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field>
+    <mat-form-field appearance="fill">
       <mat-label>{{ displayFrench ? displayController.LOGIN.PASSWORD.LABEL.FR : displayController.LOGIN.PASSWORD.LABEL.EN }}</mat-label>
       <input matInput [formControl]="password" [type]="hidePassword ? 'password' : 'text'" required>
       <mat-error *ngIf="password.invalid && (password.dirty || password.touched)">
@@ -22,5 +27,9 @@
         <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
       </button>
     </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="submitLogin()">
+      {{ displayFrench ? 'Se connecter' : 'Log in' }}
+    </button>
   </form>
 </div>

@@ -1,16 +1,98 @@
+html, body { /* Reset just in case */
+  height: 100%;
+  margin: 0;
+}
+
 #home {
   display: flex;
   flex-direction: row;
-  flex-basis: 50%;
-  border: 2px solid black;
+  height: 98.65vh;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
 }
 
 #logo {
+  padding: 22% 10% 22% 10%;
   flex-grow: 1.75;
-  border: 2px solid red;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background: linear-gradient(to right, black, black, black, white);
+  animation: fadeInScaleUp 1s ease-out backwards;
 }
 
 #login {
-  flex-grow: 1;
-  border: 2px solid yellow;
+  padding: 5%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: dropDown 1.8s ease-out forwards;
+}
+
+h1 {
+  font-family: 'Parisienne', cursive;
+  text-align: center;
+  margin-bottom: 20%;
+  font-size: 300%;
+}
+
+mat-form-field {
+  margin-bottom: 12px;
+}
+
+@keyframes fadeInScaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dropDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-100vh);
+  }
+  40% { /* Arrives at the final position with slightly more time allocated for the initial move */
+    opacity: 1;
+    transform: translateY(0vh);
+  }
+  59.25% { /* First rebound overshooting the final position */
+    opacity: 0.40;
+    transform: translateY(-5vh); /* Overshoot downwards */
+  }
+  70% { /* Moving back towards the final position */
+    opacity: 1;
+    transform: translateY(0vh); /* Overshoot upwards */
+  }
+  75% { /* Second rebound with less overshooting */
+    opacity: 0.6;
+    transform: translateY(-2.5vh); /* Overshoot downwards */
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  85% {
+    opacity: 0.8;
+    transform: translateY(-1.25vh);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  95% {
+    opacity: 0.9;
+    transform: translateY(-0.75vh);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

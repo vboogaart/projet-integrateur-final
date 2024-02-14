@@ -1,6 +1,7 @@
 // import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, HostListener } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
+import { Credentials } from '@app/classes/credentials';
 import { Language } from '@app/classes/language';
 import { AuthService } from '@app/services/authentication/auth.service';
 import { LanguageService } from '@app/services/language/language.service';
@@ -49,15 +50,17 @@ export class HomepageComponent implements OnInit {
     this.refreshDisplayLanguage();
   }
 
+  @ViewChild('logo', { static: true }) logoElement!: ElementRef;
+
   private refreshDisplayLanguage(): void {
     this.displayFrench = this.languageService.getLanguage() === Language.FR;
   }
 
   ngOnInit(): void {
     // Examples for login
-    const username = "brainInnov"; // health
-    const password = 'test';
-    this.authService.login({username, password})
+    // const email = "brainInnov"; // health
+    // const password = 'test';
+    // this.authService.login({email, password})
   }
 
   switchHiddenPassword(): void {
@@ -75,6 +78,27 @@ export class HomepageComponent implements OnInit {
   getPasswordErrorMessage() {
     if (!this.password.hasError('required')) return;
     return this.displayFrench ? 'Mot de passe invalide' : 'Invalid password';
+  }
+
+  submitLogin() {
+    const userCreds = {
+      email: this.email.value,
+      password: this.password.value,
+    } as Credentials;
+
+    if (this.isValidLogin(userCreds)) {
+      this.authService.login(userCreds);
+    }
+  }
+
+  private isValidLogin(credentials: Credentials, enforceRegex: boolean = false): boolean {
+    const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+    const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+
+    if (enforceRegex) {
+      return credentials.email != null && emailRegex.test(credentials.email) && credentials.password != null && passwordRegex.test(credentials.password) && this.email.valid && this.password.valid;
+    }
+    return this.email.valid && this.password.valid;
   }
 
   // public test() {

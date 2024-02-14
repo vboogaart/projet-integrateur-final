@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
-import { UserCreds } from './userCredentials.interface';
+import { Credentials } from '@app/classes/credentials';
 
 @Injectable({
     providedIn: 'root',
@@ -18,15 +18,15 @@ export class AuthService {
 
     /**
      * Logs in the user.
-     * @param userCreds - The user credentials.
+     * @param credentials - The user credentials.
      * @returns The response from the server.
      */
-    public login(userCreds: UserCreds) {
-        console.log('creds:', userCreds);
-        const res = this.http.post(`${environment.proxyUrl}/login`, userCreds);
+    public login(credentials: Credentials) {
+        console.log('creds:', credentials);
+        const res = this.http.post(`${environment.proxyUrl}/login`, credentials);
         res.subscribe({
             next: (token) => {
-                localStorage.setItem('token', token as string); 
+                localStorage.setItem('token', token as string);
                 this.setIsAuth(true);
             },
             error: () => {
