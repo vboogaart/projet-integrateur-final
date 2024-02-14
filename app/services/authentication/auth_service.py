@@ -55,7 +55,7 @@ def login_user_from_request(request):
         return 'Error generating auth token', status.HTTP_500_INTERNAL_SERVER_ERROR
     
     LOGGER.info(f'User {user["username"]} logged in')
-    return jsonify(token), status.HTTP_200_OK
+    return jsonify({'token': token, "role": user["role"]}), status.HTTP_200_OK
 
 def _is_req_valid(req: dict):
     try:
