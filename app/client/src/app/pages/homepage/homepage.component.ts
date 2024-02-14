@@ -1,7 +1,7 @@
 // import { HttpErrorResponse } from '@angular/common/http';
 import { Component, ElementRef, OnInit, ViewChild, HostListener } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Credentials } from '@app/classes/credentials';
 import { Language } from '@app/classes/language';
 import { __Routes } from '@app/classes/routes';
@@ -13,6 +13,7 @@ import { PreprocessService } from '@app/services/preprocess/preprocess.service';
 import { ReportService } from '@app/services/report/report.service';
 import { StorageManagerService } from '@app/services/storage-manager/storage-manager.service';
 import { StorageService } from '@app/services/storage/storage.service';
+import { take } from 'rxjs';
 
 @Component({
   selector: 'app-homepage',
@@ -20,7 +21,6 @@ import { StorageService } from '@app/services/storage/storage.service';
   styleUrls: ['./homepage.component.scss'],
 })
 export class HomepageComponent implements OnInit {
-  displayFrench: boolean = false;
   displayController = {
     LOGIN: {
       EMAIL: {
@@ -52,12 +52,10 @@ export class HomepageComponent implements OnInit {
     private readonly reportService: ReportService,
     private readonly languageService: LanguageService,
     private readonly router: AppRoutingModule,
-  ) {
-    this.refreshDisplayLanguage();
-  }
+  ) {}
 
-  private refreshDisplayLanguage(): void {
-    this.displayFrench = this.languageService.getLanguage() === Language.FR;
+  isFrenchLanguage(): boolean {
+    return this.languageService.getLanguage() === Language.FR;
   }
 
   ngOnInit(): void {
@@ -77,12 +75,25 @@ export class HomepageComponent implements OnInit {
 
   getEmailErrorMessage() {
     if (!this.email.hasError('required') && !this.email.hasError('email')) return;
-    return this.displayFrench ? 'Courriel invalide' : 'Invalid email';
+    return this.isFrenchLanguage() ? 'Courriel invalide' : 'Invalid email';
   }
 
   getPasswordErrorMessage() {
     if (!this.password.hasError('required')) return;
-    return this.displayFrench ? 'Mot de passe invalide' : 'Invalid password';
+    return this.isFrenchLanguage() ? 'Mot de passe invalide' : 'Invalid password';
+  }
+
+  checkAuthentication() {
+    this.authService.isAuthenticated$
+      .pipe(take(1))
+      .subscribe((isAuthenticated: boolean) => {
+        if (!isAuthenticated) {
+          this.router.navigate(__Routes.DASHBOARD);
+        }
+      });
+  }
+  logout() {
+    throw new Error('Method not implemented.');
   }
 
   submitLogin() {

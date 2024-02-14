@@ -1,4 +1,4 @@
-html, body { /* Reset just in case */
+html, body {
   height: 100%;
   margin: 0;
 }
@@ -59,21 +59,21 @@ mat-form-field {
     opacity: 0;
     transform: translateY(-100vh);
   }
-  40% { /* Arrives at the final position with slightly more time allocated for the initial move */
+  40% {
     opacity: 1;
     transform: translateY(0vh);
   }
-  59.25% { /* First rebound overshooting the final position */
+  59.25% {
     opacity: 0.40;
-    transform: translateY(-5vh); /* Overshoot downwards */
+    transform: translateY(-5vh);
   }
-  70% { /* Moving back towards the final position */
+  70% {
     opacity: 1;
-    transform: translateY(0vh); /* Overshoot upwards */
+    transform: translateY(0vh);
   }
-  75% { /* Second rebound with less overshooting */
+  75% {
     opacity: 0.6;
-    transform: translateY(-2.5vh); /* Overshoot downwards */
+    transform: translateY(-2.5vh);
   }
   80% {
     opacity: 1;

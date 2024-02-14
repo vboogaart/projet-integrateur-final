@@ -4,6 +4,7 @@ import { LanguageService } from '../../services/language/language.service';
 import { AuthService } from "@app/services/authentication/auth.service";
 import { __Routes } from "@app/classes/routes";
 import { take } from "rxjs";
+import { Language } from "@app/classes/language";
 
 @Component({
   selector: 'app-dashboard',
@@ -16,7 +17,7 @@ export class DashboardComponent implements OnInit {
     private readonly languageService: LanguageService,
     private readonly authService: AuthService,
   ) {
-    this.checkAuthentication();
+    // TODO link this... this.checkAuthentication();
   }
 
   checkAuthentication() {
@@ -33,8 +34,12 @@ export class DashboardComponent implements OnInit {
 
   }
 
+  isFrenchLanguage(): boolean {
+    return this.languageService.getLanguage() === Language.FR;
+  }
+
   logout(): void {
-    this.authService.logout();
+    // this.authService.logout();
     this.router.navigate(__Routes.HOME);
   }
 }

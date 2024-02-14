@@ -1,0 +1,12 @@
+<section id="dashboard">
+  <header>
+    <div>
+      <img src="../assets/images/logo.png" alt="logo" />
+    </div>
+    <h1>{{ isFrenchLanguage() ? 'Tableau de bord' : 'Dashboard' }}</h1>
+    <button mat-raised-button color="primary" id="logoutButton" (click)="logout()">
+      <mat-icon>exit_to_app</mat-icon>
+      Logout
+    </button>
+  </header>
+</section>
