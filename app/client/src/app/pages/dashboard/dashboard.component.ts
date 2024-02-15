@@ -9,6 +9,7 @@ import { FileStatus } from "@app/classes/file-status";
 import { File } from "@app/classes/file";
 import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
 import { FormControl } from "@angular/forms";
+import { StorageService } from '@app/services/storage/storage.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -35,12 +36,14 @@ export class DashboardComponent implements OnInit {
   SUPPORTED_FILES: string[] = [
     'application/pdf',
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'application/json',
   ];
 
   constructor(
     private readonly router: AppRoutingModule,
     private readonly languageService: LanguageService,
     private readonly authService: AuthService,
+    private readonly storageService: StorageService,
   ) {
     // TODO link this... this.checkAuthentication();
     this.filteredFiles = this.search.valueChanges.pipe(
@@ -214,11 +217,19 @@ export class DashboardComponent implements OnInit {
     const element = event.currentTarget as HTMLInputElement;
     const fileList: FileList | null = element.files;
 
-    if (!fileList) {
-      throw Error('File list null in upload file');
+    if (!fileList || !fileList.length) {
+      return; // Cancel
     }
 
-    console.log(fileList[0]);
+    const file = fileList[0];
+    this.storageService.uploadFile(file).subscribe({
+      next: () => {
+        console.log('file uploaded successfully');
+      },
+      error: (e) => {
+        console.error(e.error);
+      },
+    })
   }
 
   private filter(search: string): File[] {
