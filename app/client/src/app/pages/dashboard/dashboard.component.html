@@ -10,8 +10,8 @@
     </button>
   </header>
   <section id="main-view">
-    <mat-grid-list cols="3" rowHeight="1.5:1">
-      <mat-grid-tile *ngFor="let file of FILES">
+    <mat-grid-list cols="3" rowHeight="1.5:1" [@tileAnimation]>
+      <mat-grid-tile *ngFor="let file of FILES; let i = index">
         <mat-card class="card">
           <mat-card-content class="file-id-header">
             <span>
@@ -70,8 +70,9 @@
           </mat-card-content>
 
           <mat-card-content [ngClass]="setStatusClass(file.status)">
-            {{ printFileStatus(file.status) }}
-            <mat-icon *ngIf="isDone(file.status)">{{ getIconForStatus(file.status) }}</mat-icon>
+            <span *ngIf="!isDone(file.status)">[{{this.getTaskStatusId(file.status)}}/3]</span>
+            <mat-icon *ngIf="isDone(file.status)" class="logo-task-completed">{{ getIconForStatus(file.status) }}</mat-icon>
+            <span>{{ printFileStatus(file.status) }}</span>
             <mat-spinner class="spinner-status-waiting-for-inference" *ngIf="isInProgress(file.status)" diameter="20"></mat-spinner>
           </mat-card-content>
         </mat-card>

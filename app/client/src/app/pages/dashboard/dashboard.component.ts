@@ -7,11 +7,29 @@ import { take } from "rxjs";
 import { Language } from "@app/classes/language";
 import { FileStatus } from "@app/classes/file-status";
 import { File } from "@app/classes/file";
+import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
 
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
+  animations: [
+    trigger('tileAnimation', [
+      transition('* => *', [
+        query(':enter', [
+          style({ opacity: 0 }),
+          stagger('250ms', [
+            animate('0.5s ease-in', style({ opacity: 1 })),
+          ]),
+        ], { optional: true }),
+        query(':leave', [
+          stagger('100ms', [
+            animate('0.5s ease-out', style({ opacity: 0 })),
+          ]),
+        ], { optional: true }),
+      ]),
+    ]),
+  ],
 })
 export class DashboardComponent implements OnInit {
   FileStatus = FileStatus;
@@ -140,6 +158,18 @@ export class DashboardComponent implements OnInit {
 
     if (this.isFrenchLanguage()) return day + sep + monthToString + sep + year;
     return monthToString + sep + day + sep + year;
+  }
+
+  getTaskStatusId(fileStatus: FileStatus): string {
+    switch (fileStatus) {
+      case FileStatus.IN_PREPROCESSING:
+        return '1';
+      case FileStatus.WAITING_FOR_INFERENCE:
+        return '2';
+      case FileStatus.GENERATING_REPORT:
+      default:
+        return '3';
+    }
   }
 
   checkAuthentication() {
