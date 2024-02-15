@@ -34,12 +34,24 @@
     <mat-grid-list cols="3" rowHeight="1.5:1" [@tileAnimation]>
       <mat-grid-tile *ngFor="let file of FILES; let i = index">
         <mat-card class="card">
-          <mat-card-content class="file-id-header">
-            <span>
-              {{ isFrenchLanguage() ? 'Tâche #' : 'Job #' }}
-            </span>
-            <span>{{ file.id }}</span>
-          </mat-card-content>
+          <div class="menu-wrapper">
+            <mat-card-content class="file-id-header">
+              <span>
+                {{ isFrenchLanguage() ? 'Tâche #' : 'Job #' }}
+              </span>
+              <span>{{ file.id }}</span>
+            </mat-card-content>
+            
+            <div>
+              <button mat-icon-button [matMenuTriggerFor]="menu">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item>Item 1</button>
+                <button mat-menu-item>Item 2</button>
+              </mat-menu>
+            </div>
+          </div>
 
           <mat-card-content class="wrapper">
             <mat-icon class="wrapper-icon">

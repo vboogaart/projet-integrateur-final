@@ -100,7 +100,7 @@ html, body {
 .status-in-preprocessing, .status-waiting-for-inference, .status-generating-report, .status-error, .status-success {
   padding: 2%;
   color: white;
-  font-family: 'Consolas', cursive;
+  font-family: Consolas, monaco, monospace;
   font-size: 1em;
   display: flex;
   flex-direction: row;
@@ -168,4 +168,11 @@ html, body {
 
 .search-option {
   font-size: 1em;
+}
+
+.menu-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
 }
