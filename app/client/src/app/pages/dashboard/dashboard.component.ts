@@ -32,6 +32,11 @@ export class DashboardComponent implements OnInit {
   search = new FormControl<string | File>('');
   filteredFiles: Observable<File[]>;
 
+  SUPPORTED_FILES: string[] = [
+    'application/pdf',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  ];
+
   constructor(
     private readonly router: AppRoutingModule,
     private readonly languageService: LanguageService,
@@ -203,6 +208,17 @@ export class DashboardComponent implements OnInit {
   displaySearch(file: File): string {
     if (!file.id) return '';
     return 'Tâche #' + file.id.toString();
+  }
+
+  uploadFile(event: Event) {
+    const element = event.currentTarget as HTMLInputElement;
+    const fileList: FileList | null = element.files;
+
+    if (!fileList) {
+      throw Error('File list null in upload file');
+    }
+
+    console.log(fileList[0]);
   }
 
   private filter(search: string): File[] {

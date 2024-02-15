@@ -160,4 +160,10 @@ html, body {
 
 #controls {
   animation: fadeIn 1.8s ease-out forwards;
+  display: flex;
+  flex-direction: row;
+}
+
+.file-input {
+  display: none;
 }
