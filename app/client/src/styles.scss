@@ -2,3 +2,30 @@
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.snackbar-error {
+    color: white;
+    background-color: crimson;
+
+    .mat-simple-snackbar-action {
+        color: white;
+    }
+}
+
+.snackbar-info {
+    color: white;
+    background-color: dodgerblue;
+
+    .mat-simple-snackbar-action {
+        color: white;
+    }
+}
+
+.snackbar-success {
+    color: white;
+    background-color: forestgreen;
+
+    .mat-simple-snackbar-action {
+        color: white;
+    }
+}
