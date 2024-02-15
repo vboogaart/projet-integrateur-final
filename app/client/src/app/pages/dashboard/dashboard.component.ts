@@ -3,11 +3,12 @@ import { AppRoutingModule } from "@app/modules/app-routing.module";
 import { LanguageService } from '../../services/language/language.service';
 import { AuthService } from "@app/services/authentication/auth.service";
 import { __Routes } from "@app/classes/routes";
-import { take } from "rxjs";
+import { Observable, map, startWith, take } from "rxjs";
 import { Language } from "@app/classes/language";
 import { FileStatus } from "@app/classes/file-status";
 import { File } from "@app/classes/file";
 import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
+import { FormControl } from "@angular/forms";
 
 @Component({
   selector: 'app-dashboard',
@@ -18,13 +19,8 @@ import { trigger, transition, style, animate, query, stagger } from '@angular/an
       transition('* => *', [
         query(':enter', [
           style({ opacity: 0 }),
-          stagger('250ms', [
+          stagger('300ms', [
             animate('0.5s ease-in', style({ opacity: 1 })),
-          ]),
-        ], { optional: true }),
-        query(':leave', [
-          stagger('100ms', [
-            animate('0.5s ease-out', style({ opacity: 0 })),
           ]),
         ], { optional: true }),
       ]),
@@ -33,6 +29,8 @@ import { trigger, transition, style, animate, query, stagger } from '@angular/an
 })
 export class DashboardComponent implements OnInit {
   FileStatus = FileStatus;
+  search = new FormControl<string | File>('');
+  filteredFiles: Observable<File[]>;
 
   constructor(
     private readonly router: AppRoutingModule,
@@ -40,9 +38,16 @@ export class DashboardComponent implements OnInit {
     private readonly authService: AuthService,
   ) {
     // TODO link this... this.checkAuthentication();
+    this.filteredFiles = this.search.valueChanges.pipe(
+      startWith(''),
+      map(value => {
+        const name = typeof value === 'string' ? value : value?.name;
+        return name ? this.filter(name) : this.FILES.slice();
+      }),
+    );
   }
 
-  FILES = [
+  FILES: File[] = [
     {
       id: 1,
       author: 'John Doe',
@@ -193,5 +198,34 @@ export class DashboardComponent implements OnInit {
   logout(): void {
     // this.authService.logout();
     this.router.navigate(__Routes.HOME);
+  }
+
+  displaySearch(file: File): string {
+    if (!file.id) return '';
+    return 'Tâche #' + file.id.toString();
+  }
+
+  private filter(search: string): File[] {
+    const filter = search.toLowerCase();
+
+    return this.FILES.filter(file => this.isSearchIncludingFile(file, filter));
+  }
+
+  private isSearchIncludingFile(file: File, filter: string): boolean {
+    const id = file.id.toString();
+    const author = file.author.toLowerCase();
+    const name = file.name.toLowerCase();
+    const size = file.size.toString();
+    const date = file.uploadedDate.toString();
+
+    if (!id || !author || !name || !size || !date) return false;
+
+    let isIncludingFile: boolean = false;
+
+    for (const _filter of filter.split(' '))
+      if (id.includes(_filter) || author.includes(_filter) || name.includes(_filter) || size.includes(_filter) || date.includes(_filter))
+        return true;
+
+    return false;
   }
 }

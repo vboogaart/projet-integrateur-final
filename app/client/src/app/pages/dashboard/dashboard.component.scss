@@ -4,7 +4,7 @@ html, body {
 }
 
 #dashboard {
-  animation: fadeInScaleRotate 1.2s ease-out forwards;
+  animation: fadeIn 1.2s ease-out forwards;
 }
 
 #main-view {
@@ -20,7 +20,7 @@ html, body {
   text-align: center;
   align-items: center;
   vertical-align: middle;
-  animation: fadeInScaleRotate 1.5s ease-out forwards;
+  animation: fadeIn 1.5s ease-out forwards;
   background: linear-gradient(to bottom, black, black, black, black, white);
   height: 100%;
   width: 100%;
@@ -37,17 +37,17 @@ html, body {
 }
 
 #logoutButton {
-  animation: fadeInScaleRotate 1.8s ease-out forwards;
+  animation: fadeIn 1.8s ease-out forwards;
 }
 
-@keyframes fadeInScaleRotate {
+@keyframes fadeIn {
   0% {
     opacity: 0;
-    transform: scale(0.95) rotate(-5deg);
+    transform: scale(0.95);
   }
   100% {
     opacity: 1;
-    transform: scale(1) rotate(0deg);
+    transform: scale(1);
   }
 }
 
@@ -156,4 +156,8 @@ html, body {
 .logo-task-completed {
   margin-right: 2%;
   margin-left: 2%;
+}
+
+#controls {
+  animation: fadeIn 1.8s ease-out forwards;
 }

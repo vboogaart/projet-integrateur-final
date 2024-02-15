@@ -1,6 +1,5 @@
-// import { DragDropModule } from '@angular/cdk/drag-drop';
 import { NgModule } from '@angular/core';
-// import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
 // import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatCardModule } from '@angular/material/card';
@@ -34,7 +33,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
 const modules = [
-    // MatAutocompleteModule,
+    MatAutocompleteModule,
     MatButtonModule,
     // MatButtonToggleModule,
     MatCardModule,
