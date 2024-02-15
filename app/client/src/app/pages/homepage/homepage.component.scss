@@ -13,7 +13,7 @@ html, body {
 }
 
 #logo {
-  padding: 22% 10% 22% 10%;
+  padding: 2% 10% 2% 10%;
   flex-grow: 1.75;
   display: flex;
   justify-content: center;
@@ -21,6 +21,7 @@ html, body {
   position: relative;
   background: linear-gradient(to right, black, black, black, white);
   animation: fadeInScaleUp 1s ease-out backwards;
+  min-height: 100%;
 }
 
 #login {

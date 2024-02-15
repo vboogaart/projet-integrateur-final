@@ -12,12 +12,15 @@
   <section id="main-view">
     <mat-card id="controls">
       <mat-card-content>
-        <mat-form-field class="example-full-width">
+        <mat-form-field id="search">
           <mat-label>{{ isFrenchLanguage() ? 'Rechercher une tâche...' : 'Find a job...'}}</mat-label>
           <input type="text" matInput [formControl]="search" [matAutocomplete]="auto">
+          <button mat-icon-button matSuffix *ngIf="search.value" (click)="clearSearch()">
+            <mat-icon>close</mat-icon>
+          </button>
           <mat-autocomplete #auto="matAutocomplete" [displayWith]="displaySearch">
-            <mat-option *ngFor="let filteredFile of filteredFiles | async | slice:0:5" [value]="filteredFile">
-              {{ isFrenchLanguage() ? 'Tâche #' + filteredFile.id.toString() : 'Task #' + filteredFile.id.toString() }} |
+            <mat-option class="search-option" *ngFor="let filteredFile of filteredFiles | async | slice:0:5" [value]="filteredFile">
+              {{ isFrenchLanguage() ? 'Tâche #' + filteredFile.id.toString() : 'Job #' + filteredFile.id.toString() }} |
               {{ isFrenchLanguage() ? 'Nom: ' : 'Name: ' }} {{ filteredFile.name }} |
               {{ isFrenchLanguage() ? 'Auteur: ' : 'Author: ' }} {{ filteredFile.author }} |
               {{ isFrenchLanguage() ? 'Date d\'envoi: ' : 'Uploaded Date: ' }} {{ convertDateToString(filteredFile.uploadedDate) }} |

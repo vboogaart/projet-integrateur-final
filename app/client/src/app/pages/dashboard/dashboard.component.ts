@@ -118,6 +118,11 @@ export class DashboardComponent implements OnInit {
     }
   }
 
+  clearSearch() {
+    this.search.reset();
+    this.search.setValue('');
+  }
+
   isInProgress(status: FileStatus): boolean {
     return status === FileStatus.IN_PREPROCESSING ||
            status === FileStatus.WAITING_FOR_INFERENCE ||
@@ -150,7 +155,7 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-  convertDateToString(date: Date): string {
+  convertDateToString(date: Date, forceFrench: boolean = false): string {
     const month = date.getMonth() + 1;
     const year = date.getFullYear();
     const day = date.getDate();
@@ -161,7 +166,7 @@ export class DashboardComponent implements OnInit {
 
     const monthToString = isNeedingZeroOverflow ? '0' + month : month;
 
-    if (this.isFrenchLanguage()) return day + sep + monthToString + sep + year;
+    if (this.isFrenchLanguage() || forceFrench) return day + sep + monthToString + sep + year;
     return monthToString + sep + day + sep + year;
   }
 
@@ -206,24 +211,22 @@ export class DashboardComponent implements OnInit {
   }
 
   private filter(search: string): File[] {
-    const filter = search.toLowerCase();
-
-    return this.FILES.filter(file => this.isSearchIncludingFile(file, filter));
+    return this.FILES.filter(file => this.isSearchIncludingFile(file, search.toLowerCase()));
   }
 
   private isSearchIncludingFile(file: File, filter: string): boolean {
     const id = file.id.toString();
-    const author = file.author.toLowerCase();
+    const author = file.author.toLowerCase().split(' ');
     const name = file.name.toLowerCase();
     const size = file.size.toString();
-    const date = file.uploadedDate.toString();
+    const dateFr = this.convertDateToString(file.uploadedDate, true);
+    const dateEn = this.convertDateToString(file.uploadedDate);
+    const fileStatus = this.printFileStatus(file.status).toLowerCase();
 
-    if (!id || !author || !name || !size || !date) return false;
-
-    let isIncludingFile: boolean = false;
+    if (!id || !author || !name || !size || !dateFr || !dateEn) return false;
 
     for (const _filter of filter.split(' '))
-      if (id.includes(_filter) || author.includes(_filter) || name.includes(_filter) || size.includes(_filter) || date.includes(_filter))
+      if (id.includes(_filter) || author.includes(_filter) || name.includes(_filter) || size.includes(_filter) || dateFr.includes(_filter) || dateEn.includes(_filter))
         return true;
 
     return false;
