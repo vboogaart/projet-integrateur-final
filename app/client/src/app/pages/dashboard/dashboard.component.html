@@ -10,11 +10,72 @@
     </button>
   </header>
   <section id="main-view">
-    <mat-card class="card" *ngFor="let file of FILES">
-      <mat-card-content>{{ file.name }}</mat-card-content>
-      <mat-card-content>{{ convertDateToString(file.uploadedDate) }}</mat-card-content>
-      <mat-card-content>{{ file.size }} {{ isFrenchLanguage() ? 'Mo' : 'MB' }}</mat-card-content>
-      <mat-card-content [ngClass]="setStatusClass(file.status)">{{ printFileStatus(file.status) }}</mat-card-content>
-    </mat-card>
+    <mat-grid-list cols="3" rowHeight="1.5:1">
+      <mat-grid-tile *ngFor="let file of FILES">
+        <mat-card class="card">
+          <mat-card-content class="file-id-header">
+            <span>
+              {{ isFrenchLanguage() ? 'Tâche #' : 'Job #' }}
+            </span>
+            <span>{{ file.id }}</span>
+          </mat-card-content>
+
+          <mat-card-content class="wrapper">
+            <mat-icon class="wrapper-icon">
+              account_circle
+            </mat-icon>
+            <span class="wrapper-description">
+              {{ isFrenchLanguage() ? 'Auteur.e:' : 'Author:' }}
+            </span>
+            <span class="wrapper-content">
+              {{ file.author }}
+            </span>
+          </mat-card-content>
+
+          <mat-card-content class="wrapper">
+            <mat-icon class="wrapper-icon">
+              description
+            </mat-icon>
+            <span class="wrapper-description">
+              {{ isFrenchLanguage() ? 'Nom:' : 'Name:' }}
+            </span>
+            <span class="wrapper-content">
+              {{ file.name }}
+            </span>
+          </mat-card-content>
+
+          <mat-card-content class="wrapper">
+            <mat-icon class="wrapper-icon">
+              calendar_today
+            </mat-icon>
+            <span class="wrapper-description">
+              {{ isFrenchLanguage() ? 'Date d\'envoi:' : 'Uploaded Date:' }}
+            </span>
+            <span class="wrapper-content">
+              {{ convertDateToString(file.uploadedDate) }}
+            </span>
+          </mat-card-content>
+
+          <mat-card-content class="wrapper">
+            <mat-icon class="wrapper-icon">
+              storage
+            </mat-icon>
+            <span class="wrapper-description">
+              {{ isFrenchLanguage() ? 'Taille:' : 'Size:' }}
+            </span>
+            <span class="wrapper-content">
+              {{ file.size }}
+              {{ isFrenchLanguage() ? 'Mo' : 'MB' }}
+            </span>
+          </mat-card-content>
+
+          <mat-card-content [ngClass]="setStatusClass(file.status)">
+            {{ printFileStatus(file.status) }}
+            <mat-icon *ngIf="isDone(file.status)">{{ getIconForStatus(file.status) }}</mat-icon>
+            <mat-spinner class="spinner-status-waiting-for-inference" *ngIf="isInProgress(file.status)" diameter="20"></mat-spinner>
+          </mat-card-content>
+        </mat-card>
+      </mat-grid-tile>
+    </mat-grid-list>
   </section>
 </section>

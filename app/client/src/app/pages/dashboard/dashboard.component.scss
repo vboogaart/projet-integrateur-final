@@ -4,18 +4,11 @@ html, body {
 }
 
 #dashboard {
-  display: flex;
-  flex-direction: column;
-  height: 98.65vh;
-  text-align: center;
-  align-items: center;
-  justify-content: center;
   animation: fadeInScaleRotate 1.2s ease-out forwards;
 }
 
 #main-view {
   flex: 1;
-  flex-grow: 4;
 }
 
 #dashboard > header {
@@ -60,10 +53,27 @@ html, body {
 
 .card {
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: left;
+  text-align: left;
+  min-width: 50%;
+  min-height: 60%;
+}
+
+.desc {
+  font-weight: bold;
+  margin-right: 10%;
+}
+
+.file-id-header {
+  display: flex;
   flex-direction: row;
   justify-content: center;
-  align-items: center;
-  text-align: center;
+  border-bottom: 2px groove grey;
+  font-weight: bold;
+  font-family: 'Arial Black', Gadget, sans-serif;
+  font-size: 1.5em;
 }
 
 @keyframes eternalBlob {
@@ -79,6 +89,7 @@ html, body {
 
 .status-in-preprocessing, .status-waiting-for-inference, .status-generating-report {
   animation: eternalBlob 4s infinite;
+  opacity: 0.5;
 }
 
 .status-in-preprocessing, .status-waiting-for-inference, .status-generating-report, .status-error, .status-success {
@@ -94,3 +105,25 @@ html, body {
 .status-generating-report { background-color: blue; }
 .status-success { background-color: green; }
 .status-error { background-color: red; }
+
+.wrapper {
+  display: flex;
+  flex-direction: row;
+  text-align: left;
+}
+
+.wrapper-description {
+  font-weight: bold;
+  flex: 1;
+  flex-grow: 1.5;
+}
+
+.wrapper-content {
+  flex: 1;
+  flex-grow: 1.5;
+}
+
+.wrapper-icon {
+  flex: 1;
+  flex-grow: 1.5;
+}

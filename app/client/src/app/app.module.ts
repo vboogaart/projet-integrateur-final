@@ -25,7 +25,7 @@ import { DashboardComponent } from './pages/dashboard/dashboard.component';
     AppMaterialModule,
     HttpClientModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
   ],
   providers: [
   {

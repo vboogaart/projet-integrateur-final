@@ -14,6 +14,8 @@ import { File } from "@app/classes/file";
   styleUrls: ['./dashboard.component.scss'],
 })
 export class DashboardComponent implements OnInit {
+  FileStatus = FileStatus;
+
   constructor(
     private readonly router: AppRoutingModule,
     private readonly languageService: LanguageService,
@@ -24,30 +26,40 @@ export class DashboardComponent implements OnInit {
 
   FILES = [
     {
+      id: 1,
+      author: 'John Doe',
       name: 'file1.pdf',
       uploadedDate: new Date(),
       size: 120,
       status: FileStatus.IN_PREPROCESSING,
     } as File,
     {
+      id: 2,
+      author: 'John Doe',
       name: 'file2.pdf',
       uploadedDate: new Date(),
       size: 240,
       status: FileStatus.WAITING_FOR_INFERENCE,
     } as File,
     {
+      id: 3,
+      author: 'John Doe',
       name: 'file3.pdf',
       uploadedDate: new Date(),
       size: 70,
       status: FileStatus.GENERATING_REPORT,
     } as File,
     {
+      id: 4,
+      author: 'John Doe',
       name: 'file4.pdf',
       uploadedDate: new Date(),
       size: 500,
       status: FileStatus.SUCCESS,
     } as File,
     {
+      id: 5,
+      author: 'John Doe',
       name: 'theChosenOne.pdf',
       uploadedDate: new Date(),
       size: 12000,
@@ -70,6 +82,27 @@ export class DashboardComponent implements OnInit {
       default:
         return '';
     }
+  }
+
+  getIconForStatus(status: FileStatus): string {
+    switch (status) {
+      case FileStatus.SUCCESS:
+        return 'check_circle';
+      case FileStatus.BROKEN_PIPE:
+        return 'error';
+      default:
+        return 'cog';
+    }
+  }
+
+  isInProgress(status: FileStatus): boolean {
+    return status === FileStatus.IN_PREPROCESSING ||
+           status === FileStatus.WAITING_FOR_INFERENCE ||
+           status === FileStatus.GENERATING_REPORT;
+  }
+
+  isDone(status: FileStatus): boolean {
+    return status === FileStatus.SUCCESS || status === FileStatus.BROKEN_PIPE;
   }
 
   printFileStatus(status: FileStatus): string {
@@ -103,7 +136,10 @@ export class DashboardComponent implements OnInit {
     const zeroOverflowMonthThreshold = 10;
     const isNeedingZeroOverflow = month < zeroOverflowMonthThreshold;
 
-    return year + sep + (isNeedingZeroOverflow ? '0' + month : month) + sep + day;
+    const monthToString = isNeedingZeroOverflow ? '0' + month : month;
+
+    if (this.isFrenchLanguage()) return day + sep + monthToString + sep + year;
+    return monthToString + sep + day + sep + year;
   }
 
   checkAuthentication() {
