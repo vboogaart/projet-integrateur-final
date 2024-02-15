@@ -10,9 +10,9 @@ PREPROCESSING_JSON_SCHEMA = {
 INFERENCE_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
-        'data': { 'type': 'string' },
+        'id': {'type': 'string'}
     },
-    'required': ['data'],
+    'required': ['id'],
     "additionalProperties": False,
 }
 
@@ -30,19 +30,9 @@ TREATED_DATA_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
         'id': { 'type': 'string' },
-        'prediction': { "type": "number" },
-        'has_feedback': { 'type': 'object'},
-        'feedback': { 'type': 'string' },
-        'prediction_factors': {
-            'type': 'object',
-            'properties': {
-                'factor1': { "type": "number" }, 
-                'factor2': { "type": "number" },
-            },
-            "additionalProperties": True,  
-        }
+        'text': { 'type': 'string' },
     },
-    'required': ['prediction', 'prediction_factors'],   
+    'required': ['text'],   
     "additionalProperties": False,
 }
 

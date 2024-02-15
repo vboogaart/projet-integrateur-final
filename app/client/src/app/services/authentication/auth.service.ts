@@ -5,6 +5,10 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { Credentials } from '@app/classes/credentials';
 
+export enum Role {
+    Health = 1,
+    BrainInnov = 2,
+}
 @Injectable({
     providedIn: 'root',
 })
@@ -13,6 +17,7 @@ export class AuthService {
     get isAuthenticated$(): Observable<boolean> {
         return this.isAuthSubject;
     }
+    public role: Role | undefined = undefined;
 
     constructor(private http: HttpClient) {}
 
@@ -25,8 +30,10 @@ export class AuthService {
         console.log('creds:', credentials);
         const res = this.http.post(`${environment.proxyUrl}/login`, credentials);
         res.subscribe({
-            next: (token) => {
-                localStorage.setItem('token', token as string);
+            next: (response) => {
+                const { token, role } = response as { token: string, role: number };
+                localStorage.setItem('token', token); 
+                this.role = role;
                 this.setIsAuth(true);
             },
             error: () => {

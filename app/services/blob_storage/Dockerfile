@@ -3,6 +3,9 @@ FROM --platform=$BUILDPLATFORM python:3.10-alpine AS builder
 
 WORKDIR /src
 COPY /blob_storage/requirements.txt /src
+
+RUN apk add build-base openssl-dev libffi-dev python3-dev
+
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip3 install -r requirements.txt
 
