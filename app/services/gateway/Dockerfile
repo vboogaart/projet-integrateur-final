@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.4
-FROM --platform=$BUILDPLATFORM python:3.10-alpine AS builder
+FROM python:3.10 AS builder
 
 WORKDIR /src
 COPY /gateway/requirements.txt /src
@@ -9,17 +9,22 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 
 COPY ./authentication/*.py .
 COPY ./gateway/*.py .
+
+#TODO: Remove this line when reports container is created
+COPY ./reports/*.py . 
+
 RUN ls ..
 COPY ./*.py .
+
+RUN apt-get update && \
+    apt-get install -y wkhtmltopdf
 
 CMD ["python3", "gateway.py"]
 
 FROM builder as dev-envs
 
-RUN <<EOF
-apk update
-apk add git
-EOF
+RUN apk update && \
+    apk add git &&
 
 RUN <<EOF
 addgroup -S docker

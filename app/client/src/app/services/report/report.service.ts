@@ -19,8 +19,9 @@ export class ReportService {
    * @param id - The ID of the report to retrieve.
    * @returns An observable that emits the retrieved report.
    */
-  public getReport(id: number): Observable<unknown> {
-    const request = this.http.get(`${REPORT_URL}/${id}`);
+  public getReport(id: string): Observable<Blob> {
+    const headers = new HttpHeaders();
+    const request = this.http.get(`${REPORT_URL}/${id}`, {headers, responseType: 'blob'});
     return request;
   }
 
@@ -28,9 +29,10 @@ export class ReportService {
    * Retrieves all reports.
    * @returns An observable that emits the retrieved reports.
    */
-  public getReports(): Observable<unknown> {
-    const request = this.http.get(`${REPORT_URL}/`);
-    return request;
+  public getReports(): Observable<Blob> {
+    const headers = new HttpHeaders();
+    headers.set('Accept', 'application/pdf');
+    return this.http.get(`${REPORT_URL}`, {headers, responseType: 'blob'});
   }
 
 
