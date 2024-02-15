@@ -8,10 +8,9 @@ const STORAGE_URL = `${environment.proxyUrl}`;
 @Injectable({
   providedIn: 'root'
 })
-
 export class StorageService {
 
-  constructor(private http:HttpClient) { }
+  constructor(private http: HttpClient) { }
   
   /**
    * Retrieves files for a given user.
@@ -21,5 +20,12 @@ export class StorageService {
   public getFiles(): Observable<unknown> {
     const request = this.http.get(`${STORAGE_URL}/files`);
     return request;
+  }
+
+  public uploadFile(file: File): Observable<string> {
+    const formData = new FormData();
+    formData.append('data', file);
+
+    return this.http.post(`${STORAGE_URL}/preprocess`, formData, { responseType: 'text' });
   }
 }

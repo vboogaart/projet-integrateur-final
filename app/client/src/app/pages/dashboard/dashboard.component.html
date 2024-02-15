@@ -30,6 +30,12 @@
           </mat-autocomplete>
         </mat-form-field>
       </mat-card-content>
+      
+      <button mat-icon-button (click)="fileUpload.click()">
+        <mat-icon>upload</mat-icon>
+      </button>
+
+      <input type="file" class="file-input" [accept]="SUPPORTED_FILES" (change)="uploadFile($event)" #fileUpload />
     </mat-card>
     <mat-grid-list cols="3" rowHeight="1.5:1" [@tileAnimation]>
       <mat-grid-tile *ngFor="let file of FILES; let i = index">

@@ -9,6 +9,7 @@ import { FileStatus } from "@app/classes/file-status";
 import { File } from "@app/classes/file";
 import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
 import { FormControl } from "@angular/forms";
+import { StorageService } from '@app/services/storage/storage.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -32,10 +33,17 @@ export class DashboardComponent implements OnInit {
   search = new FormControl<string | File>('');
   filteredFiles: Observable<File[]>;
 
+  SUPPORTED_FILES: string[] = [
+    'application/pdf',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'application/json',
+  ];
+
   constructor(
     private readonly router: AppRoutingModule,
     private readonly languageService: LanguageService,
     private readonly authService: AuthService,
+    private readonly storageService: StorageService,
   ) {
     // TODO link this... this.checkAuthentication();
     this.filteredFiles = this.search.valueChanges.pipe(
@@ -208,6 +216,25 @@ export class DashboardComponent implements OnInit {
   displaySearch(file: File): string {
     if (!file.id) return '';
     return 'Tâche #' + file.id.toString();
+  }
+
+  uploadFile(event: Event) {
+    const element = event.currentTarget as HTMLInputElement;
+    const fileList: FileList | null = element.files;
+
+    if (!fileList || !fileList.length) {
+      return; // Cancel
+    }
+
+    const file = fileList[0];
+    this.storageService.uploadFile(file).subscribe({
+      next: () => {
+        console.log('file uploaded successfully');
+      },
+      error: (e) => {
+        console.error(e.error);
+      },
+    })
   }
 
   private filter(search: string): File[] {
