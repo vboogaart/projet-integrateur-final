@@ -35,21 +35,34 @@ export class HomepageComponent implements OnInit {
       error: (e: unknown) => { console.error(e);},
     });
 
-    const rawData = {data: "test", date: new Date()};
-    this.preprocessService.sendData(rawData).subscribe({
-      next: (response: string) => { console.log(response);},
-      error: (e: HttpErrorResponse) => { console.error(e);},
-    });
+    // const rawData = {data: "test", date: new Date()};
+    // this.preprocessService.sendData(rawData).subscribe({
+    //   next: (response: string) => { console.log(response);},
+    //   error: (e: HttpErrorResponse) => { console.error(e);},
+    // });
+
+    this.reportService.getReports().subscribe(
+      (data: Blob) => {
+        const blob = new Blob([data], { type: 'application/zip' });
+        const url = window.URL.createObjectURL(blob);
+        window.open(url);
+      },
+      (error) => {
+        console.error(error);
+      }
+    );
+
     // Examples for report service
-    this.reportService.getReport(1).subscribe({
-      next: (data: unknown) => { console.log(data);},
-      error: (e: unknown) => { console.error(e);},
-    });
-    
-    this.reportService.getReports().subscribe({
-      next: (data: unknown) => { console.log(data);},
-      error: (e: unknown) => { console.error(e);},
-    });
+    // this.reportService.getReport('a864a978-9751-47b3-82d9-81f1ae02e7e7').subscribe(
+    //   (data: Blob) => {
+    //     const blob = new Blob([data], { type: 'application/pdf' });
+    //     const url = window.URL.createObjectURL(blob);
+    //     window.open(url);
+    //   },
+    //   (error) => {
+    //     console.error(error);
+    //   }
+    // );
 
     this.reportService.addCommentToReport(data_id, "This is a comment!").subscribe({
       next: (data: unknown) => { console.log(data);},
