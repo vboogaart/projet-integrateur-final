@@ -1,23 +1,30 @@
 # syntax=docker/dockerfile:1.4
-FROM --platform=$BUILDPLATFORM python:3.10-alpine AS builder
+FROM python:3.10 AS builder
 
 WORKDIR /src
-COPY /authentication/requirements.txt /src
+COPY /gateway/requirements.txt /src
+
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip3 install -r requirements.txt
 
 COPY ./authentication/*.py .
+COPY ./gateway/*.py .
+
+#TODO: Remove this line when reports container is created
+COPY ./reports/*.py . 
+
 RUN ls ..
 COPY ./*.py .
 
-CMD ["python3", "server.py", "auth_service.py"]
+RUN apt-get update && \
+    apt-get install -y wkhtmltopdf
+
+CMD ["python3", "gateway.py"]
 
 FROM builder as dev-envs
 
-RUN <<EOF
-apk update
-apk add git
-EOF
+RUN apk update && \
+    apk add git &&
 
 RUN <<EOF
 addgroup -S docker
@@ -27,4 +34,4 @@ EOF
 # install Docker tools (cli, buildx, compose)
 COPY --from=gloursdocker/docker / /
 
-CMD ["python3", "server.py", "auth_service.py"]
+CMD ["python3", "gateway.py"]
