@@ -243,17 +243,16 @@ export class DashboardComponent implements OnInit {
 
   private isSearchIncludingFile(file: File, filter: string): boolean {
     const id = file.id.toString();
-    const author = file.author.toLowerCase().split(' ');
+    const author = file.author.toLowerCase();
     const name = file.name.toLowerCase();
     const size = file.size.toString();
-    const dateFr = this.convertDateToString(file.uploadedDate, true);
-    const dateEn = this.convertDateToString(file.uploadedDate);
+    const date = this.convertDateToString(file.uploadedDate);
     const fileStatus = this.printFileStatus(file.status).toLowerCase();
 
-    if (!id || !author || !name || !size || !dateFr || !dateEn) return false;
+    if (!id || !author || !name || !size || !date || !fileStatus) return false;
 
     for (const _filter of filter.split(' '))
-      if (id.includes(_filter) || author.includes(_filter) || name.includes(_filter) || size.includes(_filter) || dateFr.includes(_filter) || dateEn.includes(_filter))
+      if (id.includes(_filter) || author.includes(_filter) || name.includes(_filter) || size.includes(_filter) || date.includes(_filter) || fileStatus.includes(_filter))
         return true;
 
     return false;
