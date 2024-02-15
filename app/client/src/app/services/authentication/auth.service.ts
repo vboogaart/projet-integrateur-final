@@ -17,7 +17,7 @@ export class AuthService {
     get isAuthenticated$(): Observable<boolean> {
         return this.isAuthSubject;
     }
-    public role: Role | undefined = undefined;
+    public role: Role | undefined = Role.BrainInnov;
 
     constructor(private http: HttpClient) {}
 
@@ -32,7 +32,7 @@ export class AuthService {
         res.subscribe({
             next: (response) => {
                 const { token, role } = response as { token: string, role: number };
-                localStorage.setItem('token', token); 
+                localStorage.setItem('token', token);
                 this.role = role;
                 this.setIsAuth(true);
             },

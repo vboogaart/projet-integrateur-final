@@ -1,7 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { AppRoutingModule } from "@app/modules/app-routing.module";
 import { LanguageService } from '../../services/language/language.service';
-import { AuthService } from "@app/services/authentication/auth.service";
+import { AuthService, Role } from "@app/services/authentication/auth.service";
 import { __Routes } from "@app/classes/routes";
 import { Observable, map, startWith, take } from "rxjs";
 import { Language } from "@app/classes/language";
@@ -10,6 +10,7 @@ import { File } from "@app/classes/file";
 import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
 import { FormControl } from "@angular/forms";
 import { StorageService } from '@app/services/storage/storage.service';
+import { FileDownloads } from "@app/classes/file-downloads";
 
 @Component({
   selector: 'app-dashboard',
@@ -235,6 +236,50 @@ export class DashboardComponent implements OnInit {
         console.error(e.error);
       },
     })
+  }
+
+  isDownloadMenuAvailable(file: File): boolean {
+    return this.authService.role === Role.BrainInnov || this.isFinalReportDownloadAvailable(file);
+  }
+
+  private isFinalReportDownloadAvailable(file: File): boolean {
+    return file.status === FileStatus.SUCCESS;
+  }
+
+  getUserDownloadOptions(file: File): string[] {
+    switch (this.authService.role) {
+      case Role.BrainInnov:
+        if (this.isFinalReportDownloadAvailable(file)) return [this.printDownloadOption(FileDownloads.FINAL_REPORT), this.printDownloadOption(FileDownloads.RAW_DATA)];
+        return [this.printDownloadOption(FileDownloads.RAW_DATA)];
+      case Role.Health:
+      default:
+        if (this.isFinalReportDownloadAvailable(file)) return [this.printDownloadOption(FileDownloads.FINAL_REPORT)];
+        return [];
+    }
+  }
+
+  downloadReport(option: string) {
+    console.log(this.convertStringOptionToFileDownload(option));
+    // TODO
+  }
+
+  printDownloadOption(option: FileDownloads): string {
+    switch (option) {
+      case FileDownloads.FINAL_REPORT:
+        if (this.isFrenchLanguage()) return 'Télécharger le rapport final';
+        return 'Download The Final Report';
+      case FileDownloads.RAW_DATA:
+      default:
+        if (this.isFrenchLanguage()) return 'Télécharger les données de prétraitement';
+        return 'Download Pretraining Data';
+    }
+  }
+
+  private convertStringOptionToFileDownload(option: string): FileDownloads {
+    if (option === 'Télécharger le rapport final' || option == 'Download The Final Report') {
+      return FileDownloads.FINAL_REPORT;
+    }
+    return FileDownloads.RAW_DATA;
   }
 
   private filter(search: string): File[] {
