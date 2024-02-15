@@ -30,7 +30,7 @@
           </mat-autocomplete>
         </mat-form-field>
       </mat-card-content>
-      
+
       <button mat-icon-button (click)="fileUpload.click()">
         <mat-icon>upload</mat-icon>
       </button>
@@ -41,13 +41,15 @@
       <mat-grid-tile *ngFor="let file of FILES; let i = index">
         <mat-card class="card">
           <div class="menu-wrapper">
+            <div></div>
+
             <mat-card-content class="file-id-header">
               <span>
                 {{ isFrenchLanguage() ? 'Tâche #' : 'Job #' }}
               </span>
               <span>{{ file.id }}</span>
             </mat-card-content>
-            
+
             <div>
               <button mat-icon-button [matMenuTriggerFor]="menu">
                 <mat-icon>more_vert</mat-icon>

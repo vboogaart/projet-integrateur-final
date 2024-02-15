@@ -60,6 +60,8 @@ html, body {
   min-width: 50%;
   min-height: 60%;
   box-shadow: 10px 10px 5px grey;
+  padding: 3%;
+  border: 1px groove black;
 }
 
 .desc {
@@ -75,9 +77,9 @@ html, body {
   font-weight: bold;
   font-family: 'Arial Black', Gadget, sans-serif;
   font-size: 1.5em;
-  padding: 2%;
-  margin: 5;
+  padding: 3%;
   border-radius: 5px;
+  margin-left: 10%;
 }
 
 @keyframes eternalBlob {
