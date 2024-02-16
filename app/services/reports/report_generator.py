@@ -24,7 +24,7 @@ def get_color(value):
     else:
         return "rgba(255, 255, 255, 1.0)"
     
-def generate_attributions_table(data, num_tokens=20):
+def generate_attributions_table(data, num_tokens=25):
     """
     Generate a table containing the tokens and their attributions.
 
@@ -45,12 +45,13 @@ def generate_attributions_table(data, num_tokens=20):
     df = pd.DataFrame(table_data)
     return df
 
-def generate_html_text(data, num_top_tokens=40):
+def generate_html_text(data, num_top_tokens=25):
     """
     Generate HTML text for the medical report.
 
     Parameters:
     - data (dict): The data used to generate the report.
+    - num_top_tokens=40 (int): The number of top tokens to include in the report.
 
     Returns:
     - HTML: HTML representation of the medical report.
