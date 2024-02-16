@@ -120,7 +120,7 @@ export class DashboardComponent implements OnInit {
   }
 
   printFileStatus(status: FileStatus): string {
-    console.log(status);
+    // console.log(status);
     switch (status) {
       case FileStatus.IN_PREPROCESSING:
         if (this.isFrenchLanguage()) return 'En prétraitement...';
@@ -243,7 +243,7 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-  download(option: string, file: unknown) {
+  download(option: string, file: FileData) {
     const downloadOption = this.convertStringOptionToFileDownload(option);
     switch (downloadOption) {
       case FileDownloads.FINAL_REPORT:
@@ -255,8 +255,8 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-  private downloadProcessed(file: unknown) {
-    const filename = 'all43.pdf';
+  private downloadProcessed(file: FileData) {
+    const { name: filename } = file;
     const name = filename.split('.')[0];
     this.storageService.downloadPreprocessed(filename)
       .subscribe((fileBlob) => {
@@ -264,11 +264,11 @@ export class DashboardComponent implements OnInit {
       });
   }
 
-  private downloadReport(file: unknown) {
-    const reportId = '2890237e-e3c3-4307-97bc-0e5c0cb1dfd5';
-    this.storageService.downloadReport(reportId)
+  private downloadReport(file: FileData) {
+    const { id } = file;
+    this.storageService.downloadReport(id)
       .subscribe((fileBlob) => {
-        this.downloadFile(fileBlob, `report_${reportId}.pdf`);
+        this.downloadFile(fileBlob, `report_${id}.pdf`);
       });
   }
 
