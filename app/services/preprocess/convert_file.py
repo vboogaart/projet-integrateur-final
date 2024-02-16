@@ -13,7 +13,7 @@ from schemas import TREATED_DATA_JSON_SCHEMA
 
 LOGGER = setup_logger(name=__name__)
 
-def convert_file(file_bytes: bytes, extension: str) -> dict:
+def convert_file(file_bytes: bytes, extension: str, file_id: str) -> dict:
     """
     Convert the file bytes to the specified format.
 
@@ -25,13 +25,13 @@ def convert_file(file_bytes: bytes, extension: str) -> dict:
         dict: Converted data.
     """
     path = save_file(file_bytes, extension)
-    if extension == "docx": data = convert_docx(path)
-    elif extension == "pdf": data = convert_pdf(path)
+    if extension == "docx": data = convert_docx(path, file_id)
+    elif extension == "pdf": data = convert_pdf(path, file_id)
     elif extension == "json": data = convert_json(path)
     delete_temp_file(path)
     return data
 
-def convert_docx(path: str) -> dict:
+def convert_docx(path: str, file_id:str) -> dict:
     """
     Convert a DOCX file to text.
 
@@ -45,7 +45,7 @@ def convert_docx(path: str) -> dict:
     my_doc = docx.Document(path)
     json_file = simplify(my_doc)
     text = extract_docx_words(json_file)
-    data_id : str = save_data(text)
+    data_id : str = save_data(text, file_id)
     return format_data(data_id)
 
 def convert_json(path: str) -> dict:
@@ -68,7 +68,7 @@ def convert_json(path: str) -> dict:
     #if not is_preprocessed:
         #preprocessed = preprocess(file)
 
-def convert_pdf(path: str) -> dict:
+def convert_pdf(path: str, file_id:str) -> dict:
     """
     Convert a PDF file to text.
 
@@ -84,7 +84,7 @@ def convert_pdf(path: str) -> dict:
     if not text:
         text = convert_image_pdf(path)
 
-    data_id = save_data(text)
+    data_id = save_data(text, file_id)
     return format_data(data_id)
 
 def save_file(file_bytes: bytes, extension: str) -> str:
@@ -152,7 +152,7 @@ def format_data(data_id: str) -> dict:
     """
     return { "id": data_id }
 
-def save_data(text: str) -> str:
+def save_data(text: str, file_id:str) -> str:
     """
     Save the data.
 
@@ -161,7 +161,7 @@ def save_data(text: str) -> str:
     """
     try:
         LOGGER.info("Saving data...")
-        response = requests.put(f'http://{os.environ["WRITE_API_URL"]}/save_data', json={"text": text})
+        response = requests.put(f'http://{os.environ["WRITE_API_URL"]}/save_data', json={"text": text, "id":file_id})
         print('response', response.text)
         LOGGER.info(f'Save preprocessed data done!')
         return json.loads(response.text)['id']

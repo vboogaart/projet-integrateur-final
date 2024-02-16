@@ -9,11 +9,15 @@ from logger import setup_logger
 import report_generator as ReportGenerator
 import pika
 import json
+import uuid
 import zipfile
+from datetime import date
 
 SECRET_KEY = os.environ['SECRET_KEY']
 RAW_STORAGE_URL = os.environ['RAW_STORAGE_URL']
+WRITE_API_URL = os.environ['WRITE_API_URL']
 READ_API_URL = os.environ['READ_API_URL']
+
 
 LOGGER = setup_logger(name=__name__)
 app = Flask(__name__)
@@ -37,7 +41,14 @@ connection = pika.BlockingConnection(
 )
 channel = connection.channel()
 
-
+def get_id(filename:str)->str:
+    try:
+        response = requests.get(f'http://{READ_API_URL}/get_metadata', params={"filename": filename})
+        return response.json()[0]['id']
+    except Exception as e:
+        LOGGER.error(f'Error getting id for file {filename} - {e}')
+        return 500, None
+    
 # ROUTES
 @app.route('/reports/<id>/comment', methods=['POST']) # Module de rapport
 @cross_origin()
@@ -75,13 +86,24 @@ def download_reports(id):
     ReportGenerator.generate_pdf_report(data, 'report.pdf')
     return send_file('report.pdf', as_attachment=True)
 
-@app.route('/preprocess/<filename>', methods=['GET']) # Module Minio
+@app.route('/file/<filename>', methods=['GET']) # Module Minio
+@cross_origin()
+@check_access(Role.HEALTHAGENT)
+def download_file(filename:str):
+    LOGGER.info(f'Download Raw File {filename}')
+    response = requests.get(f'http://{RAW_STORAGE_URL}/raw/{filename}')
+    return Response(response.content, mimetype='application/octet-stream', headers={"Content-Disposition": f"attachment;filename={filename}"})
+
+@app.route('/preprocess/<filename>', methods=['GET']) # Module Read API
 @cross_origin()
 @check_access(Role.BRAININNOV)
 def download_preprocessed_data(filename:str):
-    LOGGER.info(f'Download Preprocessing Data')
-    response = requests.get(f'http://{RAW_STORAGE_URL}/raw/{filename}')
+    file_id = get_id(filename)
+    LOGGER.info(f'Download Preprocessing Data for file {filename} with id:{file_id}')
+
+    response = requests.get(f'http://{READ_API_URL}/get_data?id={file_id}')
     return Response(response.content, mimetype='application/octet-stream', headers={"Content-Disposition": f"attachment;filename={filename}"})
+
 
 @app.route('/preprocess', methods=['POST']) # Module de Preprocessing
 @cross_origin()
@@ -89,20 +111,38 @@ def download_preprocessed_data(filename:str):
 def load_data():
     file = request.files['data']
     filename = file.filename
+    file_size = 0 # TODO: send file_size from client
     
-    LOGGER.info(f'Upload for file: {filename}')
+    file_metadata = _create_file_metadata(filename, file_size)
+    file_id = file_metadata['id']
     
+    LOGGER.info(f'Upload for file: {filename} with id: {file_id}')
+    
+    # Save Raw file to Object Storage
     req = requests.post(f'http://{RAW_STORAGE_URL}/raw/{filename}', file)
-    if req.status_code == 200:
-        _publish_to_preprocess_queue(filename)
+
+    # Save File Metadata
+    req_file = requests.post(f'http://{WRITE_API_URL}/save_metadata', json=file_metadata)
+    _update_file_status(file_id, "Waiting for preprocessing")
+    
+    if req.status_code == 200 and req_file.status_code == 200:
+        _publish_to_preprocess_queue(filename, file_id)
     return req.json(), req.status_code
 
 @app.route('/files', methods=['GET']) # Module: READ API
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
-def get_raw_files_name():
-    req = requests.get(f'http://{RAW_STORAGE_URL}/raw/filenames')
-    return req.json(), req.status_code
+def get_files_metadata():
+    req = requests.get(f'http://{READ_API_URL}/get_metadata')
+    LOGGER.info(f'Get all files metadata {req.content}')
+    return jsonify(req.json()), req.status_code
+
+@app.route('/file_metadata/<filename>', methods=['GET']) # Module: READ API
+@cross_origin()
+@check_access(Role.HEALTHAGENT)
+def get_file_metadata(filename:str):
+    req = requests.get(f'http://{READ_API_URL}/get_metadata?filename={filename}')
+    return jsonify(req.json()), req.status_code
 
 @app.route('/login', methods=['POST'])
 @cross_origin()
@@ -118,9 +158,27 @@ def load_user(request):
     login_user(user)
     return user
 
-def _publish_to_preprocess_queue(path: str):
+def _create_file_metadata(filename:str, file_size: int)->dict:
+    return {
+            "date_upload": str(date.today()), 
+            "filename": filename, 
+            "id": str(uuid.uuid4()), 
+            "author": "tbd",
+            'status': "Waiting for preprocessing",
+            'file_size': file_size}
+
+def _update_file_status(file_id: str, status: str):
+    try:
+        return requests.post(f'http://{WRITE_API_URL}/save_metadata', json={"status": status, "id":file_id})
+    except requests.exceptions.RequestException as e:
+        LOGGER.error(f'Error updating file status: {e}')
+        return None
+
+
+def _publish_to_preprocess_queue(path: str, file_id: str):
     body = json.dumps({
-        'path': path
+        'path': path,
+        'id':file_id
     })
 
     channel.basic_publish(
