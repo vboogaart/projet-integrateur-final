@@ -9,7 +9,7 @@ from convert_file import convert_file, parse_json, is_req_valid
 import requests
 
 LOGGER = setup_logger(name=__name__)
-WRITE_API_URL = f'http://{os.environ["WRITE_API_URL"]}/save_data'
+WRITE_API_URL = f'http://{os.environ["WRITE_API_URL"]}'
 RAW_API_URL = f'http://{os.environ["RAW_STORAGE_URL"]}/raw'
 
 LOGGER.info('Preprocessing Service Starting')
@@ -41,7 +41,7 @@ def preprocess(data: dict) -> dict:
         dict: The preprocessed data.
     """
     LOGGER.info("Preprocessing data...")
-    data = convert_file(data["file_content"], data['extension'])
+    data = convert_file(data["file_content"], data['extension'], data["id"])
     LOGGER.info("Preprocessing data done!")
     return data
 
@@ -50,7 +50,7 @@ def get_data(filename: str) -> bytes | None:
     Get data from a storage location.
 
     Parameters:
-        filename (str): The name of the file to retrieve.
+        file_id (str): The name of the file to retrieve.
 
     Returns:
         bytes | None: The content of the file if retrieval is successful, None otherwise.
@@ -107,7 +107,12 @@ def reject_message(ch, method):
         requeue=False,
     )
 
-
+def _update_file_status(file_id: str, status: str):
+    try:
+        return requests.post(f'{WRITE_API_URL}/save_metadata', json={"status": status, "id":file_id})
+    except requests.exceptions.RequestException as e:
+        LOGGER.error(f'Error updating file status: {e}')
+        return None
 
 def callback(ch, method, properties, body):
     """
@@ -133,24 +138,30 @@ def callback(ch, method, properties, body):
     if not is_req_valid(preprocess_req, PREPROCESSING_JSON_SCHEMA):
         reject_message(ch, method)
         return
+    
+    file_id = preprocess_req["id"]
+    _update_file_status(file_id, "In Preprocessing")
 
     path = preprocess_req["path"]
     extension = preprocess_req["path"].split(".")[-1]
+    
     file_content = get_data(path)
     LOGGER.info(f'File length: {len(file_content)}')
-    data = {"file_content": file_content, "extension": extension}
 
-    preprocessed= preprocess(data)
+    data = {"file_content": file_content, "extension": extension, "id": file_id}
+    file_id = preprocess(data)
     
-    if preprocessed is None:
+    if file_id["id"] is None:
         reject_message(ch, method)
         return
 
     send_to_inference_queue(
         channel=channel,
-        message=preprocessed,
+        message=file_id,
         tag=method.delivery_tag
     )
+
+    _update_file_status(file_id["id"], "Waiting for Inference")
 
     LOGGER.info(f'Preprocess done for msg #{method.delivery_tag}')
 
