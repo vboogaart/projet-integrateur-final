@@ -1,4 +1,4 @@
-<section id="dashboard">
+<section id="dashboard" style="overflow: visible">
   <header>
     <div>
       <img src="../assets/images/logo.png" alt="logo" />
@@ -62,8 +62,9 @@
                 <mat-icon>download</mat-icon>
               </button>
               <mat-menu #menu="matMenu">
-                <button mat-menu-item *ngFor="let downloadOption of getUserDownloadOptions(file)" (click)="downloadReport(downloadOption)">
-                  <mat-icon>arrow_forward</mat-icon> {{downloadOption}}
+                <button class="options-menu-dropdown" mat-menu-item *ngFor="let downloadOption of getUserDownloadOptions(file)" (click)="downloadReport(downloadOption)">
+                  <mat-icon>arrow_forward</mat-icon>
+                  {{downloadOption}}
                 </button>
               </mat-menu>
             </div>
