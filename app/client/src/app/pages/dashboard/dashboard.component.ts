@@ -12,7 +12,9 @@ import { FormControl } from "@angular/forms";
 import { StorageService } from '@app/services/storage/storage.service';
 import { FileDownloads } from "@app/classes/file-downloads";
 import { SnackbarService } from '@app/services/snackbar/snackbar.service';
+import { timer } from "rxjs";
 
+const TIME_INTERVAL = 10 * 1000;
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
@@ -52,7 +54,7 @@ export class DashboardComponent implements OnInit {
     private readonly snackbarService: SnackbarService,
   ) {
     // TODO link this... this.checkAuthentication();
-    this.getFilesMetadata();
+    timer(0, TIME_INTERVAL).subscribe(() => {this.refreshData();});
 
     this.filteredFiles = this.search.valueChanges.pipe(
       startWith(''),
@@ -63,49 +65,6 @@ export class DashboardComponent implements OnInit {
     );
   }
   FILES: FileData[] = [];
-
-  // FILES: FileData[] = [
-  //   {
-  //     id: "1",
-  //     author: 'John Doe',
-  //     name: 'file1.pdf',
-  //     uploadedDate: new Date().toDateString(),
-  //     size: 120,
-  //     status: FileStatus.IN_PREPROCESSING,
-  //   } as FileData,
-  //   {
-  //     id: "2",
-  //     author: 'John Doe',
-  //     name: 'file2.pdf',
-  //     uploadedDate: new Date().toDateString(),
-  //     size: 240,
-  //     status: FileStatus.WAITING_FOR_INFERENCE,
-  //   } as FileData,
-  //   {
-  //     id: "3",
-  //     author: 'John Doe',
-  //     name: 'file3.pdf',
-  //     uploadedDate: new Date().toDateString(),
-  //     size: 70,
-  //     status: FileStatus.GENERATING_REPORT,
-  //   } as FileData,
-  //   {
-  //     id: "4",
-  //     author: 'John Doe',
-  //     name: 'file4.pdf',
-  //     uploadedDate: new Date().toDateString(),
-  //     size: 500,
-  //     status: FileStatus.SUCCESS,
-  //   } as FileData,
-  //   {
-  //     id: "5",
-  //     author: 'John Doe',
-  //     name: 'theChosenOne.pdf',
-  //     uploadedDate: new Date().toDateString(),
-  //     size: 12000,
-  //     status: FileStatus.BROKEN_PIPE,
-  //   } as FileData,
-  // ]
 
   toggleLanguage(): void { // TODO refactor this, duplicata, in a component, but for now it's OK
     this.languageService.setLanguage(this.languageService.getLanguage() === Language.FR ? Language.EN : Language.FR);
@@ -256,7 +215,7 @@ export class DashboardComponent implements OnInit {
     this.storageService.uploadFile(file).subscribe({
       next: () => {
         this.snackbarService.success('FileData uploaded successfully', 'Ok', 2500);
-        this.getFilesMetadata();
+        this.refreshData();
       },
       error: (e) => {
         this.snackbarService.error(`An error occured: ${e.error}`, 'Ok', 2500);
@@ -328,7 +287,7 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-  getFilesMetadata(): void {
+  refreshData(): void {
     this.storageService.getFilesMetadata().subscribe({
       next: (data) => { 
        this.FILES = data.map(
