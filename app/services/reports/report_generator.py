@@ -122,7 +122,8 @@ def generate_html_text(data, num_top_tokens=25):
 
     plt.figure(figsize=(12, 8))
     plt.barh(top_tokens, top_attributions_values, color=np.where(np.array(top_attributions_values) < 0, 'red', 'green'))
-    plt.xlabel('Attribution Values')
+    plt.xlabel('Attribution Value')
+    plt.ylabel('Token')
     plt.title(f'Top {num_top_tokens} Tokens and Their Attributions')
     plt.tight_layout()
 
