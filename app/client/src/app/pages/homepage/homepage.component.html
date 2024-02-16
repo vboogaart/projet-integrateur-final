@@ -9,10 +9,10 @@
       <h1>{{ this.isFrenchLanguage() ? 'Connexion' : 'Login' }}</h1>
     </div>
     <mat-form-field appearance="fill">
-      <mat-label>{{ isFrenchLanguage() ? displayController.LOGIN.EMAIL.LABEL.FR : displayController.LOGIN.EMAIL.LABEL.EN }}</mat-label>
-      <input matInput [formControl]="email" value="this.getCredentialsRichPresence()" required>
-      <mat-error *ngIf="email.invalid && (email.dirty || email.touched)">
-        {{getEmailErrorMessage()}}
+      <mat-label>{{ isFrenchLanguage() ? displayController.LOGIN.USERNAME.LABEL.FR : displayController.LOGIN.USERNAME.LABEL.EN }}</mat-label>
+      <input matInput [formControl]="username" value="this.getCredentialsRichPresence()" required>
+      <mat-error *ngIf="username.invalid && (username.dirty || username.touched)">
+        {{getUsernameErrorMessage()}}
       </mat-error>
     </mat-form-field>
 
