@@ -107,7 +107,7 @@ def download_preprocessed_data(filename:str):
 
 @app.route('/preprocess', methods=['POST']) # Module de Preprocessing
 @cross_origin()
-@check_access(Role.BRAININNOV)
+@check_access(Role.HEALTHAGENT)
 def load_data():
     file = request.files['data']
     filename = file.filename
