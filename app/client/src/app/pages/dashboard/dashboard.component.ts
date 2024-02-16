@@ -55,6 +55,7 @@ export class DashboardComponent implements OnInit {
     private readonly snackbarService: SnackbarService,
   ) {
     // TODO link this... this.checkAuthentication();
+    this.FILES.sort((a: File, b: File): number => b.id < a.id ? -1 : 1);
     this.filteredFiles = this.search.valueChanges.pipe(
       startWith(''),
       map(value => {
