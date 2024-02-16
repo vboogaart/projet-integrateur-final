@@ -119,13 +119,13 @@
               {{ isFrenchLanguage() ? 'Taille:' : 'Size:' }}
             </span>
             <span class="wrapper-content">
-              {{ file.size }}
+              {{ (file.size/(1000*1000)).toFixed(8) }}
               {{ isFrenchLanguage() ? 'Mo' : 'MB' }}
             </span>
           </mat-card-content>
 
           <mat-card-content [ngClass]="setStatusClass(file.status)">
-            <span *ngIf="!isDone(file.status)">[{{this.getTaskStatusId(file.status)}}/5]</span>
+            <span *ngIf="!isDone(file.status)">[{{this.getTaskStatusId(file.status)}}/4]</span>
             <mat-icon *ngIf="isDone(file.status)" class="logo-task-completed">{{ getIconForStatus(file.status) }}</mat-icon>
             <span class="file-status-title">{{ printFileStatus(file.status) }}</span>
             <mat-spinner class="spinner-status-waiting-for-inference" *ngIf="isInProgress(file.status)" diameter="20"></mat-spinner>

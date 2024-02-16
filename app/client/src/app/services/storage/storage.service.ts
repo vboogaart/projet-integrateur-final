@@ -64,8 +64,8 @@ export class StorageService {
     const formData = new FormData();
     formData.append('data', file);
     
-    const headers = new HttpHeaders().set('Content-Length', file.size.toString());
-    return this.http.post(`${STORAGE_URL}/preprocess`, formData, { responseType: 'text', headers:headers });
+    // const headers = new HttpHeaders().set('Content-Length', file.size.toString());
+    return this.http.post(`${STORAGE_URL}/preprocess`, formData, { responseType: 'text' });
   }
 
   public downloadReport(reportId: string): Observable<Blob> {
