@@ -34,6 +34,9 @@ export class DashboardComponent implements OnInit {
   FileStatus = FileStatus;
   search = new FormControl<string | File>('');
   filteredFiles: Observable<File[]>;
+  viewModelText: string = '';
+  originalViewModelText: string = this.getViewModel();
+  private typeWriterInterval: any;
 
   SUPPORTED_FILES: string[] = [
     'application/pdf',
@@ -101,57 +104,44 @@ export class DashboardComponent implements OnInit {
     } as File,
   ]
 
-  viewModelText: string = '';
-  originalViewModelText: string = this.getViewModel();
-  isAppearing: boolean = true;
-
   ngAfterViewInit() {
-    this.animateText();
+    this.animateRoleText();
   }
 
-  animateText() {
+  animateRoleText() {
+    clearInterval(this.typeWriterInterval);
+    this.viewModelText = '';
     let i = 0;
     const speed = 250;
-    const deleteSpeed = 150;
-    let typeWriterInterval: any;
-    const offset = 1;
 
     const typeWriter = () => {
-      if (this.isAppearing) {
         if (i < this.originalViewModelText.length) {
           this.viewModelText += this.originalViewModelText.charAt(i++);
         } else {
-          clearInterval(typeWriterInterval);
-          setTimeout(() => {
-            this.isAppearing = false;
-            i--;
-            typeWriterInterval = setInterval(typeWriter, deleteSpeed);
-          }, speed);
+          clearInterval(this.typeWriterInterval);
         }
-      } else {
-        if (i >= offset) {
-          this.viewModelText = this.viewModelText.substring(0, i--);
-        } else {
-          clearInterval(typeWriterInterval);
-          setTimeout(() => {
-            this.isAppearing = true;
-            i++;
-            typeWriterInterval = setInterval(typeWriter, speed);
-          }, deleteSpeed);
-        }
-      }
     };
 
-    typeWriterInterval = setInterval(typeWriter, speed);
+    this.typeWriterInterval = setInterval(typeWriter, speed);
   }
 
   getViewModel(): string {
-    if (this.authService.role === Role.BrainInnov) return 'Agent de BrainInnov inc.';
-    return 'Agent de la santé';
+    switch (this.authService.role) {
+      case Role.BrainInnov:
+        if (this.languageService.getLanguage() === Language.FR) return 'Agent de BrainInnov inc.';
+        return 'BrainInnov inc. Agent';
+      case Role.Health:
+      default:
+        if (this.languageService.getLanguage() === Language.FR) return 'Agent de la santé';
+        return 'Health Agent';
+    }
   }
 
   toggleLanguage(): void { // TODO refactor this, duplicata, in a component, but for now it's OK
     this.languageService.setLanguage(this.languageService.getLanguage() === Language.FR ? Language.EN : Language.FR);
+    this.originalViewModelText = this.getViewModel();
+    clearInterval(this.typeWriterInterval);
+    this.animateRoleText();
   }
 
   setStatusClass(status: FileStatus): string {
