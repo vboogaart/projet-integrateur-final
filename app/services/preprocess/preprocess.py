@@ -5,7 +5,7 @@ import jsonschema
 import json
 from schemas import PREPROCESSING_JSON_SCHEMA, TREATED_DATA_JSON_SCHEMA
 from logger import setup_logger
-from convert_file import convert_file, parse_json, is_req_valid
+from convert_file import convert_file, parse_json, is_req_valid, save_data
 import requests
 
 LOGGER = setup_logger(name=__name__)
@@ -147,21 +147,30 @@ def callback(ch, method, properties, body):
     
     file_content = get_data(path)
     LOGGER.info(f'File length: {len(file_content)}')
-
-    data = {"file_content": file_content, "extension": extension, "id": file_id}
-    file_id = preprocess(data)
     
-    if file_id["id"] is None:
+    if extension == 'json' and not is_req_valid(parse_json(file_content), TREATED_DATA_JSON_SCHEMA):
         reject_message(ch, method)
         return
 
+    data = {"file_content": file_content, "extension": extension, "id": file_id}
+    
+    if extension != 'json':
+        result = preprocess(data)
+    
+        if result["id"] is None:
+            reject_message(ch, method)
+            return
+    else:
+        parsed = parse_json(file_content)
+        save_data(parsed['text'], preprocess_req["id"])
+
     send_to_inference_queue(
         channel=channel,
-        message=file_id,
+        message= { 'id': preprocess_req["id"] },
         tag=method.delivery_tag
     )
 
-    _update_file_status(file_id["id"], "Waiting for Inference")
+    _update_file_status(preprocess_req["id"], "Waiting for Inference")
 
     LOGGER.info(f'Preprocess done for msg #{method.delivery_tag}')
 
