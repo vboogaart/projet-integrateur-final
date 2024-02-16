@@ -2,6 +2,7 @@ import os
 from flask import Flask, request, jsonify, abort
 from save_report import save_report_wrapper
 from save_treated_data import save_data_wrapper
+from save_metadata import save_metadata
 from logger import setup_logger
 
 app = Flask(__name__)
@@ -68,6 +69,22 @@ def save_report_request() -> None:
     if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
     return jsonify({"message": result[1]})
 
+"""
+Flask route to save metadata.
+Configuration:
+    route: /save_metadata
+    supported HTTP methods: POST
+Returns:
+    HTTP: A HTTP Response with the HTTP code and a descriptive message
+"""
+@app.route("/save_metadata", methods=["POST"])
+def save_file_metadata() -> None:
+    body = request.json
+    logger.info('Processing request to save metadata')
+    [status, result] = save_metadata(body)
+
+    if status > 300: abort(status, description={"error": "operation failed", "message": result})
+    return jsonify({"message": result})
 
 if __name__ == "__main__":
     logger = setup_logger(name=__name__)
