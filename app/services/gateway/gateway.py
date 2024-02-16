@@ -2,7 +2,7 @@ import os
 import requests
 from flask import Flask, request, jsonify, Response, send_file
 from flask_cors import CORS, cross_origin
-from flask_login import LoginManager, login_user
+from flask_login import LoginManager, login_user, current_user
 from auth_service import login_user_from_request, get_user_from_request
 from rbac import check_access, Role
 from logger import setup_logger
@@ -170,7 +170,7 @@ def _create_file_metadata(filename:str, file_size: int)->dict:
             "date_upload": str(date.today()), 
             "filename": filename, 
             "id": str(uuid.uuid4()), 
-            "author": "tbd",
+            "author": current_user.name,
             'status': "Waiting for preprocessing",
             'file_size': file_size}
 
