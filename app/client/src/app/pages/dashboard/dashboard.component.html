@@ -1,4 +1,4 @@
-<section id="dashboard" style="overflow: visible">
+<section id="dashboard">
   <header>
     <div>
       <img src="../assets/images/logo.png" alt="logo" />
@@ -23,9 +23,16 @@
   </header>
   <section id="main-view">
     <mat-card id="controls">
+      <div>
+        <button mat-raised-button (click)="fileUpload.click()" style="background: rgba(255, 0, 0, 0.1); font-weight: bold; color: black;">
+          <mat-icon>upload</mat-icon> {{ isFrenchLanguage() ? 'Ajouter un fichier' : 'Add a file' }}
+        </button>
+        <input type="file" class="file-input" [accept]="SUPPORTED_FILES" (change)="uploadFile($event)" #fileUpload />
+      </div>
+
       <mat-card-content>
         <mat-form-field id="search">
-          <mat-label>{{ isFrenchLanguage() ? 'Rechercher une tâche...' : 'Find a job...'}}</mat-label>
+          <mat-label id="search-label"><mat-icon id="search-icon">search</mat-icon>{{ isFrenchLanguage() ? 'Rechercher un fichier...' : 'Find a file...'}}</mat-label>
           <input type="text" matInput [formControl]="search" [matAutocomplete]="auto">
           <button mat-icon-button matSuffix *ngIf="search.value" (click)="clearSearch()">
             <mat-icon>close</mat-icon>
@@ -34,7 +41,7 @@
             <mat-option class="search-option" *ngFor="let filteredFile of filteredFiles | async | slice:0:5" [value]="filteredFile">
               <span>
                 <mat-icon>arrow_forward</mat-icon>
-                {{ isFrenchLanguage() ? 'Tâche #' + filteredFile.id.toString() : 'Job #' + filteredFile.id.toString() }}
+                {{ isFrenchLanguage() ? 'Fichier #' + filteredFile.id.toString() : 'File #' + filteredFile.id.toString() }}
               </span>
               <span>
                 <mat-icon>account_circle</mat-icon> {{ filteredFile.author }}
@@ -55,12 +62,6 @@
           </mat-autocomplete>
         </mat-form-field>
       </mat-card-content>
-
-      <button mat-icon-button (click)="fileUpload.click()">
-        <mat-icon>upload</mat-icon>
-      </button>
-
-      <input type="file" class="file-input" [accept]="SUPPORTED_FILES" (change)="uploadFile($event)" #fileUpload />
     </mat-card>
     <mat-grid-list cols="3" rowHeight="1.5:1" [@tileAnimation]>
       <mat-grid-tile *ngFor="let file of FILES; let i = index">
@@ -70,7 +71,7 @@
 
             <mat-card-content class="file-id-header">
               <span>
-                {{ isFrenchLanguage() ? 'Tâche #' : 'Job #' }}
+                {{ isFrenchLanguage() ? 'Fichier #' : 'File #' }}
               </span>
               <span>{{ file.id }}</span>
             </mat-card-content>

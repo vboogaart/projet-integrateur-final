@@ -195,7 +195,11 @@ html, body {
   animation: fadeIn 1.8s ease-out forwards;
   display: flex;
   flex-direction: row;
-  justify-content: space-around;
+  justify-content: space-between;
+  vertical-align: center;
+  align-items: center;
+  padding-left: 20%;
+  padding-right: 50%;
 }
 
 .file-input {
@@ -205,6 +209,15 @@ html, body {
 #search {
   min-width: 200%;
   width: 450%;
+  padding: 2%;
+}
+
+#search #search-label {
+  font-size: 1.15em;
+}
+
+#search #search-label #search-icon {
+  margin-right: 1%;
 }
 
 .search-option {
@@ -217,9 +230,7 @@ html, body {
 }
 
 .search-option span {
-  /* Provide a consistent margin between items */
   padding: 5%;
-  /* Prevent text from wrapping */
   white-space: wrap;
 }
 

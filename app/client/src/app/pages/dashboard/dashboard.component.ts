@@ -257,7 +257,7 @@ export class DashboardComponent implements OnInit {
 
   displaySearch(file: File): string {
     if (!file.id) return '';
-    return 'Tâche #' + file.id.toString();
+    return 'Fichier #' + file.id.toString();
   }
 
   uploadFile(event: Event) {
