@@ -179,6 +179,7 @@ html, body {
   animation: fadeIn 1.8s ease-out forwards;
   display: flex;
   flex-direction: row;
+  justify-content: space-around;
 }
 
 .file-input {
@@ -186,7 +187,8 @@ html, body {
 }
 
 #search {
-  min-width: 50%;
+  min-width: 200%;
+  width: 500%;
 }
 
 .search-option {
