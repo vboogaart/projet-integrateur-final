@@ -5,8 +5,13 @@
     </div>
   </div>
   <form id="login">
-    <div>
+    <div id="main-title-wrapper">
       <h1>{{ this.isFrenchLanguage() ? 'Connexion' : 'Login' }}</h1>
+      <div class="language-toggle">
+        <span class="language-label" [class.active]="!isFrenchLanguage()">EN</span>
+        <mat-slide-toggle (change)="toggleLanguage()" [checked]="isFrenchLanguage()"></mat-slide-toggle>
+        <span class="language-label" [class.active]="isFrenchLanguage()">FR</span>
+      </div>
     </div>
     <mat-form-field appearance="fill">
       <mat-label>{{ isFrenchLanguage() ? displayController.LOGIN.EMAIL.LABEL.FR : displayController.LOGIN.EMAIL.LABEL.EN }}</mat-label>

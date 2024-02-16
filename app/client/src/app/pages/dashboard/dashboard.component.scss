@@ -202,3 +202,40 @@ html, body {
 .file-status-title {
   font-weight: bold;
 }
+
+.language-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .language-label {
+    font-weight: bold;
+    margin: 0 8px;
+  }
+}
+
+@keyframes fireEffect {
+  0% {
+    color: white;
+    text-shadow: none;
+  }
+  50% {
+    color: red;
+    text-shadow: 0 0 10px red, 0 0 20px indianred;
+  }
+  100% {
+    color: white;
+    text-shadow: none;
+  }
+}
+
+.active {
+  animation: fireEffect 2s infinite;
+}
+
+#main-title-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  min-width: 20%;
+}

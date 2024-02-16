@@ -36,7 +36,6 @@ html, body {
 h1 {
   font-family: 'Parisienne', cursive;
   text-align: center;
-  margin-bottom: 20%;
   font-size: 300%;
 }
 
@@ -101,4 +100,41 @@ mat-form-field {
 button[disabled] {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.language-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .language-label {
+    font-weight: bold;
+    margin: 0 8px;
+  }
+}
+
+@keyframes fireEffect {
+  0% {
+    color: black;
+    text-shadow: none;
+  }
+  50% {
+    color: red;
+    text-shadow: 0 0 10px red, 0 0 20px indianred;
+  }
+  100% {
+    color: black;
+    text-shadow: none;
+  }
+}
+
+.active {
+  animation: fireEffect 2s infinite;
+}
+
+#main-title-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 10%;
 }

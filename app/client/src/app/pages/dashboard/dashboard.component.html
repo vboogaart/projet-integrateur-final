@@ -4,10 +4,17 @@
       <img src="../assets/images/logo.png" alt="logo" />
     </div>
     <h1>{{ isFrenchLanguage() ? 'Tableau de bord' : 'Dashboard' }}</h1>
-    <button mat-raised-button color="primary" id="logoutButton" (click)="logout()">
-      <mat-icon>exit_to_app</mat-icon>
-      {{ isFrenchLanguage() ? 'Se déconnecter' : 'Logout' }}
-    </button>
+    <div id="main-title-wrapper">
+      <div class="language-toggle">
+        <span class="language-label" [class.active]="!isFrenchLanguage()">EN</span>
+        <mat-slide-toggle (change)="toggleLanguage()" [checked]="isFrenchLanguage()"></mat-slide-toggle>
+        <span class="language-label" [class.active]="isFrenchLanguage()">FR</span>
+      </div>
+      <button mat-raised-button color="primary" id="logoutButton" (click)="logout()">
+        <mat-icon>exit_to_app</mat-icon>
+        {{ isFrenchLanguage() ? 'Se déconnecter' : 'Logout' }}
+      </button>
+    </div>
   </header>
   <section id="main-view">
     <mat-card id="controls">

@@ -58,6 +58,10 @@ export class HomepageComponent implements OnInit {
     return this.languageService.getLanguage() === Language.FR;
   }
 
+  toggleLanguage(): void {
+    this.languageService.setLanguage(this.languageService.getLanguage() === Language.FR ? Language.EN : Language.FR);
+  }
+
   ngOnInit(): void {
     this.email.setValue(HomepageComponent.getCredentialsRichPresence());
   }

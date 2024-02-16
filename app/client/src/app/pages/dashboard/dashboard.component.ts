@@ -99,6 +99,10 @@ export class DashboardComponent implements OnInit {
     } as File,
   ]
 
+  toggleLanguage(): void { // TODO refactor this, duplicata, in a component, but for now it's OK
+    this.languageService.setLanguage(this.languageService.getLanguage() === Language.FR ? Language.EN : Language.FR);
+  }
+
   setStatusClass(status: FileStatus): string {
     switch (status) {
       case FileStatus.IN_PREPROCESSING:
