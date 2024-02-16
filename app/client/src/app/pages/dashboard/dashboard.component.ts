@@ -40,7 +40,7 @@ export class DashboardComponent implements OnInit {
   filteredFiles: Observable<FileData[]>= new Observable<FileData[]>();
   viewModelText: string = '';
   originalViewModelText: string = this.getViewModel();
-  isGridView: boolean = true;
+  isGridView: boolean = false;
   displayedColumns: string[] = ['id', 'author', 'name', 'uploadedDate', 'size', 'status', 'download'];
   FILES: FileData[] = [];
 
@@ -346,6 +346,7 @@ export class DashboardComponent implements OnInit {
        this.FILES = data.map(
             metadata => this.storageService.convertMetadataToFile(metadata)
           )
+        
         this.search.setValue(''); // To trigger list refresh on first load
       },
       error: (e) => { console.error(e);},
