@@ -44,7 +44,7 @@ export class StorageService {
       id: metadata.id,
       author: metadata.author,
       name: metadata.filename,
-      uploadedDate: formatDate(new Date(metadata.date_upload), 'shortDate', 'en-US'),
+      uploadedDate: formatDate(metadata.date_upload, 'shortDate', 'en-US'),
       size: metadata.file_size,
       status: metadata.status as FileStatus,
     }
@@ -63,8 +63,9 @@ export class StorageService {
   public uploadFile(file: File): Observable<string> {
     const formData = new FormData();
     formData.append('data', file);
-
-    return this.http.post(`${STORAGE_URL}/preprocess`, formData, { responseType: 'text' });
+    
+    const headers = new HttpHeaders().set('Content-Length', file.size.toString());
+    return this.http.post(`${STORAGE_URL}/preprocess`, formData, { responseType: 'text', headers:headers });
   }
 
   public downloadReport(reportId: string): Observable<Blob> {

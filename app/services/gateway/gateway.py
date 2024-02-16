@@ -83,7 +83,7 @@ def download_reports(file_id):
     LOGGER.info(f'Download reports for user {file_id}')
     response = requests.get(f'http://{READ_API_URL}/get_report?id={file_id}')
     data = json.loads(response.content)[0]
-    ReportGenerator.generate_pdf_report(data, 'report.pdf', file_id)
+    ReportGenerator.generate_pdf_report(data, 'report.pdf')
     return send_file('report.pdf', as_attachment=True)
 
 @app.route('/file/<filename>', methods=['GET']) # Module Minio
@@ -111,8 +111,7 @@ def download_preprocessed_data(filename:str):
 def load_data():
     file = request.files['data']
     filename = file.filename
-    file_size = 0 # TODO: send file_size from client
-    
+    file_size = request.content_length 
     file_metadata = _create_file_metadata(filename, file_size)
     file_id = file_metadata['id']
     
