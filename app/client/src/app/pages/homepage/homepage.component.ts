@@ -13,7 +13,7 @@ import { PreprocessService } from '@app/services/preprocess/preprocess.service';
 import { ReportService } from '@app/services/report/report.service';
 import { StorageManagerService } from '@app/services/storage-manager/storage-manager.service';
 import { StorageService } from '@app/services/storage/storage.service';
-import { take } from 'rxjs';
+import { Subscription, take } from 'rxjs';
 
 @Component({
   selector: 'app-homepage',
@@ -83,16 +83,6 @@ export class HomepageComponent implements OnInit {
     return this.isFrenchLanguage() ? 'Mot de passe invalide' : 'Invalid password';
   }
 
-  checkAuthentication() {
-    // this.authService.isAuthenticated$
-    //   .pipe(take(1))
-    //   .subscribe((isAuthenticated: boolean) => {
-    //     if (!isAuthenticated) {
-    //       this.router.navigate(__Routes.DASHBOARD);
-    //     }
-    //   });
-  }
-
   logout() {
     throw new Error('Method not implemented.');
   }
@@ -105,13 +95,15 @@ export class HomepageComponent implements OnInit {
 
     if (!this.isValidLogin(userCreds)) return;
 
+    this.authService.isAuthenticated$
+      .pipe(take(2)) // get current val and next
+      .subscribe((isAuthenticated: boolean) => {
+        if (isAuthenticated) {
+          this.router.navigate(__Routes.DASHBOARD);
+        }
+      });
+
     this.authService.login(userCreds);
-
-    if (!this.authService.isAuthenticated$) return;
-
-    this.saveCredentials();
-
-    this.router.navigate(__Routes.DASHBOARD);
   }
 
   private static getCredentialsRichPresence(): string {
