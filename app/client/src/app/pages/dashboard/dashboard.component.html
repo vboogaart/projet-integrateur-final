@@ -59,10 +59,12 @@
 
             <div class="menu">
               <button mat-icon-button [matMenuTriggerFor]="menu" *ngIf="isDownloadMenuAvailable(file)">
-                <mat-icon>more_vert</mat-icon>
+                <mat-icon>download</mat-icon>
               </button>
               <mat-menu #menu="matMenu">
-                <button mat-menu-item *ngFor="let downloadOption of getUserDownloadOptions(file)" (click)="downloadReport(downloadOption)">{{downloadOption}}</button>
+                <button mat-menu-item *ngFor="let downloadOption of getUserDownloadOptions(file)" (click)="downloadReport(downloadOption)">
+                  <mat-icon>arrow_forward</mat-icon> {{downloadOption}}
+                </button>
               </mat-menu>
             </div>
           </div>
