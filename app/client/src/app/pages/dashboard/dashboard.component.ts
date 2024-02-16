@@ -3,7 +3,7 @@ import { AppRoutingModule } from "@app/modules/app-routing.module";
 import { LanguageService } from '../../services/language/language.service';
 import { AuthService, Role } from "@app/services/authentication/auth.service";
 import { __Routes } from "@app/classes/routes";
-import { Observable, map, startWith, take } from "rxjs";
+import { Observable, Subscription, map, startWith, take } from "rxjs";
 import { Language } from "@app/classes/language";
 import { FileStatus } from "@app/classes/file-status";
 import { File } from "@app/classes/file";
@@ -197,16 +197,6 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-  checkAuthentication() {
-    this.authService.isAuthenticated$
-      .pipe(take(1))
-      .subscribe((isAuthenticated: boolean) => {
-        if (!isAuthenticated) {
-          this.logout();
-        }
-      });
-  }
-
   ngOnInit(): void {
 
   }
@@ -216,8 +206,14 @@ export class DashboardComponent implements OnInit {
   }
 
   logout(): void {
-    // this.authService.logout();
-    this.router.navigate(__Routes.HOME);
+    this.authService.isAuthenticated$
+      .pipe(take(2))  // get current val and next
+      .subscribe((isAuthenticated: boolean) => {
+        if (!isAuthenticated) {
+          this.router.navigate(__Routes.LOGIN);
+        }
+      });
+    this.authService.logout();
   }
 
   displaySearch(file: File): string {
