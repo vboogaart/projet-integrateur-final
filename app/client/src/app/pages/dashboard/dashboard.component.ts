@@ -37,11 +37,12 @@ export class DashboardComponent implements OnInit {
   
   FileStatus = FileStatus;
   search = new FormControl<string | FileData>('');
-  filteredFiles: Observable<FileData[]>;
+  filteredFiles: Observable<FileData[]>= new Observable<FileData[]>();
   viewModelText: string = '';
   originalViewModelText: string = this.getViewModel();
   isGridView: boolean = true;
   displayedColumns: string[] = ['id', 'author', 'name', 'uploadedDate', 'size', 'status', 'download'];
+  FILES: FileData[] = [];
 
   private typeWriterInterval: any;
 
@@ -70,11 +71,11 @@ export class DashboardComponent implements OnInit {
       }),
     );
   }
-  FILES: FileData[] = [];
-
+  
   ngAfterViewInit() {
     this.animateRoleText();
   }
+
 
   animateRoleText() {
     clearInterval(this.typeWriterInterval);
@@ -345,6 +346,7 @@ export class DashboardComponent implements OnInit {
        this.FILES = data.map(
             metadata => this.storageService.convertMetadataToFile(metadata)
           )
+        this.search.setValue(''); // To trigger list refresh on first load
       },
       error: (e) => { console.error(e);},
     });
@@ -366,7 +368,7 @@ export class DashboardComponent implements OnInit {
     const author = file.author.toLowerCase();
     const name = file.name.toLowerCase();
     const size = file.size.toString();
-    const date = file.uploadedDate; // TODO: test
+    const date = file.uploadedDate;
     const fileStatus = this.printFileStatus(file.status).toLowerCase();
 
     if (!id || !author || !name || !size || !date || !fileStatus) return false;

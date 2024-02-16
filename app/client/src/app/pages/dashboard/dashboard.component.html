@@ -41,6 +41,12 @@
         </span>
       </div>
 
+      <div>
+        <button mat-icon-button (click)="refreshData()">
+          <mat-icon>refresh</mat-icon>
+        </button>
+      </div>
+
       <mat-card-content>
         <mat-form-field id="search">
           <mat-label id="search-label"><mat-icon id="search-icon">search</mat-icon>{{ isFrenchLanguage() ? 'Rechercher un fichier...' : 'Find a file...'}}</mat-label>
@@ -73,12 +79,6 @@
           </mat-autocomplete>
         </mat-form-field>
       </mat-card-content>
-      
-      <div>
-        <button mat-icon-button (click)="refreshData()">
-          <mat-icon>refresh</mat-icon>
-        </button>
-      </div>
     </mat-card>
 
     <mat-grid-list cols="3" rowHeight="1.5:1" [@tileAnimation] *ngIf="isGridView">
@@ -165,6 +165,7 @@
         </mat-card>
       </mat-grid-tile>
     </mat-grid-list>
+    
     <section *ngIf="!isGridView" id="list-view">
       <table mat-table [dataSource]="filteredFiles" aria-describedby="tableDescription" [@tileAnimation]>
 
