@@ -119,13 +119,21 @@ def load_data():
     
     # Save Raw file to Object Storage
     req = requests.post(f'http://{RAW_STORAGE_URL}/raw/{filename}', file)
-
+    
+    if req.status_code != 200:
+        return req.json(), req.status_code
+    
     # Save File Metadata
-    req_file = requests.post(f'http://{WRITE_API_URL}/save_metadata', json=file_metadata)
+    req_metadata = requests.post(f'http://{WRITE_API_URL}/save_metadata', json=file_metadata)
+
+    if req_metadata.status_code != 200:
+        return req_metadata.json(), req_metadata.status_code
+    
     _update_file_status(file_id, "Waiting for preprocessing")
     
-    if req.status_code == 200 and req_file.status_code == 200:
-        _publish_to_preprocess_queue(filename, file_id)
+    # Publish to Preprocess Queue
+    _publish_to_preprocess_queue(filename, file_id)
+
     return req.json(), req.status_code
 
 @app.route('/files', methods=['GET']) # Module: READ API
