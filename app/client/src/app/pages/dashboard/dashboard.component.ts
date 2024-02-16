@@ -244,7 +244,6 @@ export class DashboardComponent implements OnInit {
   }
 
   download(option: string, file: unknown) {
-    console.log();
     const downloadOption = this.convertStringOptionToFileDownload(option);
     switch (downloadOption) {
       case FileDownloads.FINAL_REPORT:
@@ -256,7 +255,14 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-  private downloadProcessed(file: unknown) {}
+  private downloadProcessed(file: unknown) {
+    const filename = 'all43.pdf';
+    const name = filename.split('.')[0];
+    this.storageService.downloadPreprocessed(filename)
+      .subscribe((fileBlob) => {
+        this.downloadFile(fileBlob, `preprocess_${name}.json`)
+      });
+  }
 
   private downloadReport(file: unknown) {
     const reportId = '2890237e-e3c3-4307-97bc-0e5c0cb1dfd5';
