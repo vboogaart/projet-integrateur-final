@@ -44,8 +44,16 @@ export class StorageService {
   }
 
   public downloadReport(reportId: string): Observable<Blob> {
+    return this.downloadFileBlob(`${STORAGE_URL}/reports/${reportId}`);
+  }
+
+  public downloadPreprocessed(filename: string) {
+    return this.downloadFileBlob(`${STORAGE_URL}/preprocess/${filename}`);
+  }
+
+  private downloadFileBlob(url: string) {
     return this.http.get(
-      `${STORAGE_URL}/reports/${reportId}`,
+      url,
       { responseType: 'arraybuffer', observe: 'response' }
     ).pipe(map((res) => {
       const { body: data } = res;
