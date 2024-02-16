@@ -3,11 +3,12 @@ import { Router, RouterModule, Routes } from '@angular/router';
 import { HomepageComponent } from '../pages/homepage/homepage.component';
 import { __Routes } from '@app/classes/routes';
 import { DashboardComponent } from '@app/pages/dashboard/dashboard.component';
+import { AuthGuard } from '@app/services/guards/auth.guard';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/home', pathMatch: 'full' },
-  { path: __Routes.HOME, component: HomepageComponent },
-  { path: __Routes.DASHBOARD, component: DashboardComponent},
+  { path: '', redirectTo: __Routes.DASHBOARD, pathMatch: 'full' },
+  { path: __Routes.LOGIN, component: HomepageComponent },
+  { path: __Routes.DASHBOARD, component: DashboardComponent, canActivate: [AuthGuard]},
 ];
 
 @NgModule({
