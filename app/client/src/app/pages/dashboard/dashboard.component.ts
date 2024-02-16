@@ -22,7 +22,7 @@ import { SnackbarService } from '@app/services/snackbar/snackbar.service';
       transition('* => *', [
         query(':enter', [
           style({ opacity: 0 }),
-          stagger('300ms', [
+          stagger('150ms', [
             animate('0.5s ease-in', style({ opacity: 1 })),
           ]),
         ], { optional: true }),
@@ -37,6 +37,7 @@ export class DashboardComponent implements OnInit {
   viewModelText: string = '';
   originalViewModelText: string = this.getViewModel();
   isGridView: boolean = true;
+  displayedColumns: string[] = ['id', 'author', 'name', 'uploadedDate', 'size', 'status', 'download'];
 
   private typeWriterInterval: any;
 
