@@ -3,10 +3,10 @@ import { AppRoutingModule } from "@app/modules/app-routing.module";
 import { LanguageService } from '../../services/language/language.service';
 import { AuthService, Role } from "@app/services/authentication/auth.service";
 import { __Routes } from "@app/classes/routes";
-import { Observable, Subscription, map, startWith, take } from "rxjs";
+import { Observable, Subject, Subscription, map, startWith, take } from "rxjs";
 import { Language } from "@app/classes/language";
 import { FileStatus } from "@app/classes/file-status";
-import { File } from "@app/classes/file";
+import { FileData } from "@app/classes/file";
 import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
 import { FormControl } from "@angular/forms";
 import { StorageService } from '@app/services/storage/storage.service';
@@ -32,8 +32,9 @@ import { SnackbarService } from '@app/services/snackbar/snackbar.service';
 })
 export class DashboardComponent implements OnInit {
   FileStatus = FileStatus;
-  search = new FormControl<string | File>('');
-  filteredFiles: Observable<File[]>;
+  search = new FormControl<string | FileData>('');
+  filteredFiles: Observable<FileData[]>;
+  private filMetadataSubject: Subject<FileData[]> = new Subject<FileData[]>();
 
   SUPPORTED_FILES: string[] = [
     'application/pdf',
@@ -49,6 +50,8 @@ export class DashboardComponent implements OnInit {
     private readonly snackbarService: SnackbarService,
   ) {
     // TODO link this... this.checkAuthentication();
+    this.getFilesMetadata();
+
     this.filteredFiles = this.search.valueChanges.pipe(
       startWith(''),
       map(value => {
@@ -57,49 +60,50 @@ export class DashboardComponent implements OnInit {
       }),
     );
   }
+  FILES: FileData[] = [];
 
-  FILES: File[] = [
-    {
-      id: 1,
-      author: 'John Doe',
-      name: 'file1.pdf',
-      uploadedDate: new Date(),
-      size: 120,
-      status: FileStatus.IN_PREPROCESSING,
-    } as File,
-    {
-      id: 2,
-      author: 'John Doe',
-      name: 'file2.pdf',
-      uploadedDate: new Date(),
-      size: 240,
-      status: FileStatus.WAITING_FOR_INFERENCE,
-    } as File,
-    {
-      id: 3,
-      author: 'John Doe',
-      name: 'file3.pdf',
-      uploadedDate: new Date(),
-      size: 70,
-      status: FileStatus.GENERATING_REPORT,
-    } as File,
-    {
-      id: 4,
-      author: 'John Doe',
-      name: 'file4.pdf',
-      uploadedDate: new Date(),
-      size: 500,
-      status: FileStatus.SUCCESS,
-    } as File,
-    {
-      id: 5,
-      author: 'John Doe',
-      name: 'theChosenOne.pdf',
-      uploadedDate: new Date(),
-      size: 12000,
-      status: FileStatus.BROKEN_PIPE,
-    } as File,
-  ]
+  // FILES: FileData[] = [
+  //   {
+  //     id: "1",
+  //     author: 'John Doe',
+  //     name: 'file1.pdf',
+  //     uploadedDate: new Date().toDateString(),
+  //     size: 120,
+  //     status: FileStatus.IN_PREPROCESSING,
+  //   } as FileData,
+  //   {
+  //     id: "2",
+  //     author: 'John Doe',
+  //     name: 'file2.pdf',
+  //     uploadedDate: new Date().toDateString(),
+  //     size: 240,
+  //     status: FileStatus.WAITING_FOR_INFERENCE,
+  //   } as FileData,
+  //   {
+  //     id: "3",
+  //     author: 'John Doe',
+  //     name: 'file3.pdf',
+  //     uploadedDate: new Date().toDateString(),
+  //     size: 70,
+  //     status: FileStatus.GENERATING_REPORT,
+  //   } as FileData,
+  //   {
+  //     id: "4",
+  //     author: 'John Doe',
+  //     name: 'file4.pdf',
+  //     uploadedDate: new Date().toDateString(),
+  //     size: 500,
+  //     status: FileStatus.SUCCESS,
+  //   } as FileData,
+  //   {
+  //     id: "5",
+  //     author: 'John Doe',
+  //     name: 'theChosenOne.pdf',
+  //     uploadedDate: new Date().toDateString(),
+  //     size: 12000,
+  //     status: FileStatus.BROKEN_PIPE,
+  //   } as FileData,
+  // ]
 
   toggleLanguage(): void { // TODO refactor this, duplicata, in a component, but for now it's OK
     this.languageService.setLanguage(this.languageService.getLanguage() === Language.FR ? Language.EN : Language.FR);
@@ -109,6 +113,10 @@ export class DashboardComponent implements OnInit {
     switch (status) {
       case FileStatus.IN_PREPROCESSING:
         return 'status-in-preprocessing';
+      case FileStatus.WAITING_FOR_PREPROCESSING:
+        return 'status-waiting-for-preprocessing';
+      case FileStatus.IN_INFERENCE:
+        return 'status-in-inference';
       case FileStatus.WAITING_FOR_INFERENCE:
         return 'status-waiting-for-inference';
       case FileStatus.GENERATING_REPORT:
@@ -140,7 +148,9 @@ export class DashboardComponent implements OnInit {
 
   isInProgress(status: FileStatus): boolean {
     return status === FileStatus.IN_PREPROCESSING ||
+           status === FileStatus.WAITING_FOR_PREPROCESSING ||
            status === FileStatus.WAITING_FOR_INFERENCE ||
+           status === FileStatus.IN_INFERENCE ||
            status === FileStatus.GENERATING_REPORT;
   }
 
@@ -149,10 +159,17 @@ export class DashboardComponent implements OnInit {
   }
 
   printFileStatus(status: FileStatus): string {
+    console.log(status);
     switch (status) {
       case FileStatus.IN_PREPROCESSING:
         if (this.isFrenchLanguage()) return 'En prétraitement...';
         return 'In preprocessing...';
+        case FileStatus.WAITING_FOR_PREPROCESSING:
+          if (this.isFrenchLanguage()) return 'En attente de l\'inférence...';
+          return 'Waiting for preprocessing...';
+        case FileStatus.IN_INFERENCE:
+          if (this.isFrenchLanguage()) return 'En inférence...';
+          return 'In inference...';
       case FileStatus.WAITING_FOR_INFERENCE:
         if (this.isFrenchLanguage()) return 'En attente d\'inférence...';
         return 'Waiting for inference...';
@@ -187,13 +204,17 @@ export class DashboardComponent implements OnInit {
 
   getTaskStatusId(fileStatus: FileStatus): string {
     switch (fileStatus) {
-      case FileStatus.IN_PREPROCESSING:
+      case FileStatus.WAITING_FOR_PREPROCESSING:
         return '1';
-      case FileStatus.WAITING_FOR_INFERENCE:
+      case FileStatus.IN_PREPROCESSING:
         return '2';
+      case FileStatus.WAITING_FOR_INFERENCE:
+        return '3';
+      case FileStatus.IN_INFERENCE:
+        return '4';
       case FileStatus.GENERATING_REPORT:
       default:
-        return '3';
+        return '5';
     }
   }
 
@@ -216,7 +237,7 @@ export class DashboardComponent implements OnInit {
     this.authService.logout();
   }
 
-  displaySearch(file: File): string {
+  displaySearch(file: FileData): string {
     if (!file.id) return '';
     return 'Tâche #' + file.id.toString();
   }
@@ -232,7 +253,8 @@ export class DashboardComponent implements OnInit {
     const file = fileList[0];
     this.storageService.uploadFile(file).subscribe({
       next: () => {
-        this.snackbarService.success('File uploaded successfully', 'Ok', 2500);
+        this.snackbarService.success('FileData uploaded successfully', 'Ok', 2500);
+        this.getFilesMetadata();
       },
       error: (e) => {
         this.snackbarService.error(`An error occured: ${e.error}`, 'Ok', 2500);
@@ -240,15 +262,15 @@ export class DashboardComponent implements OnInit {
     })
   }
 
-  isDownloadMenuAvailable(file: File): boolean {
+  isDownloadMenuAvailable(file: FileData): boolean {
     return this.authService.role === Role.BrainInnov || this.isFinalReportDownloadAvailable(file);
   }
 
-  private isFinalReportDownloadAvailable(file: File): boolean {
+  private isFinalReportDownloadAvailable(file: FileData): boolean {
     return file.status === FileStatus.SUCCESS;
   }
 
-  getUserDownloadOptions(file: File): string[] {
+  getUserDownloadOptions(file: FileData): string[] {
     switch (this.authService.role) {
       case Role.BrainInnov:
         if (this.isFinalReportDownloadAvailable(file)) return [this.printDownloadOption(FileDownloads.FINAL_REPORT), this.printDownloadOption(FileDownloads.RAW_DATA)];
@@ -277,6 +299,17 @@ export class DashboardComponent implements OnInit {
     }
   }
 
+  getFilesMetadata(): void {
+    this.storageService.getFilesMetadata().subscribe({
+      next: (data) => { 
+       this.FILES = data.map(
+            metadata => this.storageService.convertMetadataToFile(metadata)
+          )
+      },
+      error: (e) => { console.error(e);},
+    });
+  }
+
   private convertStringOptionToFileDownload(option: string): FileDownloads {
     if (option === 'Télécharger le rapport final' || option == 'Download The Final Report') {
       return FileDownloads.FINAL_REPORT;
@@ -284,16 +317,16 @@ export class DashboardComponent implements OnInit {
     return FileDownloads.RAW_DATA;
   }
 
-  private filter(search: string): File[] {
+  private filter(search: string): FileData[] {
     return this.FILES.filter(file => this.isSearchIncludingFile(file, search.toLowerCase()));
   }
 
-  private isSearchIncludingFile(file: File, filter: string): boolean {
+  private isSearchIncludingFile(file: FileData, filter: string): boolean {
     const id = file.id.toString();
     const author = file.author.toLowerCase();
     const name = file.name.toLowerCase();
     const size = file.size.toString();
-    const date = this.convertDateToString(file.uploadedDate);
+    const date = file.uploadedDate; // TODO: test
     const fileStatus = this.printFileStatus(file.status).toLowerCase();
 
     if (!id || !author || !name || !size || !date || !fileStatus) return false;

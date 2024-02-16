@@ -9,7 +9,6 @@ import { StorageKeys } from '@app/classes/storage-keys';
 import { AppRoutingModule } from '@app/modules/app-routing.module';
 import { AuthService } from '@app/services/authentication/auth.service';
 import { LanguageService } from '@app/services/language/language.service';
-import { PreprocessService } from '@app/services/preprocess/preprocess.service';
 import { ReportService } from '@app/services/report/report.service';
 import { StorageManagerService } from '@app/services/storage-manager/storage-manager.service';
 import { StorageService } from '@app/services/storage/storage.service';
@@ -48,7 +47,6 @@ export class HomepageComponent implements OnInit {
   constructor(
     private readonly authService: AuthService,
     private readonly storageService: StorageService,
-    private readonly preprocessService: PreprocessService,
     private readonly reportService: ReportService,
     private readonly languageService: LanguageService,
     private readonly router: AppRoutingModule,

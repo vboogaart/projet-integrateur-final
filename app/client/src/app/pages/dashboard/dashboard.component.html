@@ -30,7 +30,7 @@
               {{ isFrenchLanguage() ? 'Tâche #' + filteredFile.id.toString() : 'Job #' + filteredFile.id.toString() }} |
               {{ isFrenchLanguage() ? 'Nom: ' : 'Name: ' }} {{ filteredFile.name }} |
               {{ isFrenchLanguage() ? 'Auteur: ' : 'Author: ' }} {{ filteredFile.author }} |
-              {{ isFrenchLanguage() ? 'Date d\'envoi: ' : 'Uploaded Date: ' }} {{ convertDateToString(filteredFile.uploadedDate) }} |
+              {{ isFrenchLanguage() ? 'Date d\'envoi: ' : 'Uploaded Date: ' }} {{ filteredFile.uploadedDate }} |
               {{ isFrenchLanguage() ? 'Taille: ' : 'Size: ' }} {{ filteredFile.size }} {{ isFrenchLanguage() ? 'Mo' : 'MB' }} |
               {{ isFrenchLanguage() ? 'Statut: ' : 'Status: ' }} {{ printFileStatus(filteredFile.status) }}
             </mat-option>
@@ -101,7 +101,7 @@
               {{ isFrenchLanguage() ? 'Date d\'envoi:' : 'Uploaded Date:' }}
             </span>
             <span class="wrapper-content">
-              {{ convertDateToString(file.uploadedDate) }}
+              {{ file.uploadedDate }}
             </span>
           </mat-card-content>
 

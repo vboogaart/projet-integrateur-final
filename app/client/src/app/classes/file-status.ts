@@ -1,7 +1,9 @@
 export enum FileStatus {
-  IN_PREPROCESSING = 'IN_PREPROCESSING',
-  WAITING_FOR_INFERENCE = 'WAITING_FOR_INFERENCE',
-  GENERATING_REPORT = 'GENERATING_REPORT',
-  SUCCESS = 'SUCCESS',
+  IN_PREPROCESSING = 'In Preprocessing',
+  WAITING_FOR_PREPROCESSING = 'Waiting for preprocessing',
+  IN_INFERENCE = 'In Inference',
+  WAITING_FOR_INFERENCE = 'Waiting for Inference',
+  GENERATING_REPORT = 'Generating report',
+  SUCCESS = 'Success',
   BROKEN_PIPE = 'ERROR',
 }

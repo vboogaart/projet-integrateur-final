@@ -1,10 +1,19 @@
 import { FileStatus } from "./file-status";
 
-export interface File {
-  id: number;
+export interface FileData {
+  id: string;
   author: string;
   name: string;
-  uploadedDate: Date;
+  uploadedDate: string;
   size: number;
   status: FileStatus;
+}
+
+export interface FileMetadata {
+  id: string;
+  author: string;
+  filename: string;
+  date_upload: string;
+  file_size: number;
+  status: string;
 }
