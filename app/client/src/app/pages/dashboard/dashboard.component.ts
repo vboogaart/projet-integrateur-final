@@ -343,10 +343,10 @@ export class DashboardComponent implements OnInit {
   refreshData(): void {
     this.storageService.getFilesMetadata().subscribe({
       next: (data) => { 
-       this.FILES = data.map(
+        this.FILES = data.map(
             metadata => this.storageService.convertMetadataToFile(metadata)
           )
-        
+
         this.search.setValue(''); // To trigger list refresh on first load
       },
       error: (e) => { console.error(e);},

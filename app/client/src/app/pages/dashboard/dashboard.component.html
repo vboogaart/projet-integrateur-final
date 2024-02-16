@@ -55,10 +55,10 @@
             <mat-icon>close</mat-icon>
           </button>
           <mat-autocomplete #auto="matAutocomplete" [displayWith]="displaySearch">
-            <mat-option class="search-option" *ngFor="let filteredFile of filteredFiles | async | slice:0:5" [value]="filteredFile">
+            <mat-option class="search-option" *ngFor="let filteredFile of filteredFiles| async | slice:0:5; let i = index " [value]="filteredFile">
               <span>
                 <mat-icon>arrow_forward</mat-icon>
-                {{ isFrenchLanguage() ? 'Fichier #' + filteredFile.id.toString() : 'File #' + filteredFile.id.toString() }}
+                {{ isFrenchLanguage() ? 'Fichier #' +  i.toString() : 'File #' + i.toString() }}
               </span>
               <span>
                 <mat-icon>account_circle</mat-icon> {{ filteredFile.author }}
@@ -91,7 +91,7 @@
               <span>
                 {{ isFrenchLanguage() ? 'Fichier #' : 'File #' }}
               </span>
-              <span>{{ file.id }}</span>
+              <span>{{ i + 1 }}</span>
             </mat-card-content>
 
             <div class="menu">
@@ -171,7 +171,7 @@
 
         <ng-container matColumnDef="id">
           <th mat-header-cell *matHeaderCellDef> {{ isFrenchLanguage() ? '# Fichier' : 'File #' }} </th>
-          <td mat-cell *matCellDef="let file"> {{ file.id }} </td>
+          <td mat-cell *matCellDef="let file; let i = index"> {{ i + 1}} </td>
         </ng-container>
 
         <ng-container matColumnDef="author">
