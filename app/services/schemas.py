@@ -2,8 +2,9 @@ PREPROCESSING_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
         'path': { 'type': 'string' },
+        'id':{'type':'string'}
     },
-    'required': ['path'],
+    'required': ['path', 'id'],
     "additionalProperties": False,
 }
 
@@ -81,5 +82,19 @@ REPORT_JSON_SCHEMA = {
         'text': { 'type': 'string' }
     },
     'required': ['results', 'text'],   
+    "additionalProperties": False,
+}
+
+FILE_METADATA_JSON_SCHEMA = {
+    'type': 'object',
+    'properties': {
+        'id': { 'type': 'string' },
+        'filename': { 'type': 'string' },
+        'status': { 'type': 'string' },
+        'file_size': {'type': 'number'},
+        'author': {'type': 'string'},
+        'date_upload':{'type':'string'}
+    },
+    'required': ['id'],   
     "additionalProperties": False,
 }
