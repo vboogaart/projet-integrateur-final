@@ -81,7 +81,7 @@ def generate_html_text(data):
 
     return HTML("".join(dom))
 
-def generate_pdf_report(data, output_path):
+def generate_pdf_report(data, output_path, file_id):
     """
     Generate a PDF report based on the given data.
 
@@ -89,7 +89,7 @@ def generate_pdf_report(data, output_path):
     - data (dict): The data used to generate the report.
     - output_path (str): The path where the PDF report will be saved.
     """
-    _update_file_status(data['id'], "Generating report")
+    _update_file_status(file_id, "Generating report")
     html = generate_html_text(data)
     pdfkit.from_string(html.data, output_path)
 

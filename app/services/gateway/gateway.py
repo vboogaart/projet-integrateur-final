@@ -76,14 +76,14 @@ def download_final_report():
 
     return send_file(zip_file, as_attachment=True)
     
-@app.route('/reports/<id>', methods=['GET']) # Module de rapport
+@app.route('/reports/<file_id>', methods=['GET']) # Module de rapport
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
-def download_reports(id):
-    LOGGER.info(f'Download reports for user {id}')
-    response = requests.get(f'http://{READ_API_URL}/get_report?id={id}')
+def download_reports(file_id):
+    LOGGER.info(f'Download reports for user {file_id}')
+    response = requests.get(f'http://{READ_API_URL}/get_report?id={file_id}')
     data = json.loads(response.content)[0]
-    ReportGenerator.generate_pdf_report(data, 'report.pdf')
+    ReportGenerator.generate_pdf_report(data, 'report.pdf', file_id)
     return send_file('report.pdf', as_attachment=True)
 
 @app.route('/file/<filename>', methods=['GET']) # Module Minio
