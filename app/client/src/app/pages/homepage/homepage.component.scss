@@ -34,7 +34,7 @@ html, body {
 }
 
 h1 {
-  font-family: 'Parisienne', cursive;
+  font-family: 'Times New Roman', cursive;
   text-align: center;
   font-size: 300%;
 }
@@ -129,7 +129,7 @@ button[disabled] {
 }
 
 .active {
-  animation: fireEffect 2s infinite;
+  animation: fireEffect 5s infinite;
 }
 
 #main-title-wrapper {

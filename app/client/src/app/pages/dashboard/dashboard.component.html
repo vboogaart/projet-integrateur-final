@@ -3,12 +3,17 @@
     <div>
       <img src="../assets/images/logo.png" alt="logo" />
     </div>
-    <h1>{{ isFrenchLanguage() ? 'Tableau de bord' : 'Dashboard' }}</h1>
+    <div>
+      <h1>{{ isFrenchLanguage() ? 'Tableau de bord' : 'Dashboard' }}</h1>
+      <h2>
+        {{ viewModelText }}
+      </h2>
+    </div>
     <div id="main-title-wrapper">
       <div class="language-toggle">
-        <span class="language-label" [class.active]="!isFrenchLanguage()">EN</span>
+        <span class="language-label" [class.active-translate]="!isFrenchLanguage()">EN</span>
         <mat-slide-toggle (change)="toggleLanguage()" [checked]="isFrenchLanguage()"></mat-slide-toggle>
-        <span class="language-label" [class.active]="isFrenchLanguage()">FR</span>
+        <span class="language-label" [class.active-translate]="isFrenchLanguage()">FR</span>
       </div>
       <button mat-raised-button color="primary" id="logoutButton" (click)="logout()">
         <mat-icon>exit_to_app</mat-icon>
@@ -18,21 +23,51 @@
   </header>
   <section id="main-view">
     <mat-card id="controls">
+      <div>
+        <button mat-raised-button (click)="fileUpload.click()" style="background: rgba(255, 0, 0, 0.1); font-weight: bold; color: black;">
+          <mat-icon>upload</mat-icon> {{ isFrenchLanguage() ? 'Ajouter un fichier' : 'Add a file' }}
+        </button>
+        <input type="file" class="file-input" [accept]="SUPPORTED_FILES" (change)="uploadFile($event)" #fileUpload />
+      </div>
+
+      <div class="viewmodel-toggle">
+        <span class="viewmodel-label" [class.active-viewmodel]="!isGridView">
+          {{ isFrenchLanguage() ? 'Vue liste' : 'List View' }}
+        </span>
+        <mat-slide-toggle (change)="toggleViewModelChange()" [checked]="isGridView"></mat-slide-toggle>
+        <span class="viewmodel-label" [class.active-viewmodel]="isGridView">
+          {{ isFrenchLanguage() ? 'Vue grille' : 'Grid View' }}
+        </span>
+      </div>
+
       <mat-card-content>
         <mat-form-field id="search">
-          <mat-label>{{ isFrenchLanguage() ? 'Rechercher une tâche...' : 'Find a job...'}}</mat-label>
+          <mat-label id="search-label"><mat-icon id="search-icon">search</mat-icon>{{ isFrenchLanguage() ? 'Rechercher un fichier...' : 'Find a file...'}}</mat-label>
           <input type="text" matInput [formControl]="search" [matAutocomplete]="auto">
           <button mat-icon-button matSuffix *ngIf="search.value" (click)="clearSearch()">
             <mat-icon>close</mat-icon>
           </button>
           <mat-autocomplete #auto="matAutocomplete" [displayWith]="displaySearch">
             <mat-option class="search-option" *ngFor="let filteredFile of filteredFiles | async | slice:0:5" [value]="filteredFile">
-              {{ isFrenchLanguage() ? 'Tâche #' + filteredFile.id.toString() : 'Job #' + filteredFile.id.toString() }} |
-              {{ isFrenchLanguage() ? 'Nom: ' : 'Name: ' }} {{ filteredFile.name }} |
-              {{ isFrenchLanguage() ? 'Auteur: ' : 'Author: ' }} {{ filteredFile.author }} |
-              {{ isFrenchLanguage() ? 'Date d\'envoi: ' : 'Uploaded Date: ' }} {{ filteredFile.uploadedDate }} |
-              {{ isFrenchLanguage() ? 'Taille: ' : 'Size: ' }} {{ filteredFile.size }} {{ isFrenchLanguage() ? 'Mo' : 'MB' }} |
-              {{ isFrenchLanguage() ? 'Statut: ' : 'Status: ' }} {{ printFileStatus(filteredFile.status) }}
+              <span>
+                <mat-icon>arrow_forward</mat-icon>
+                {{ isFrenchLanguage() ? 'Fichier #' + filteredFile.id.toString() : 'File #' + filteredFile.id.toString() }}
+              </span>
+              <span>
+                <mat-icon>account_circle</mat-icon> {{ filteredFile.author }}
+              </span>
+              <span>
+                <mat-icon>description</mat-icon> {{ filteredFile.name }}
+              </span>
+              <span>
+                <mat-icon>calendar_today</mat-icon> {{ filteredFile.uploadedDate }}
+              </span>
+              <span>
+                <mat-icon>storage</mat-icon> {{ filteredFile.size }} {{ isFrenchLanguage() ? 'Mo' : 'MB' }}
+              </span>
+              <span>
+                <mat-icon>info</mat-icon> {{ printFileStatus(filteredFile.status) }}
+              </span>
             </mat-option>
           </mat-autocomplete>
         </mat-form-field>
@@ -50,15 +85,15 @@
       </div>
     
     </mat-card>
-    <mat-grid-list cols="3" rowHeight="1.5:1" [@tileAnimation]>
-      <mat-grid-tile *ngFor="let file of FILES; let i = index">
+    <mat-grid-list cols="3" rowHeight="1.5:1" [@tileAnimation] *ngIf="isGridView">
+      <mat-grid-tile *ngFor="let file of filteredFiles | async; let i = index">
         <mat-card class="card">
           <div class="menu-wrapper">
             <div></div>
 
             <mat-card-content class="file-id-header">
               <span>
-                {{ isFrenchLanguage() ? 'Tâche #' : 'Job #' }}
+                {{ isFrenchLanguage() ? 'Fichier #' : 'File #' }}
               </span>
               <span>{{ file.id }}</span>
             </mat-card-content>
@@ -68,8 +103,9 @@
                 <mat-icon>download</mat-icon>
               </button>
               <mat-menu #menu="matMenu">
-                <button mat-menu-item *ngFor="let downloadOption of getUserDownloadOptions(file)" (click)="download(downloadOption, file)">
-                  <mat-icon>arrow_forward</mat-icon> {{downloadOption}}
+                <button class="options-menu-dropdown" mat-menu-item *ngFor="let downloadOption of getUserDownloadOptions(file)" (click)="downloadReport(downloadOption)">
+                  <mat-icon>arrow_forward</mat-icon>
+                  {{downloadOption}}
                 </button>
               </mat-menu>
             </div>
@@ -133,6 +169,74 @@
         </mat-card>
       </mat-grid-tile>
     </mat-grid-list>
+    <section *ngIf="!isGridView" id="list-view">
+      <table mat-table [dataSource]="filteredFiles" aria-describedby="tableDescription" [@tileAnimation]>
+
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef> {{ isFrenchLanguage() ? '# Fichier' : 'File #' }} </th>
+          <td mat-cell *matCellDef="let file"> {{ file.id }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="author">
+          <th mat-header-cell *matHeaderCellDef> <mat-icon>account_circle</mat-icon> {{ isFrenchLanguage() ? 'Auteur.e' : 'Author' }} </th>
+          <td mat-cell *matCellDef="let file">
+            {{ file.author }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef> <mat-icon>description</mat-icon> {{ isFrenchLanguage() ? 'Nom' : 'Name' }} </th>
+          <td mat-cell *matCellDef="let file">
+            {{ file.name }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="uploadedDate">
+          <th mat-header-cell *matHeaderCellDef> <mat-icon>calendar_today</mat-icon> {{ isFrenchLanguage() ? 'Date d\'envoi' : 'Uploaded Date' }} </th>
+          <td mat-cell *matCellDef="let file">
+           {{ convertDateToString(file.uploadedDate) }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="size">
+          <th mat-header-cell *matHeaderCellDef> <mat-icon>storage</mat-icon> {{ isFrenchLanguage() ? 'Taille' : 'Size' }} </th>
+          <td mat-cell *matCellDef="let file">
+            {{ file.size }} {{ isFrenchLanguage() ? 'Mo' : 'MB' }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef> <mat-icon>info</mat-icon> {{ isFrenchLanguage() ? 'Statut' : 'Status' }} </th>
+          <td mat-cell *matCellDef="let file" [ngClass]="setStatusClass(file.status)">
+            <span *ngIf="!isDone(file.status)">[{{ getTaskStatusId(file.status) }}/3]</span>
+            <mat-icon *ngIf="isDone(file.status)" class="logo-task-completed">{{ getIconForStatus(file.status) }}</mat-icon>
+            <span class="file-status-title">{{ printFileStatus(file.status) }}</span>
+            <mat-spinner *ngIf="isInProgress(file.status)" diameter="20"></mat-spinner>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="download">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let file" class="reset-offsets download-column">
+            <button mat-icon-button [matMenuTriggerFor]="menu" *ngIf="isDownloadMenuAvailable(file)">
+              <mat-icon>download</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu">
+              <button class="options-menu-dropdown" mat-menu-item *ngFor="let downloadOption of getUserDownloadOptions(file)" (click)="downloadReport(downloadOption)">
+                <mat-icon>arrow_forward</mat-icon>
+                {{downloadOption}}
+              </button>
+            </mat-menu>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+      <p id="tableDescription" class="visually-hidden">
+        Files' data.
+      </p>
+    </section>
   </section>
 </section>
 <a href #downloadAnchor></a>

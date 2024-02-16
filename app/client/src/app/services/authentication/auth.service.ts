@@ -57,22 +57,22 @@ export class AuthService {
      * @returns The response from the server.
      */
     public login(credentials: Credentials) {
-        console.log('creds:', credentials);
-        const res = this.http.post(`${environment.proxyUrl}/login`, credentials);
-        res.subscribe({
-            next: (response) => {
-                const { token, role } = response as { token: string, role: number };
+      console.log('creds:', credentials);
+      const res = this.http.post(`${environment.proxyUrl}/login`, credentials);
+      res.subscribe({
+          next: (response) => {
+              const { token, role } = response as { token: string, role: number };
 
-                localStorage.setItem('token', token);
-                localStorage.setItem('role', role.toString());
+              localStorage.setItem('token', token);
+              localStorage.setItem('role', role.toString());
 
-                this.role = role;
-                this.setIsAuth(true);
-            },
-            error: () => {
-                this.setIsAuth(false);
-            },
-        });
+              this.role = role;
+              this.setIsAuth(true);
+          },
+          error: () => {
+              this.setIsAuth(false);
+          },
+      });
     }
 
     /**

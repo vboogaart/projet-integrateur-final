@@ -24,7 +24,7 @@ const TIME_INTERVAL = 10 * 1000;
       transition('* => *', [
         query(':enter', [
           style({ opacity: 0 }),
-          stagger('300ms', [
+          stagger('150ms', [
             animate('0.5s ease-in', style({ opacity: 1 })),
           ]),
         ], { optional: true }),
@@ -38,7 +38,12 @@ export class DashboardComponent implements OnInit {
   FileStatus = FileStatus;
   search = new FormControl<string | FileData>('');
   filteredFiles: Observable<FileData[]>;
-  private filMetadataSubject: Subject<FileData[]> = new Subject<FileData[]>();
+  viewModelText: string = '';
+  originalViewModelText: string = this.getViewModel();
+  isGridView: boolean = true;
+  displayedColumns: string[] = ['id', 'author', 'name', 'uploadedDate', 'size', 'status', 'download'];
+
+  private typeWriterInterval: any;
 
   SUPPORTED_FILES: string[] = [
     'application/pdf',
@@ -56,6 +61,7 @@ export class DashboardComponent implements OnInit {
     // TODO link this... this.checkAuthentication();
     timer(0, TIME_INTERVAL).subscribe(() => {this.refreshData();});
 
+    this.FILES.sort((a: FileData, b: FileData): number => b.id < a.id ? -1 : 1);
     this.filteredFiles = this.search.valueChanges.pipe(
       startWith(''),
       map(value => {
@@ -66,8 +72,44 @@ export class DashboardComponent implements OnInit {
   }
   FILES: FileData[] = [];
 
+  ngAfterViewInit() {
+    this.animateRoleText();
+  }
+
+  animateRoleText() {
+    clearInterval(this.typeWriterInterval);
+    this.viewModelText = '';
+    let i = 0;
+    const speed = 250;
+
+    const typeWriter = () => {
+        if (i < this.originalViewModelText.length) {
+          this.viewModelText += this.originalViewModelText.charAt(i++);
+        } else {
+          clearInterval(this.typeWriterInterval);
+        }
+    };
+
+    this.typeWriterInterval = setInterval(typeWriter, speed);
+  }
+
+  getViewModel(): string {
+    switch (this.authService.role) {
+      case Role.BrainInnov:
+        if (this.languageService.getLanguage() === Language.FR) return 'Agent de BrainInnov inc.';
+        return 'BrainInnov inc. Agent';
+      case Role.Health:
+      default:
+        if (this.languageService.getLanguage() === Language.FR) return 'Agent de la santé';
+        return 'Health Agent';
+    }
+  }
+
   toggleLanguage(): void { // TODO refactor this, duplicata, in a component, but for now it's OK
     this.languageService.setLanguage(this.languageService.getLanguage() === Language.FR ? Language.EN : Language.FR);
+    this.originalViewModelText = this.getViewModel();
+    clearInterval(this.typeWriterInterval);
+    this.animateRoleText();
   }
 
   setStatusClass(status: FileStatus): string {
@@ -198,9 +240,13 @@ export class DashboardComponent implements OnInit {
     this.authService.logout();
   }
 
+  toggleViewModelChange(): void {
+    this.isGridView = !this.isGridView;
+  }
+
   displaySearch(file: FileData): string {
     if (!file.id) return '';
-    return 'Tâche #' + file.id.toString();
+    return 'Fichier #' + file.id.toString();
   }
 
   uploadFile(event: Event) {
