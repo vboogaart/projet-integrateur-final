@@ -50,7 +50,7 @@
               <span>{{ file.id }}</span>
             </mat-card-content>
 
-            <div>
+            <div class="menu">
               <button mat-icon-button [matMenuTriggerFor]="menu" *ngIf="isDownloadMenuAvailable(file)">
                 <mat-icon>more_vert</mat-icon>
               </button>
@@ -112,7 +112,7 @@
           <mat-card-content [ngClass]="setStatusClass(file.status)">
             <span *ngIf="!isDone(file.status)">[{{this.getTaskStatusId(file.status)}}/3]</span>
             <mat-icon *ngIf="isDone(file.status)" class="logo-task-completed">{{ getIconForStatus(file.status) }}</mat-icon>
-            <span>{{ printFileStatus(file.status) }}</span>
+            <span class="file-status-title">{{ printFileStatus(file.status) }}</span>
             <mat-spinner class="spinner-status-waiting-for-inference" *ngIf="isInProgress(file.status)" diameter="20"></mat-spinner>
           </mat-card-content>
         </mat-card>

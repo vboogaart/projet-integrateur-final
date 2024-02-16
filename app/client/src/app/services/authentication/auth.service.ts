@@ -17,7 +17,7 @@ export class AuthService {
     get isAuthenticated$(): Observable<boolean> {
         return this.isAuthSubject;
     }
-    public role: Role | undefined = Role.BrainInnov;
+    public role: Role | undefined = Role.Health;
 
     constructor(private http: HttpClient) {}
 
