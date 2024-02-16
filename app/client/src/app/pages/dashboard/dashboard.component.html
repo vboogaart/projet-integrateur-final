@@ -32,12 +32,25 @@
           </button>
           <mat-autocomplete #auto="matAutocomplete" [displayWith]="displaySearch">
             <mat-option class="search-option" *ngFor="let filteredFile of filteredFiles | async | slice:0:5" [value]="filteredFile">
-              {{ isFrenchLanguage() ? 'Tâche #' + filteredFile.id.toString() : 'Job #' + filteredFile.id.toString() }} |
-              {{ isFrenchLanguage() ? 'Nom: ' : 'Name: ' }} {{ filteredFile.name }} |
-              {{ isFrenchLanguage() ? 'Auteur: ' : 'Author: ' }} {{ filteredFile.author }} |
-              {{ isFrenchLanguage() ? 'Date d\'envoi: ' : 'Uploaded Date: ' }} {{ convertDateToString(filteredFile.uploadedDate) }} |
-              {{ isFrenchLanguage() ? 'Taille: ' : 'Size: ' }} {{ filteredFile.size }} {{ isFrenchLanguage() ? 'Mo' : 'MB' }} |
-              {{ isFrenchLanguage() ? 'Statut: ' : 'Status: ' }} {{ printFileStatus(filteredFile.status) }}
+              <span>
+                <mat-icon>arrow_forward</mat-icon>
+                {{ isFrenchLanguage() ? 'Tâche #' + filteredFile.id.toString() : 'Job #' + filteredFile.id.toString() }}
+              </span>
+              <span>
+                <mat-icon>account_circle</mat-icon> {{ filteredFile.author }}
+              </span>
+              <span>
+                <mat-icon>description</mat-icon> {{ filteredFile.name }}
+              </span>
+              <span>
+                <mat-icon>calendar_today</mat-icon> {{ convertDateToString(filteredFile.uploadedDate) }}
+              </span>
+              <span>
+                <mat-icon>storage</mat-icon> {{ filteredFile.size }} {{ isFrenchLanguage() ? 'Mo' : 'MB' }}
+              </span>
+              <span>
+                <mat-icon>info</mat-icon> {{ printFileStatus(filteredFile.status) }}
+              </span>
             </mat-option>
           </mat-autocomplete>
         </mat-form-field>

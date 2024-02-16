@@ -209,6 +209,18 @@ html, body {
 
 .search-option {
   font-size: 1em;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  height: 50%;
+  text-align: center;
+}
+
+.search-option span {
+  /* Provide a consistent margin between items */
+  padding: 5%;
+  /* Prevent text from wrapping */
+  white-space: wrap;
 }
 
 .menu-wrapper {
