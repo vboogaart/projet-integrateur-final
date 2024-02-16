@@ -1,6 +1,10 @@
 import pdfkit
+import requests
 from IPython.display import HTML
+from logger import setup_logger
 
+WRITE_API_URL = os.environ['WRITE_API_URL']
+LOGGER = setup_logger(name=__name__)
 def _get_color(value):
     """
     Determine the color based on the given attribution value.
@@ -84,5 +88,13 @@ def generate_pdf_report(data, output_path):
     - data (dict): The data used to generate the report.
     - output_path (str): The path where the PDF report will be saved.
     """
+    _update_file_status(data['id'], "Generating report")
     html = generate_html_text(data)
     pdfkit.from_string(html.data, output_path)
+
+def _update_file_status(file_id: str, status: str):
+    try:
+        return requests.post(f'http://{WRITE_API_URL}/save_metadata', json={"status": status, "id":file_id})
+    except requests.exceptions.RequestException as e:
+        LOGGER.error(f'Error updating file status: {e}')
+        return None

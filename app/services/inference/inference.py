@@ -101,7 +101,7 @@ def process_batch(batch: list[dict], inference_handler: InferenceHandler):
     save_predictions(text_batch=data, batch_results=results)
     
     for file_id in unpacked:
-        _update_file_status(file_id, "Success!")
+        _update_file_status(file_id, "Success")
 
     LOGGER.info('Batch done!')
 

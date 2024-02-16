@@ -1,5 +1,8 @@
+import { formatDate } from '@angular/common';
 import { HttpClient, HttpHandler, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { FileMetadata, FileData } from '@app/classes/file';
+import { FileStatus } from '@app/classes/file-status';
 import { Observable, map } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
@@ -9,6 +12,8 @@ interface PreprocessedData {
   text: string;
   id: string;
 }
+
+
 @Injectable({
   providedIn: 'root'
 })
@@ -17,13 +22,32 @@ export class StorageService {
   constructor(private http: HttpClient) { }
   
   /**
-   * Retrieves files for a given user.
-   * @param user_id - The ID of the user.
+   * Retrieves file's metadata.
    * @returns An observable that emits the retrieved files.
    */
-  public getFiles(): Observable<unknown> {
-    const request = this.http.get(`${STORAGE_URL}/files`);
+  public getFilesMetadata(): Observable<FileMetadata[]> {
+    const request = this.http.get<FileMetadata[]>(`${STORAGE_URL}/files`);
     return request;
+  }
+
+  /**
+   * Retrieves one file metadata.
+   * @returns An observable that emits the retrieved files.
+   */
+  public getFileMetadata(): Observable<FileMetadata[]> {
+    const request = this.http.get<FileMetadata[]>(`${STORAGE_URL}/files`);
+    return request;
+  }
+    
+  public convertMetadataToFile(metadata: FileMetadata): FileData {
+    return {
+      id: metadata.id,
+      author: metadata.author,
+      name: metadata.filename,
+      uploadedDate: formatDate(new Date(metadata.date_upload), 'shortDate', 'en-US'),
+      size: metadata.file_size,
+      status: metadata.status as FileStatus,
+    }
   }
 
    /**
