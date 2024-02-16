@@ -4,7 +4,7 @@ from get_report import get_report_wrapper
 from get_data import get_data_wrapper
 import sys
 from logger import setup_logger
-
+from get_metadata import get_file_metadata_wrapper
 
 app = Flask(__name__)
 
@@ -49,6 +49,24 @@ def save_data_request() -> None:
 
     if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
     return jsonify(list(result[1]))
+
+"""
+Flask route to fetch metadata for  file.
+
+Configuration:
+    route: /get_metadata
+    supported HTTP methods: GET
+Returns:
+    HTTP: A HTTP Response with the HTTP code and a descriptive message
+"""
+@app.route("/get_metadata", methods=["GET"])
+def get_metadata() -> None:
+    args = request.args
+    [status, result] = get_file_metadata_wrapper(args)
+    if status > 300:
+        abort(status, description={"error": "operation failed", "message": result })
+    
+    return jsonify(list(result))
 
 """
 Flask route to fetch treated_data.
