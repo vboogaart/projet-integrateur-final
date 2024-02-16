@@ -101,6 +101,55 @@ export class DashboardComponent implements OnInit {
     } as File,
   ]
 
+  viewModelText: string = '';
+  originalViewModelText: string = this.getViewModel();
+  isAppearing: boolean = true;
+
+  ngAfterViewInit() {
+    this.animateText();
+  }
+
+  animateText() {
+    let i = 0;
+    const speed = 250;
+    const deleteSpeed = 150;
+    let typeWriterInterval: any;
+    const offset = 1;
+
+    const typeWriter = () => {
+      if (this.isAppearing) {
+        if (i < this.originalViewModelText.length) {
+          this.viewModelText += this.originalViewModelText.charAt(i++);
+        } else {
+          clearInterval(typeWriterInterval);
+          setTimeout(() => {
+            this.isAppearing = false;
+            i--;
+            typeWriterInterval = setInterval(typeWriter, deleteSpeed);
+          }, speed);
+        }
+      } else {
+        if (i >= offset) {
+          this.viewModelText = this.viewModelText.substring(0, i--);
+        } else {
+          clearInterval(typeWriterInterval);
+          setTimeout(() => {
+            this.isAppearing = true;
+            i++;
+            typeWriterInterval = setInterval(typeWriter, speed);
+          }, deleteSpeed);
+        }
+      }
+    };
+
+    typeWriterInterval = setInterval(typeWriter, speed);
+  }
+
+  getViewModel(): string {
+    if (this.authService.role === Role.BrainInnov) return 'Agent de BrainInnov inc.';
+    return 'Agent de la santé';
+  }
+
   toggleLanguage(): void { // TODO refactor this, duplicata, in a component, but for now it's OK
     this.languageService.setLanguage(this.languageService.getLanguage() === Language.FR ? Language.EN : Language.FR);
   }

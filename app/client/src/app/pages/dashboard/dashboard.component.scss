@@ -29,11 +29,27 @@ html, body {
   padding-bottom: 40px;
 }
 
-#dashboard > header > h1 {
+#dashboard > header h1 {
   font-family: 'Parisienne', cursive;
   font-size: 400%;
   margin-top: 1.25%;
-  margin-right: 10%;
+  min-width: 100%;
+  width: 100%;
+}
+
+#dashboard > header h2 {
+  color: white;
+  animation: glowPulse 5s infinite alternate ease-in-out;
+  font-family: Consolas, monaco, monospace;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    text-shadow: 0 0 8px #ffffff, 0 0 12px #ffffff, 0 0 24px #eeeeee;
+  }
+  50% {
+    text-shadow: 0 0 15px #ffffff, 0 0 20px #ffffff, 0 0 30px #eeeeee;
+  }
 }
 
 #logoutButton {

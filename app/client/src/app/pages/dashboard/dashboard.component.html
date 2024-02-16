@@ -3,7 +3,12 @@
     <div>
       <img src="../assets/images/logo.png" alt="logo" />
     </div>
-    <h1>{{ isFrenchLanguage() ? 'Tableau de bord' : 'Dashboard' }}</h1>
+    <div>
+      <h1>{{ isFrenchLanguage() ? 'Tableau de bord' : 'Dashboard' }}</h1>
+      <h2>
+        {{ viewModelText }}
+      </h2>
+    </div>
     <div id="main-title-wrapper">
       <div class="language-toggle">
         <span class="language-label" [class.active]="!isFrenchLanguage()">EN</span>
