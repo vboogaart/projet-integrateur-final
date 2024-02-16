@@ -11,6 +11,7 @@ import { trigger, transition, style, animate, query, stagger } from '@angular/an
 import { FormControl } from "@angular/forms";
 import { StorageService } from '@app/services/storage/storage.service';
 import { FileDownloads } from "@app/classes/file-downloads";
+import { SnackbarService } from '@app/services/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -45,6 +46,7 @@ export class DashboardComponent implements OnInit {
     private readonly languageService: LanguageService,
     private readonly authService: AuthService,
     private readonly storageService: StorageService,
+    private readonly snackbarService: SnackbarService,
   ) {
     // TODO link this... this.checkAuthentication();
     this.filteredFiles = this.search.valueChanges.pipe(
@@ -234,10 +236,10 @@ export class DashboardComponent implements OnInit {
     const file = fileList[0];
     this.storageService.uploadFile(file).subscribe({
       next: () => {
-        console.log('file uploaded successfully');
+        this.snackbarService.success('File uploaded successfully', 'Ok', 2500);
       },
       error: (e) => {
-        console.error(e.error);
+        this.snackbarService.error(`An error occured: ${e.error}`, 'Ok', 2500);
       },
     })
   }
