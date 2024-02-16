@@ -11,9 +11,9 @@
     </div>
     <div id="main-title-wrapper">
       <div class="language-toggle">
-        <span class="language-label" [class.active]="!isFrenchLanguage()">EN</span>
+        <span class="language-label" [class.active-translate]="!isFrenchLanguage()">EN</span>
         <mat-slide-toggle (change)="toggleLanguage()" [checked]="isFrenchLanguage()"></mat-slide-toggle>
-        <span class="language-label" [class.active]="isFrenchLanguage()">FR</span>
+        <span class="language-label" [class.active-translate]="isFrenchLanguage()">FR</span>
       </div>
       <button mat-raised-button color="primary" id="logoutButton" (click)="logout()">
         <mat-icon>exit_to_app</mat-icon>
@@ -28,6 +28,16 @@
           <mat-icon>upload</mat-icon> {{ isFrenchLanguage() ? 'Ajouter un fichier' : 'Add a file' }}
         </button>
         <input type="file" class="file-input" [accept]="SUPPORTED_FILES" (change)="uploadFile($event)" #fileUpload />
+      </div>
+
+      <div class="viewmodel-toggle">
+        <span class="viewmodel-label" [class.active-viewmodel]="!isGridView">
+          {{ isFrenchLanguage() ? 'Vue liste' : 'Grid View' }}
+        </span>
+        <mat-slide-toggle (change)="toggleViewModelChange()" [checked]="isFrenchLanguage()"></mat-slide-toggle>
+        <span class="viewmodel-label" [class.active-viewmodel]="isGridView">
+          {{ isFrenchLanguage() ? 'Vue grille' : 'Grid View' }}
+        </span>
       </div>
 
       <mat-card-content>

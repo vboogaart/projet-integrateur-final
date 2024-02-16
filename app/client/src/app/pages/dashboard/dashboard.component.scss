@@ -198,8 +198,8 @@ html, body {
   justify-content: space-between;
   vertical-align: center;
   align-items: center;
-  padding-left: 20%;
-  padding-right: 50%;
+  padding-left: 10%;
+  padding-right: 40%;
 }
 
 .file-input {
@@ -244,18 +244,18 @@ html, body {
   font-weight: bold;
 }
 
-.language-toggle {
+.language-toggle, .viewmodel-toggle {
   display: flex;
   align-items: center;
   justify-content: center;
 
-  .language-label {
+  .language-label, .viewmodel-label {
     font-weight: bold;
     margin: 0 8px;
   }
 }
 
-@keyframes fireEffect {
+@keyframes languageFireEffect {
   0% {
     color: white;
     text-shadow: none;
@@ -270,8 +270,27 @@ html, body {
   }
 }
 
-.active {
-  animation: fireEffect 5s infinite;
+@keyframes viewModelFireEffect {
+  0% {
+    color: black;
+    text-shadow: none;
+  }
+  50% {
+    color: red;
+    text-shadow: 0 0 10px red, 0 0 20px indianred;
+  }
+  100% {
+    color: black;
+    text-shadow: none;
+  }
+}
+
+.active-translate {
+  animation: languageFireEffect 5s infinite;
+}
+
+.active-viewmodel {
+  animation: viewModelFireEffect 5s infinite;
 }
 
 #main-title-wrapper {

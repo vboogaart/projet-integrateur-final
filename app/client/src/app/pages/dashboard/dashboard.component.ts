@@ -36,6 +36,8 @@ export class DashboardComponent implements OnInit {
   filteredFiles: Observable<File[]>;
   viewModelText: string = '';
   originalViewModelText: string = this.getViewModel();
+  isGridView: boolean = true;
+
   private typeWriterInterval: any;
 
   SUPPORTED_FILES: string[] = [
@@ -253,6 +255,10 @@ export class DashboardComponent implements OnInit {
         }
       });
     this.authService.logout();
+  }
+
+  toggleViewModelChange(): void {
+    this.isGridView = !this.isGridView;
   }
 
   displaySearch(file: File): string {
