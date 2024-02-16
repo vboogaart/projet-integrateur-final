@@ -9,7 +9,7 @@ from inference_handler import InferenceHandler
 import requests
 
 BATCH_SIZE = int(os.environ['INFERENCE_BATCH_SIZE'])
-WRITE_API_URL = f'http://{os.environ["WRITE_API_HOST"]}/save_report'
+WRITE_API_URL = f'http://{os.environ["WRITE_API_HOST"]}'
 READ_API_URL = f'http://{os.environ["READ_API_HOST"]}/get_data'
 
 LOGGER = setup_logger(name=__name__)
@@ -100,6 +100,9 @@ def process_batch(batch: list[dict], inference_handler: InferenceHandler):
 
     save_predictions(text_batch=data, batch_results=results)
     
+    for file_id in unpacked:
+        _update_file_status(file_id, "Success!")
+
     LOGGER.info('Batch done!')
 
 def save_predictions(text_batch: list[str], batch_results: list[dict]):
@@ -112,7 +115,7 @@ def save_predictions(text_batch: list[str], batch_results: list[dict]):
     """
     def send_prediction(body: dict):
         requests.put(
-            WRITE_API_URL,
+            f'{WRITE_API_URL}/save_report',
             json=body,
         )
 
@@ -143,7 +146,14 @@ def get_text(data_id: str):
     except requests.exceptions.RequestException as e:
         LOGGER.error(f'Error getting data from Minio: {e}')
         return None
-
+    
+def _update_file_status(file_id: str, status: str):
+    try:
+        return requests.post(f'{WRITE_API_URL}/save_metadata', json={"status": status, "id":file_id})
+    except requests.exceptions.RequestException as e:
+        LOGGER.error(f'Error updating file status: {e}')
+        return None
+    
 def handle_message(ch, method, properties, body, batcher: MessageBatcher):
     """
     Handles a message received from the RabbitMQ queue.
@@ -168,6 +178,8 @@ def handle_message(ch, method, properties, body, batcher: MessageBatcher):
         reject_message(ch, method)
         return
     
+    _update_file_status(inference_req["id"], "In Inference")
+
     batcher.add(inference_req, method.delivery_tag)
 
 inference_handler = InferenceHandler()
