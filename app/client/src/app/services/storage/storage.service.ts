@@ -3,7 +3,7 @@ import { HttpClient, HttpHandler, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { FileMetadata, FileData } from '@app/classes/file';
 import { FileStatus } from '@app/classes/file-status';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
 const STORAGE_URL = `${environment.proxyUrl}`;
@@ -65,5 +65,19 @@ export class StorageService {
     formData.append('data', file);
 
     return this.http.post(`${STORAGE_URL}/preprocess`, formData, { responseType: 'text' });
+  }
+
+  public downloadReport(reportId: string): Observable<Blob> {
+    return this.http.get(
+      `${STORAGE_URL}/reports/${reportId}`,
+      { responseType: 'arraybuffer', observe: 'response' }
+    ).pipe(map((res) => {
+      const { body: data } = res;
+      const type = res.headers.get('Content-Type');
+      if (!data || !type) {
+        throw Error('Received null body or content type in report download response');
+      }
+      return new Blob([data], { type });
+    }));
   }
 }

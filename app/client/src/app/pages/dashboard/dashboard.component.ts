@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
 import { AppRoutingModule } from "@app/modules/app-routing.module";
 import { LanguageService } from '../../services/language/language.service';
 import { AuthService, Role } from "@app/services/authentication/auth.service";
@@ -31,6 +31,8 @@ import { SnackbarService } from '@app/services/snackbar/snackbar.service';
   ],
 })
 export class DashboardComponent implements OnInit {
+  @ViewChild('downloadAnchor') downloadAnchor!: ElementRef;
+  
   FileStatus = FileStatus;
   search = new FormControl<string | FileData>('');
   filteredFiles: Observable<FileData[]>;
@@ -273,8 +275,8 @@ export class DashboardComponent implements OnInit {
   getUserDownloadOptions(file: FileData): string[] {
     switch (this.authService.role) {
       case Role.BrainInnov:
-        if (this.isFinalReportDownloadAvailable(file)) return [this.printDownloadOption(FileDownloads.FINAL_REPORT), this.printDownloadOption(FileDownloads.RAW_DATA)];
-        return [this.printDownloadOption(FileDownloads.RAW_DATA)];
+        if (this.isFinalReportDownloadAvailable(file)) return [this.printDownloadOption(FileDownloads.FINAL_REPORT), this.printDownloadOption(FileDownloads.PREPROCESSED)];
+        return [this.printDownloadOption(FileDownloads.PREPROCESSED)];
       case Role.Health:
       default:
         if (this.isFinalReportDownloadAvailable(file)) return [this.printDownloadOption(FileDownloads.FINAL_REPORT)];
@@ -282,9 +284,36 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-  downloadReport(option: string) {
-    console.log(this.convertStringOptionToFileDownload(option));
-    // TODO
+  download(option: string, file: unknown) {
+    console.log();
+    const downloadOption = this.convertStringOptionToFileDownload(option);
+    switch (downloadOption) {
+      case FileDownloads.FINAL_REPORT:
+        return this.downloadReport(file);
+      case FileDownloads.PREPROCESSED:
+          return this.downloadProcessed(file);
+      default:
+        return;
+    }
+  }
+
+  private downloadProcessed(file: unknown) {}
+
+  private downloadReport(file: unknown) {
+    const reportId = '2890237e-e3c3-4307-97bc-0e5c0cb1dfd5';
+    this.storageService.downloadReport(reportId)
+      .subscribe((fileBlob) => {
+        this.downloadFile(fileBlob, `report_${reportId}.pdf`);
+      });
+  }
+
+  private downloadFile(blob: Blob, fileName: string) {
+    const url = window.URL.createObjectURL(blob);
+        
+    const { nativeElement } = this.downloadAnchor;
+    nativeElement.href = url;
+    nativeElement.download = fileName;
+    nativeElement.click();
   }
 
   printDownloadOption(option: FileDownloads): string {
@@ -292,7 +321,7 @@ export class DashboardComponent implements OnInit {
       case FileDownloads.FINAL_REPORT:
         if (this.isFrenchLanguage()) return 'Télécharger le rapport final';
         return 'Download The Final Report';
-      case FileDownloads.RAW_DATA:
+      case FileDownloads.PREPROCESSED:
       default:
         if (this.isFrenchLanguage()) return 'Télécharger les données de prétraitement';
         return 'Download Pretraining Data';
@@ -314,7 +343,7 @@ export class DashboardComponent implements OnInit {
     if (option === 'Télécharger le rapport final' || option == 'Download The Final Report') {
       return FileDownloads.FINAL_REPORT;
     }
-    return FileDownloads.RAW_DATA;
+    return FileDownloads.PREPROCESSED;
   }
 
   private filter(search: string): FileData[] {

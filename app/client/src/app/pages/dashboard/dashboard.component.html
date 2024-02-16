@@ -62,7 +62,7 @@
                 <mat-icon>download</mat-icon>
               </button>
               <mat-menu #menu="matMenu">
-                <button mat-menu-item *ngFor="let downloadOption of getUserDownloadOptions(file)" (click)="downloadReport(downloadOption)">
+                <button mat-menu-item *ngFor="let downloadOption of getUserDownloadOptions(file)" (click)="download(downloadOption, file)">
                   <mat-icon>arrow_forward</mat-icon> {{downloadOption}}
                 </button>
               </mat-menu>
@@ -129,3 +129,4 @@
     </mat-grid-list>
   </section>
 </section>
+<a href #downloadAnchor></a>
