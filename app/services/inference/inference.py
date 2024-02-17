@@ -98,14 +98,14 @@ def process_batch(batch: list[dict], inference_handler: InferenceHandler):
 
     LOGGER.debug(f'Predictions: {results}')
 
-    save_predictions(text_batch=data, batch_results=results)
+    save_predictions(text_batch=data, batch_results=results, batch_ids=unpacked)
     
     for file_id in unpacked:
-        _update_file_status(file_id, "Success!")
+        _update_file_status(file_id, "Success")
 
     LOGGER.info('Batch done!')
 
-def save_predictions(text_batch: list[str], batch_results: list[dict]):
+def save_predictions(text_batch: list[str], batch_results: list[dict], batch_ids: list[str]):
     """
     Saves the predictions to the write API.
 
@@ -121,9 +121,10 @@ def save_predictions(text_batch: list[str], batch_results: list[dict]):
 
     bodies = [
         {
+            'id': file_id,
             'results': results,
             'text': text,
-        } for results, text in zip(batch_results, text_batch)
+        } for results, text, file_id in zip(batch_results, text_batch, batch_ids)
     ]
 
     for body in bodies:
