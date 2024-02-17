@@ -27,7 +27,6 @@ def convert_file(file_bytes: bytes, extension: str, file_id: str) -> dict:
     path = save_file(file_bytes, extension)
     if extension == "docx": data = convert_docx(path, file_id)
     elif extension == "pdf": data = convert_pdf(path, file_id)
-    elif extension == "json": data = convert_json(path)
     delete_temp_file(path)
     return data
 
@@ -47,26 +46,6 @@ def convert_docx(path: str, file_id:str) -> dict:
     text = extract_docx_words(json_file)
     data_id : str = save_data(text, file_id)
     return format_data(data_id)
-
-def convert_json(path: str) -> dict:
-    """
-    Convert a JSON file to text. NOT_IMPLEMENTED
-
-    Parameters:
-        path (str): The path to the PDF file.
-
-    Returns:
-        dict: Converted data.
-    """
-    is_preprocessed = False
-    with open(path, 'r') as file:
-        file_content = parse_json(file)
-    preprocessed = get_preprocessed_content(file_content)
-    if preprocessed:
-        is_preprocessed = True
-    #TODO: implement json processing?    
-    #if not is_preprocessed:
-        #preprocessed = preprocess(file)
 
 def convert_pdf(path: str, file_id:str) -> dict:
     """

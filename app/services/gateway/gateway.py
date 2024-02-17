@@ -2,7 +2,7 @@ import os
 import requests
 from flask import Flask, request, jsonify, Response, send_file
 from flask_cors import CORS, cross_origin
-from flask_login import LoginManager, login_user
+from flask_login import LoginManager, login_user, current_user
 from auth_service import login_user_from_request, get_user_from_request
 from rbac import check_access, Role
 from logger import setup_logger
@@ -76,12 +76,12 @@ def download_final_report():
 
     return send_file(zip_file, as_attachment=True)
     
-@app.route('/reports/<id>', methods=['GET']) # Module de rapport
+@app.route('/reports/<file_id>', methods=['GET']) # Module de rapport
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
-def download_reports(id):
-    LOGGER.info(f'Download reports for user {id}')
-    response = requests.get(f'http://{READ_API_URL}/get_report?id={id}')
+def download_reports(file_id):
+    LOGGER.info(f'Download reports for user {file_id}')
+    response = requests.get(f'http://{READ_API_URL}/get_report?id={file_id}')
     data = json.loads(response.content)[0]
     ReportGenerator.generate_pdf_report(data, 'report.pdf')
     return send_file('report.pdf', as_attachment=True)
@@ -111,8 +111,7 @@ def download_preprocessed_data(filename:str):
 def load_data():
     file = request.files['data']
     filename = file.filename
-    file_size = 0 # TODO: send file_size from client
-    
+    file_size = request.content_length 
     file_metadata = _create_file_metadata(filename, file_size)
     file_id = file_metadata['id']
     
@@ -120,13 +119,21 @@ def load_data():
     
     # Save Raw file to Object Storage
     req = requests.post(f'http://{RAW_STORAGE_URL}/raw/{filename}', file)
-
+    
+    if req.status_code != 200:
+        return req.json(), req.status_code
+    
     # Save File Metadata
-    req_file = requests.post(f'http://{WRITE_API_URL}/save_metadata', json=file_metadata)
+    req_metadata = requests.post(f'http://{WRITE_API_URL}/save_metadata', json=file_metadata)
+
+    if req_metadata.status_code != 200:
+        return req_metadata.json(), req_metadata.status_code
+    
     _update_file_status(file_id, "Waiting for preprocessing")
     
-    if req.status_code == 200 and req_file.status_code == 200:
-        _publish_to_preprocess_queue(filename, file_id)
+    # Publish to Preprocess Queue
+    _publish_to_preprocess_queue(filename, file_id)
+
     return req.json(), req.status_code
 
 @app.route('/files', methods=['GET']) # Module: READ API
@@ -163,7 +170,7 @@ def _create_file_metadata(filename:str, file_size: int)->dict:
             "date_upload": str(date.today()), 
             "filename": filename, 
             "id": str(uuid.uuid4()), 
-            "author": "tbd",
+            "author": current_user.name,
             'status': "Waiting for preprocessing",
             'file_size': file_size}
 

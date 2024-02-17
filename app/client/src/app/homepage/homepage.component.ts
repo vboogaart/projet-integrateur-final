@@ -1,7 +1,5 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '@app/services/authentication/auth.service';
-import { PreprocessService } from '@app/services/preprocess/preprocess.service';
 import { ReportService } from '@app/services/report/report.service';
 import { StorageService } from '@app/services/storage/storage.service';
 
@@ -12,7 +10,7 @@ import { StorageService } from '@app/services/storage/storage.service';
 })
 export class HomepageComponent implements OnInit {
 
-  constructor(private authService: AuthService, private storageService: StorageService, private preprocessService: PreprocessService, private reportService: ReportService) { 
+  constructor(private authService: AuthService, private storageService: StorageService, private reportService: ReportService) { 
     console.log("homepage component")
   }
 
@@ -27,7 +25,10 @@ export class HomepageComponent implements OnInit {
     const data_id = 1;
 
     // Examples for storage service
-    this.storageService.getFiles();
+    this.storageService.getFilesMetadata().subscribe({
+      next: (data) => { console.log(data);},
+      error: (e) => { console.error(e);},
+    });
 
     // Examples for preprocess service
     this.preprocessService.getRawData(data_id).subscribe({

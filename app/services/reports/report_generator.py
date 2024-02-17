@@ -2,7 +2,6 @@ import base64
 import numpy as np
 import pandas as pd
 import pdfkit
-
 from IPython.display import HTML
 from io import BytesIO
 import matplotlib.pyplot as plt
