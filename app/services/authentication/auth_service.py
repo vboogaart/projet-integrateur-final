@@ -19,14 +19,7 @@ SECRET_KEY = os.environ['SECRET_KEY']
 
 LOGGER = setup_logger(name=__name__)
 
-client = MongoClient(
-    host=os.environ['MONGODB_HOSTNAME'], 
-    port=int(os.environ['MONGO_SERVER_PORT']), 
-    username=os.environ['MONGODB_AUTH_USERNAME'], 
-    password=os.environ['MONGODB_AUTH_PASSWORD'], 
-    authSource="admin"
-)
-
+client = MongoClient(os.environ['DATABASE_ENDPOINT'])
 db = client[os.environ['MONGODB_DATABASE']]
 users_collection = db[USERS_COLLECTION]
     
