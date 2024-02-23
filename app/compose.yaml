@@ -6,12 +6,8 @@ services:
         target: builder
       container_name: gateway
       environment:
-        AUTH_SERVER_PORT: 8080
-        MONGO_SERVER_PORT: 27017
         MONGODB_DATABASE: auth
-        MONGODB_AUTH_USERNAME: ${MONGODB_AUTH_USERNAME}
-        MONGODB_AUTH_PASSWORD: ${MONGODB_AUTH_PASSWORD}
-        MONGODB_HOSTNAME: mongo_auth
+        DATABASE_ENDPOINT: mongodb://${MONGODB_AUTH_USERNAME}:${MONGODB_AUTH_PASSWORD}@mongodb_auth:27017/?retryWrites=true&w=majority
         SECRET_KEY: ${SECRET_KEY}
         RAW_STORAGE_URL: raw-storage:9000
         WRITE_API_URL: database_write_api:9095
@@ -114,11 +110,14 @@ services:
        environment:
          FLASK_PORT: 9095
          FLASK_DEBUG: 1
-         DATABASE_ENDPOINT: mongodb+srv://user:admin2@cluster0.41hvs.mongodb.net/?retryWrites=true&w=majority
+         DATABASE_ENDPOINT: mongodb://${MONGODB_USERNAME}:${MONGODB_PASSWORD}@mongodb_data:27017/?retryWrites=true&w=majority
          DATABASE_NAME: LOG89xx-21
        ports:
          - "9095:9095"
          - "5691:5691"
+       depends_on:
+          mongo_data:
+            condition: service_started
 
     database_read_api:
        build:
@@ -129,11 +128,27 @@ services:
        environment:
          FLASK_PORT: 9093
          FLASK_DEBUG: 1
-         DATABASE_ENDPOINT: mongodb+srv://admin2:admin2@cluster0.41hvs.mongodb.net/?retryWrites=true&w=majority
+         DATABASE_ENDPOINT: mongodb://${MONGODB_USERNAME}:${MONGODB_PASSWORD}@mongodb_data:27017/?retryWrites=true&w=majority
          DATABASE_NAME: LOG89xx-21
        ports:
          - "9093:9093"
          - "5680:5680"
+       depends_on:
+          mongo_data:
+            condition: service_started
+
+    mongo_data:
+        image: mongo
+        container_name: mongodb_data
+        environment:
+          MONGO_INITDB_DATABASE: LOG89xx-21
+          MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USERNAME}
+          MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD}
+        ports:
+          - 27018:27017
+        volumes:
+          - mongodb_data:/data/mongodb
+          - ./services/database/mongo-data-init.js:/docker-entrypoint-initdb.d/mongo-data-init.js:ro
 
     raw-storage:
       build: 
@@ -163,4 +178,5 @@ services:
 
 volumes:
   mongodb_auth:
+  mongodb_data:
   minio_data:
