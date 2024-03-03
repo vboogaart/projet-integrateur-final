@@ -16,8 +16,12 @@ COPY ./reports/*.py .
 RUN ls ..
 COPY ./*.py .
 
-RUN apt-get update && \
-    apt-get install -y wkhtmltopdf
+RUN --mount=target=/var/lib/apt/lists,type=cache,sharing=locked \
+    --mount=target=/var/cache/apt,type=cache,sharing=locked \
+    # Need this because by default docker cleans all cached files after succesfull install.
+    rm -f /etc/apt/apt.conf.d/docker-clean && \ 
+    apt-get update && \
+    apt-get -y --no-install-recommends install wkhtmltopdf
 
 CMD ["python3", "gateway.py"]
 
