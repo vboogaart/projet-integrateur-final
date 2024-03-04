@@ -13,6 +13,8 @@ import { StorageService } from '@app/services/storage/storage.service';
 import { FileDownloads } from "@app/classes/file-downloads";
 import { SnackbarService } from '@app/services/snackbar/snackbar.service';
 import { timer } from "rxjs";
+import { MatDialog } from "@angular/material/dialog";
+import { CommentDialogComponent } from "@app/components/comment-dialog/comment-dialog.component";
 
 const TIME_INTERVAL = 10 * 1000;
 @Component({
@@ -41,7 +43,7 @@ export class DashboardComponent implements OnInit {
   viewModelText: string = '';
   originalViewModelText: string = this.getViewModel();
   isGridView: boolean = false;
-  displayedColumns: string[] = ['id', 'author', 'name', 'uploadedDate', 'size', 'status', 'download'];
+  displayedColumns: string[] = ['id', 'author', 'name', 'uploadedDate', 'size', 'status', 'comment', 'download'];
   FILES: FileData[] = [];
 
   private typeWriterInterval: any;
@@ -58,6 +60,7 @@ export class DashboardComponent implements OnInit {
     private readonly authService: AuthService,
     private readonly storageService: StorageService,
     private readonly snackbarService: SnackbarService,
+    private readonly dialog: MatDialog,
   ) {
     // TODO link this... this.checkAuthentication();
     timer(0, TIME_INTERVAL).subscribe(() => {this.refreshData();});
@@ -338,6 +341,29 @@ export class DashboardComponent implements OnInit {
         if (this.isFrenchLanguage()) return 'Télécharger les données de prétraitement';
         return 'Download Pretraining Data';
     }
+  }
+
+  openCommentDialog(filename: string) {
+    console.log(filename)
+    const dialogRef = this.dialog.open(CommentDialogComponent, {
+      width: '700px',
+      data: { filename },
+      disableClose: true,
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed');
+      // this.comment = result; 
+    });
+    // this.storageService.addComment(file.id, comment).subscribe({
+    //   next: () => {
+    //     this.snackbarService.success('Comment added successfully', 'Ok', 2500);
+    //     this.refreshData();
+    //   },
+    //   error: (e) => {
+    //     this.snackbarService.error(`An error occured: ${e.error}`, 'Ok', 2500);
+    //   },
+    // });
   }
 
   refreshData(): void {
