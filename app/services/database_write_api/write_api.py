@@ -3,7 +3,7 @@ from flask import Flask, request, jsonify, abort
 from save_report import save_report_wrapper
 from save_treated_data import save_data_wrapper
 from save_metadata import save_metadata
-from add_comments import add_comments
+from add_comments import insert_comments
 from logger import setup_logger
 
 app = Flask(__name__)
@@ -91,7 +91,7 @@ def save_file_metadata() -> None:
 def add_comments() -> None:
     body = request.json
     logger.info('Processing request to add comments to report')
-    [status, result] = add_comments(body)
+    [status, result] = insert_comments(body)
 
     if status > 300: abort(status, description={"error": "operation failed", "message": result})
     return jsonify({"message": result})

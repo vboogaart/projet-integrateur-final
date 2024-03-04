@@ -7,7 +7,7 @@ from logger  import setup_logger
 
 LOGGER = setup_logger(__name__)
 
-def add_comments(request_data: dict, db: Database = None) -> dict:
+def insert_comments(request_data: dict, db: Database = None) -> dict:
     if not db:
         client = MongoClient(os.environ["DATABASE_ENDPOINT"])
         db = client[os.environ["DATABASE_NAME"]]

@@ -7,5 +7,11 @@
 </mat-dialog-content>
 <mat-dialog-actions align="end">
   <button mat-button mat-dialog-close>Annuler</button>
-  <button mat-button [mat-dialog-close]="true" cdkFocusInitial (click)="addComments()">Ajouter</button>
+  <button
+    mat-button
+    [mat-dialog-close]="true" 
+    (click)="addComments()"
+    [disabled]="commentsText.trim() === ''"
+  >Ajouter
+  </button>
 </mat-dialog-actions>

@@ -42,8 +42,8 @@ export class ReportService {
    * @param comment - The comment to add.
    * @returns The response from the server.
    */
-  public addCommentToReport(id: number, comment: string): Observable<unknown> {
-    const request = this.http.post(`${REPORT_URL}/id=${id}/comment`, { params: { comment }});
+  public addCommentsToReport(id: string, comments: string[]): Observable<string> {
+    const request = this.http.post(`${REPORT_URL}/${id}/comments`, comments, { responseType: 'text' });
     return request;
   }
 }

@@ -15,6 +15,7 @@ import { SnackbarService } from '@app/services/snackbar/snackbar.service';
 import { timer } from "rxjs";
 import { MatDialog } from "@angular/material/dialog";
 import { CommentDialogComponent } from "@app/components/comment-dialog/comment-dialog.component";
+import { ReportService } from "@app/services/report/report.service";
 
 const TIME_INTERVAL = 10 * 1000;
 @Component({
@@ -60,6 +61,7 @@ export class DashboardComponent implements OnInit {
     private readonly authService: AuthService,
     private readonly storageService: StorageService,
     private readonly snackbarService: SnackbarService,
+    private readonly reportService: ReportService,
     private readonly dialog: MatDialog,
   ) {
     // TODO link this... this.checkAuthentication();
@@ -357,17 +359,16 @@ export class DashboardComponent implements OnInit {
         const regex = /^[0-9]+[.]/;
         return comment.replace(regex, '').trim();
       });
-      // this.comment = result; 
+      this.reportService.addCommentsToReport(file.id, comments).subscribe({
+        next: () => {
+          this.snackbarService.success('Les commentaires ont été ajouté avec succès', 'Ok', 2500);
+          this.refreshData();
+        },
+        error: (e) => {
+          this.snackbarService.error(`Une erreur est survenue`, 'Ok', 2500);
+        },
+      });
     });
-    // this.storageService.addComment(file.id, comment).subscribe({
-    //   next: () => {
-    //     this.snackbarService.success('Comment added successfully', 'Ok', 2500);
-    //     this.refreshData();
-    //   },
-    //   error: (e) => {
-    //     this.snackbarService.error(`An error occured: ${e.error}`, 'Ok', 2500);
-    //   },
-    // });
   }
 
   refreshData(): void {
