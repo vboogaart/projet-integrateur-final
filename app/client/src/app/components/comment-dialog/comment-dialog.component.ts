@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 export interface DialogData {
   filename: string;
@@ -11,10 +11,20 @@ export interface DialogData {
   styleUrls: ['./comment-dialog.component.scss']
 })
 export class CommentDialogComponent implements OnInit {
+  commentsText: string = '';
 
-  constructor(@Inject(MAT_DIALOG_DATA) public data: DialogData) { }
+  commentsPlaceholder: string = "1. Comment 1\n2. Comment 2\n ....";
+
+  constructor(
+    public dialogRef: MatDialogRef<CommentDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: DialogData
+  ) { }
 
   ngOnInit(): void {
+  }
+
+  addComments() {
+    this.dialogRef.close(this.commentsText);
   }
 
 }

@@ -343,16 +343,20 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-  openCommentDialog(filename: string) {
-    console.log(filename)
+  openCommentDialog(file: FileData) {
     const dialogRef = this.dialog.open(CommentDialogComponent, {
       width: '700px',
-      data: { filename },
+      data: { filename: file.name },
       disableClose: true,
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed');
+      if (!result) return;
+      const comments = result.split('\n').map((comment: string) => {
+        // remove numbering from comment
+        const regex = /^[0-9]+[.]/;
+        return comment.replace(regex, '').trim();
+      });
       // this.comment = result; 
     });
     // this.storageService.addComment(file.id, comment).subscribe({
