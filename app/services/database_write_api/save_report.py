@@ -91,5 +91,5 @@ def execute_request(request_data: dict, db: Database) -> None:
     if not request_data.get("has_feedback"):
         if request_data.get("feedback"): request_data["has_feedback"] = True  
         else: request_data["has_feedback"] = False
-    if not request_data.get("feedback"): request_data["feedback"] = ""
+    if not request_data.get("feedback"): request_data["feedback"] = []
     db["reports"].insert_one(request_data)
