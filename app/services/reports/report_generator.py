@@ -35,7 +35,7 @@ def generate_attributions_table(data, num_tokens=25):
     - pd.DataFrame: DataFrame containing the tokens and their attributions.
     """
     attributions = data["results"]["attributions"]
-    sorted_attributions = sorted(attributions, key=lambda x: x["attribution"], reverse=True)[:num_tokens]
+    sorted_attributions = sorted(attributions, key=lambda x: abs(x["attribution"]), reverse=True)[:num_tokens]
     
     tokens = [item["token"] for item in sorted_attributions]
     attributions_values = [item["attribution"] for item in sorted_attributions]
@@ -50,7 +50,7 @@ def generate_html_text(data, num_top_tokens=25):
 
     Parameters:
     - data (dict): The data used to generate the report.
-    - num_top_tokens=40 (int): The number of top tokens to include in the report.
+    - num_top_tokens=25 (int): The number of top tokens to include in the report.
 
     Returns:
     - HTML: HTML representation of the medical report.
@@ -115,7 +115,7 @@ def generate_html_text(data, num_top_tokens=25):
 
     # ATTRIBUTIONS BAR CHART
     dom.append(f"<h2>Bar chart of the {num_top_tokens} top tokens</h2>")
-    top_attributions = sorted(data["results"]["attributions"], key=lambda x: x["attribution"], reverse=True)[:num_top_tokens]
+    top_attributions = sorted(data["results"]["attributions"], key=lambda x: abs(x["attribution"]), reverse=True)[:num_top_tokens]
     top_tokens = [item["token"] for item in top_attributions]
     top_attributions_values = [item["attribution"] for item in top_attributions]
 
