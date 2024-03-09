@@ -6,18 +6,17 @@ from flask_login import LoginManager, login_user, current_user
 from auth_service import login_user_from_request, get_user_from_request
 from rbac import check_access, Role
 from logger import setup_logger
-import report_generator as ReportGenerator
 import pika
 import json
 import uuid
-import zipfile
 from datetime import date
+import io
 
 SECRET_KEY = os.environ['SECRET_KEY']
 RAW_STORAGE_URL = os.environ['RAW_STORAGE_URL']
 WRITE_API_URL = os.environ['WRITE_API_URL']
 READ_API_URL = os.environ['READ_API_URL']
-
+REPORT_API_URL = os.environ['REPORT_API_URL']
 
 LOGGER = setup_logger(name=__name__)
 app = Flask(__name__)
@@ -62,30 +61,36 @@ def insert_comment(id):
 @app.route('/reports', methods=['GET']) # Module de rapport 
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
-def download_final_report():
+def download_reports():
     LOGGER.info(f'Download all reports')
-
-    response = requests.get(f'http://{READ_API_URL}/get_report')
-    data_list = json.loads(response.content)
-    zip_file = os.path.join(os.getcwd(), 'reports.zip')
-
-    with zipfile.ZipFile(zip_file, 'w') as zipf:
-        for index, data in enumerate(data_list):
-            report_filename = f'report_{index + 1}.pdf'
-            ReportGenerator.generate_pdf_report(data, report_filename)
-            zipf.write(report_filename, arcname=report_filename)
-
-    return send_file(zip_file, as_attachment=True)
+    response = requests.get(f'http://{REPORT_API_URL}/reports')
+    if response.status_code == 200:
+        zip_content = response.content
+        return send_file(
+            io.BytesIO(zip_content),
+            mimetype='application/zip',
+            as_attachment=True,
+            download_name = 'reports.zip'
+        )
+    else:
+        return response.json(), response.status_code
     
 @app.route('/reports/<file_id>', methods=['GET']) # Module de rapport
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
-def download_reports(file_id):
-    LOGGER.info(f'Download reports for user {file_id}')
-    response = requests.get(f'http://{READ_API_URL}/get_report?id={file_id}')
-    data = json.loads(response.content)[0]
-    ReportGenerator.generate_pdf_report(data, 'report.pdf')
-    return send_file('report.pdf', as_attachment=True)
+def download_report(file_id):
+    LOGGER.info(f'Download report with id {file_id}')
+    response = requests.get(f'http://{REPORT_API_URL}/reports/{file_id}')
+    if response.status_code == 200:
+        pdf_content = response.content
+        return send_file(
+            io.BytesIO(pdf_content),
+            mimetype='application/pdf',
+            as_attachment=True,
+            download_name = f'report_{file_id}.pdf'
+        )
+    else:
+        return response.json(), response.status_code
 
 @app.route('/file/<filename>', methods=['GET']) # Module Minio
 @cross_origin()

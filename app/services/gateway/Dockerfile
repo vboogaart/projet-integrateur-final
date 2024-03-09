@@ -10,9 +10,6 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 COPY ./authentication/*.py .
 COPY ./gateway/*.py .
 
-#TODO: Remove this line when reports container is created
-COPY ./reports/*.py . 
-
 RUN ls ..
 COPY ./*.py .
 
