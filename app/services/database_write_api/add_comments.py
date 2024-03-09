@@ -69,7 +69,6 @@ def execute_request(request_data: dict, db: Database) -> None:
     collection.find_one_and_update(
         {"id": request_data["id"]},
         {
-            "$set": {"has_feedback": True},
             "$push": {"feedback": {"$each": request_data["comments"]}}
         },
         upsert=True
