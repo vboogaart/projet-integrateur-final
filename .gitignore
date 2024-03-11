@@ -10,3 +10,7 @@ app/services/inference/model
 model/bert
 model/public/wandb
 model/public/db
+model/public/test_cases
+model/public/test-results
+model/*/weights
+model/*/data/**
