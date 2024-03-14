@@ -159,7 +159,9 @@ class InferenceHandler:
             return_convergence_delta=True
         )
         
-        token_attributions = attributions.sum(-1)
+        token_attributions = attributions.sum(dim=-1)
+        token_attributions_norm = torch.norm(token_attributions, dim=-1)
+        token_attributions = torch.div(token_attributions, token_attributions_norm.reshape(-1, 1))
 
         remove_interpretable_embedding_layer(self.model, interpretable_embedding)
 

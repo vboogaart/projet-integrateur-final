@@ -11,6 +11,7 @@ import requests
 BATCH_SIZE = int(os.environ['INFERENCE_BATCH_SIZE'])
 WRITE_API_URL = f'http://{os.environ["WRITE_API_HOST"]}'
 READ_API_URL = f'http://{os.environ["READ_API_HOST"]}/get_data'
+MODEL_NAME = 'bert_v1'
 
 LOGGER = setup_logger(name=__name__)
 
@@ -122,6 +123,7 @@ def save_predictions(text_batch: list[str], batch_results: list[dict], batch_ids
     bodies = [
         {
             'id': file_id,
+            'model': MODEL_NAME,
             'results': results,
             'text': text,
         } for results, text, file_id in zip(batch_results, text_batch, batch_ids)
