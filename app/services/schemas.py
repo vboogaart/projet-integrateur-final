@@ -41,6 +41,7 @@ REPORT_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
         'id': { 'type': 'string' },
+        'model': { 'type': 'string' },
         'results': {
             'type': 'object',
             'properties': {
