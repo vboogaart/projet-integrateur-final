@@ -106,6 +106,5 @@ def build_query(request_data : dict) -> dict:
     
     if request_data.get("has_factor"): query[operator].append({f"prediction_factors.{request_data.get('has_factor')}": {"$exists": True}})
     if request_data.get("probability"): query[operator].append({"prediction": {"$gt": float(request_data.get("probability"))}})
-    if request_data.get("has_feedback"): query[operator].append({"has_feedback": request_data.get("has_feedback").lower() == 'true'})
     if not len(query[operator]): return {}
     return query

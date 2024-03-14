@@ -1,0 +1,17 @@
+<h2 mat-dialog-title>Ajouter des commentaires</h2>
+<mat-dialog-content>
+    <p>
+        Ajouter un ou plusieurs commentaires concernant le rapport de prédictions final du document <strong>{{data.filename}}</strong>
+    </p>
+    <textarea [(ngModel)]="commentsText" placeholder="{{commentsPlaceholder}}"></textarea>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Annuler</button>
+  <button
+    mat-button
+    [mat-dialog-close]="true" 
+    (click)="addComments()"
+    [disabled]="commentsText.trim() === ''"
+  >Ajouter
+  </button>
+</mat-dialog-actions>

@@ -13,6 +13,9 @@ import { StorageService } from '@app/services/storage/storage.service';
 import { FileDownloads } from "@app/classes/file-downloads";
 import { SnackbarService } from '@app/services/snackbar/snackbar.service';
 import { timer } from "rxjs";
+import { MatDialog } from "@angular/material/dialog";
+import { CommentDialogComponent } from "@app/components/comment-dialog/comment-dialog.component";
+import { ReportService } from "@app/services/report/report.service";
 
 const TIME_INTERVAL = 10 * 1000;
 @Component({
@@ -41,7 +44,7 @@ export class DashboardComponent implements OnInit {
   viewModelText: string = '';
   originalViewModelText: string = this.getViewModel();
   isGridView: boolean = false;
-  displayedColumns: string[] = ['id', 'author', 'name', 'uploadedDate', 'size', 'status', 'download'];
+  displayedColumns: string[] = ['id', 'author', 'name', 'uploadedDate', 'size', 'status', 'comment', 'download'];
   FILES: FileData[] = [];
 
   private typeWriterInterval: any;
@@ -58,6 +61,8 @@ export class DashboardComponent implements OnInit {
     private readonly authService: AuthService,
     private readonly storageService: StorageService,
     private readonly snackbarService: SnackbarService,
+    private readonly reportService: ReportService,
+    private readonly dialog: MatDialog,
   ) {
     // TODO link this... this.checkAuthentication();
     timer(0, TIME_INTERVAL).subscribe(() => {this.refreshData();});
@@ -338,6 +343,32 @@ export class DashboardComponent implements OnInit {
         if (this.isFrenchLanguage()) return 'Télécharger les données de prétraitement';
         return 'Download Pretraining Data';
     }
+  }
+
+  openCommentDialog(file: FileData) {
+    const dialogRef = this.dialog.open(CommentDialogComponent, {
+      width: '700px',
+      data: { filename: file.name },
+      disableClose: true,
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (!result) return;
+      const comments = result.split('\n').map((comment: string) => {
+        // remove numbering from comment
+        const regex = /^[0-9]+[.]/;
+        return comment.replace(regex, '').trim();
+      });
+      this.reportService.addCommentsToReport(file.id, comments).subscribe({
+        next: () => {
+          this.snackbarService.success('Les commentaires ont été ajouté avec succès', 'Ok', 2500);
+          this.refreshData();
+        },
+        error: (e) => {
+          this.snackbarService.error(`Une erreur est survenue`, 'Ok', 2500);
+        },
+      });
+    });
   }
 
   refreshData(): void {

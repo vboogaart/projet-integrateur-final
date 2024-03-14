@@ -99,3 +99,13 @@ FILE_METADATA_JSON_SCHEMA = {
     'required': ['id'],   
     "additionalProperties": False,
 }
+
+COMMENTS_JSON_SCHEMA = {
+    'type': 'object',
+    'properties': {
+        'id': { 'type': 'string' },
+        'comments': {'type': 'array', 'items': {'type': 'string'}, 'minItems': 1},
+    },
+    'required': ['id', 'comments'],   
+    "additionalProperties": False,
+}

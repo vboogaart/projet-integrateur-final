@@ -50,13 +50,14 @@ def get_id(filename:str)->str:
         return 500, None
     
 # ROUTES
-@app.route('/reports/<id>/comment', methods=['POST']) # Module de rapport
+@app.route('/reports/<id>/comments', methods=['POST']) # Module de rapport
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
 def insert_comment(id):
     LOGGER.info(f'Insert comment to report {id}')
-    # TODO
-    return jsonify('Insert comment to report')
+    comments = request.json
+    req_add_comments = requests.post(f'http://{WRITE_API_URL}/add_comments', json={"id": id, "comments": comments})
+    return req_add_comments.json(), req_add_comments.status_code
 
 @app.route('/reports', methods=['GET']) # Module de rapport 
 @cross_origin()
