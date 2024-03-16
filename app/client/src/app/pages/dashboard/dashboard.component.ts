@@ -348,17 +348,20 @@ export class DashboardComponent implements OnInit {
   openCommentDialog(file: FileData) {
     const dialogRef = this.dialog.open(CommentDialogComponent, {
       width: '700px',
-      data: { filename: file.name },
+      data: { filename: file.name, id: file.id},
       disableClose: true,
     });
 
     dialogRef.afterClosed().subscribe(result => {
       if (!result) return;
-      const comments = result.split('\n').map((comment: string) => {
+      const comments = result.comments.split('\n').map((comment: string) => {
         // remove numbering from comment
         const regex = /^[0-9]+[.]/;
         return comment.replace(regex, '').trim();
       });
+      if (result.doctorPrediction) {
+        comments.push(`Doctor Prediction: ${result.doctorPrediction}`);
+      }
       this.reportService.addCommentsToReport(file.id, comments).subscribe({
         next: () => {
           this.snackbarService.success('Les commentaires ont été ajouté avec succès', 'Ok', 2500);

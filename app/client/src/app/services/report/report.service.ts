@@ -1,10 +1,10 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { ReportPrediction } from '@app/classes/predictions';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
 const REPORT_URL = `${environment.proxyUrl}/reports`;
-
 
 @Injectable({
   providedIn: 'root'
@@ -46,4 +46,9 @@ export class ReportService {
     const request = this.http.post(`${REPORT_URL}/${id}/comments`, comments, { responseType: 'text' });
     return request;
   }
+
+  public getReportPredictions(id: string): Observable<ReportPrediction> {
+    return this.http.get(`${REPORT_URL}/info/${id}`) as Observable<ReportPrediction>;
+  }
+
 }

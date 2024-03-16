@@ -2,7 +2,7 @@
 
 <mat-dialog-content>
   <p>
-    Le modèle a prédit que le patient a un cancer du poumon avec une probabilité de 80%. Si vous pensez que la prédiction est incorrecte, veuillez sélectionner une autre prédiction et préciser le nom de la pathologie.
+    Le modèle a prédit que le patient a un cancer du poumon avec une probabilité de {{predictions[0]['score'] | percent}}. Si vous pensez que la prédiction est incorrecte, veuillez sélectionner une autre prédiction et préciser le nom de la pathologie.
   </p>
   <div class="predictions">
     <div>
@@ -18,7 +18,7 @@
     <div *ngIf="selectedLabel === 'Other'">
       <mat-form-field appearance="outline">
         <mat-label>Préciser le nom de la pathologie</mat-label>
-        <input matInput>
+        <input matInput [(ngModel)]="doctorPrediction">
       </mat-form-field>
     </div>
   </div>
