@@ -37,7 +37,7 @@
     mat-button
     [mat-dialog-close]="true" 
     (click)="addComments()"
-    [disabled]="commentsText.trim() === ''"
+    [disabled]="commentsText.trim() === '' && doctorPrediction.trim() === ''"
   >Ajouter
   </button>
 </mat-dialog-actions>
