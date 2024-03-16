@@ -3,3 +3,9 @@ textarea {
     height: 100px;
     max-width: 600px;
 }
+
+.predictions {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}

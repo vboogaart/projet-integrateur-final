@@ -12,8 +12,9 @@ export interface DialogData {
 })
 export class CommentDialogComponent implements OnInit {
   commentsText: string = '';
-
   commentsPlaceholder: string = "1. Comment 1\n2. Comment 2\n ....";
+  predictionLabels: string[] = ['Cancer du poumon', 'Other'];
+  selectedLabel: string = this.predictionLabels[0];
 
   constructor(
     public dialogRef: MatDialogRef<CommentDialogComponent>,
@@ -24,7 +25,7 @@ export class CommentDialogComponent implements OnInit {
   }
 
   addComments() {
-    this.dialogRef.close(this.commentsText);
+    // this.dialogRef.close(this.commentsText);
   }
 
 }
