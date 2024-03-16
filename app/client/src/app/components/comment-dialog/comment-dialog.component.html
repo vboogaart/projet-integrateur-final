@@ -2,7 +2,10 @@
 
 <mat-dialog-content>
   <p>
-    Le modèle a prédit que le patient a un cancer du poumon avec une probabilité de {{predictions[0]['score'] | percent}}. Si vous pensez que la prédiction est incorrecte, veuillez sélectionner une autre prédiction et préciser le nom de la pathologie.
+    Le modèle a prédit que le patient a un <strong>cancer du poumon</strong> avec une probabilité de
+    <strong>{{predictions[0]['score'] | percent}}</strong>.
+    Si vous pensez que la prédiction est incorrecte, veuillez sélectionner une autre prédiction et préciser le nom de
+    la pathologie.
   </p>
   <div class="predictions">
     <div>
