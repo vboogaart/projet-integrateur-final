@@ -74,7 +74,19 @@ def download_reports():
         )
     else:
         return response.json(), response.status_code
-    
+
+@app.route('/reports/info/<file_id>', methods=['GET']) # Module de rapport
+@cross_origin()
+@check_access(Role.HEALTHAGENT)
+def get_report_info(file_id):
+    LOGGER.info(f'Get report info for id {file_id}')
+    response = requests.get(f'http://{REPORT_API_URL}/reports/info/{file_id}')
+    LOGGER.info(f'Report info: {response.content}')
+    if response.status_code == 200:
+        return response.content, response.status_code
+    else:
+        return response.json(), response.status_code
+
 @app.route('/reports/<file_id>', methods=['GET']) # Module de rapport
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
