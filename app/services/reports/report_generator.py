@@ -59,7 +59,7 @@ def generate_html_text(data, num_top_tokens=25):
     dom.append("<h1>Medical Report</h1>")
 
     dom.append("<h2>Prediction Information</h2>")
-    dom.append("<p>The algorithm predicts that the patient has:</p>")
+    dom.append(f"<p>The used model, <strong>{data['model']}</strong>, predicts that the patient has:</p>")
     dom.append("<ul>")
     for label_info in data["results"]["prediction"]:
         label = label_info["label"].replace("_", " ") 
