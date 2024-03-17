@@ -21,6 +21,14 @@ def get_report(file_id):
     ReportGenerator.generate_pdf_report(data, 'report.pdf')
     return send_file('report.pdf', mimetype='application/pdf')
 
+@app.route('/reports/info/<file_id>', methods=['GET'])
+@cross_origin()
+def get_report_infos(file_id):
+    LOGGER.info('Reports API: Get report info request received.')
+    response = requests.get(f'http://{READ_API_URL}/get_report?id={file_id}')
+    data = {'predictions': json.loads(response.content)[0]['results']['prediction']}
+    return data
+
 @app.route('/reports', methods=['GET'])
 @cross_origin()
 def get_reports():
