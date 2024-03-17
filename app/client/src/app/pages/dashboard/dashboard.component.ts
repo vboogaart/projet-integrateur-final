@@ -5,7 +5,7 @@ import { AuthService, Role } from "@app/services/authentication/auth.service";
 import { __Routes } from "@app/classes/routes";
 import { Observable, Subject, Subscription, map, startWith, take } from "rxjs";
 import { Language } from "@app/classes/language";
-import { FileStatus } from "@app/classes/file-status";
+import { FileErrorStatus, FileProcessStatus, FileStatus } from "@app/classes/file-status";
 import { FileData } from "@app/classes/file";
 import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
 import { FormControl } from "@angular/forms";
@@ -38,7 +38,6 @@ const TIME_INTERVAL = 10 * 1000;
 export class DashboardComponent implements OnInit {
   @ViewChild('downloadAnchor') downloadAnchor!: ElementRef;
   
-  FileStatus = FileStatus;
   search = new FormControl<string | FileData>('');
   filteredFiles: Observable<FileData[]>= new Observable<FileData[]>();
   viewModelText: string = '';
@@ -119,32 +118,36 @@ export class DashboardComponent implements OnInit {
   }
 
   setStatusClass(status: FileStatus): string {
+    if (status in FileErrorStatus) {
+      return 'status-error';
+    }
+
     switch (status) {
-      case FileStatus.IN_PREPROCESSING:
+      case FileProcessStatus.IN_PREPROCESSING:
         return 'status-in-preprocessing';
-      case FileStatus.WAITING_FOR_PREPROCESSING:
+      case FileProcessStatus.WAITING_FOR_PREPROCESSING:
         return 'status-waiting-for-preprocessing';
-      case FileStatus.IN_INFERENCE:
+      case FileProcessStatus.IN_INFERENCE:
         return 'status-in-inference';
-      case FileStatus.WAITING_FOR_INFERENCE:
+      case FileProcessStatus.WAITING_FOR_INFERENCE:
         return 'status-waiting-for-inference';
-      case FileStatus.GENERATING_REPORT:
+      case FileProcessStatus.GENERATING_REPORT:
         return 'status-generating-report';
-      case FileStatus.SUCCESS:
+      case FileProcessStatus.SUCCESS:
         return 'status-success';
-      case FileStatus.BROKEN_PIPE:
-        return 'status-error';
       default:
         return '';
     }
   }
 
   getIconForStatus(status: FileStatus): string {
+    if (status in FileErrorStatus) {
+      return 'error';
+    }
+
     switch (status) {
-      case FileStatus.SUCCESS:
+      case FileProcessStatus.SUCCESS:
         return 'check_circle';
-      case FileStatus.BROKEN_PIPE:
-        return 'error';
       default:
         return 'cog';
     }
@@ -156,41 +159,50 @@ export class DashboardComponent implements OnInit {
   }
 
   isInProgress(status: FileStatus): boolean {
-    return status === FileStatus.IN_PREPROCESSING ||
-           status === FileStatus.WAITING_FOR_PREPROCESSING ||
-           status === FileStatus.WAITING_FOR_INFERENCE ||
-           status === FileStatus.IN_INFERENCE ||
-           status === FileStatus.GENERATING_REPORT;
+    return status === FileProcessStatus.IN_PREPROCESSING ||
+           status === FileProcessStatus.WAITING_FOR_PREPROCESSING ||
+           status === FileProcessStatus.WAITING_FOR_INFERENCE ||
+           status === FileProcessStatus.IN_INFERENCE ||
+           status === FileProcessStatus.GENERATING_REPORT;
   }
 
   isDone(status: FileStatus): boolean {
-    return status === FileStatus.SUCCESS || status === FileStatus.BROKEN_PIPE;
+    return status === FileProcessStatus.SUCCESS || status in FileErrorStatus;
   }
 
   printFileStatus(status: FileStatus): string {
     // console.log(status);
     switch (status) {
-      case FileStatus.IN_PREPROCESSING:
+      case FileProcessStatus.IN_PREPROCESSING:
         if (this.isFrenchLanguage()) return 'En prétraitement...';
         return 'In preprocessing...';
-        case FileStatus.WAITING_FOR_PREPROCESSING:
-          if (this.isFrenchLanguage()) return 'En attente de l\'inférence...';
-          return 'Waiting for preprocessing...';
-        case FileStatus.IN_INFERENCE:
-          if (this.isFrenchLanguage()) return 'En inférence...';
-          return 'In inference...';
-      case FileStatus.WAITING_FOR_INFERENCE:
+      case FileProcessStatus.WAITING_FOR_PREPROCESSING:
+        if (this.isFrenchLanguage()) return 'En attente de l\'inférence...';
+        return 'Waiting for preprocessing...';
+      case FileProcessStatus.IN_INFERENCE:
+        if (this.isFrenchLanguage()) return 'En inférence...';
+        return 'In inference...';
+      case FileProcessStatus.WAITING_FOR_INFERENCE:
         if (this.isFrenchLanguage()) return 'En attente d\'inférence...';
         return 'Waiting for inference...';
-      case FileStatus.GENERATING_REPORT:
+      case FileProcessStatus.GENERATING_REPORT:
         if (this.isFrenchLanguage()) return 'Génération du rapport...';
         return 'Generating report...';
-      case FileStatus.SUCCESS:
+      case FileProcessStatus.SUCCESS:
         if (this.isFrenchLanguage()) return 'Succès';
         return 'Success';
-      case FileStatus.BROKEN_PIPE:
-        if (this.isFrenchLanguage()) return 'Erreur';
-        return 'Error';
+      case FileErrorStatus.LANGUAGE_NOT_SUPPORTED:
+        if (this.isFrenchLanguage()) return 'Erreur: Language non supporté';
+        return 'Error: Language not supported';
+      case FileErrorStatus.WRONG_PREPROCESS_JSON_FORMAT:
+        if (this.isFrenchLanguage()) return "Erreur: JSON n'a pas le bon format";
+        return "Error: JSON does not have the correct format";
+      case FileErrorStatus.WRONG_PREPROCESS_FILE_TYPE:
+        if (this.isFrenchLanguage()) return "Erreur: Le fichier prétraité n'a pas le bon type";
+        return 'Error: The preprocessed file is not in a supported format';
+      case FileErrorStatus.UNKNOWN:
+        if (this.isFrenchLanguage()) return 'Erreur: Inconnue';
+        return 'Error: Unknown';
       default:
         return '';
     }
@@ -212,16 +224,20 @@ export class DashboardComponent implements OnInit {
   }
 
   getTaskStatusId(fileStatus: FileStatus): string {
+    if (fileStatus in FileErrorStatus) {
+      return '';
+    }
+
     switch (fileStatus) {
-      case FileStatus.WAITING_FOR_PREPROCESSING:
+      case FileProcessStatus.WAITING_FOR_PREPROCESSING:
         return '1';
-      case FileStatus.IN_PREPROCESSING:
+      case FileProcessStatus.IN_PREPROCESSING:
         return '2';
-      case FileStatus.WAITING_FOR_INFERENCE:
+      case FileProcessStatus.WAITING_FOR_INFERENCE:
         return '3';
-      case FileStatus.IN_INFERENCE:
+      case FileProcessStatus.IN_INFERENCE:
         return '4';
-      case FileStatus.GENERATING_REPORT:
+      case FileProcessStatus.GENERATING_REPORT:
       default:
         return '5';
     }
@@ -279,8 +295,16 @@ export class DashboardComponent implements OnInit {
     return this.authService.role === Role.BrainInnov || this.isFinalReportDownloadAvailable(file);
   }
 
+  isCommentAvailable(file: FileData): boolean {
+    return this.isFinalReportDownloadAvailable(file) || this.isErrorInFile(file);
+  }
+
+  private isErrorInFile(file: FileData): boolean {
+    return file.status in FileErrorStatus;
+  }
+
   private isFinalReportDownloadAvailable(file: FileData): boolean {
-    return file.status === FileStatus.SUCCESS;
+    return file.status === FileProcessStatus.SUCCESS;
   }
 
   getUserDownloadOptions(file: FileData): string[] {

@@ -6,6 +6,7 @@ import json
 from schemas import PREPROCESSING_JSON_SCHEMA, TREATED_DATA_JSON_SCHEMA
 from logger import setup_logger
 from convert_file import convert_file, parse_json, is_req_valid, save_data
+from file_error import raise_file_error, FileError
 import requests
 
 LOGGER = setup_logger(name=__name__)
@@ -149,7 +150,11 @@ def callback(ch, method, properties, body):
     LOGGER.info(f'File length: {len(file_content)}')
     
     if extension == 'json' and not is_req_valid(parse_json(file_content), TREATED_DATA_JSON_SCHEMA):
-        reject_message(ch, method)
+        raise_file_error(
+            file_id=file_id,
+            error=FileError.WRONG_PREPROCESS_JSON_FORMAT,
+        )
+        ch.basic_ack(delivery_tag=method.delivery_tag) # The error is user based
         return
 
     data = {"file_content": file_content, "extension": extension, "id": file_id}
@@ -158,7 +163,11 @@ def callback(ch, method, properties, body):
         result = preprocess(data)
     
         if result["id"] is None:
-            reject_message(ch, method)
+            reject_message(ch, method) # The error is not user based
+            raise_file_error(
+                file_id=file_id,
+                error=FileError.UNKNOWN,
+            )
             return
     else:
         parsed = parse_json(file_content)
