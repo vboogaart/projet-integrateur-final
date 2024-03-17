@@ -241,7 +241,7 @@
           <td mat-cell *matCellDef="let file" class="reset-offsets download-column">
             <button 
               mat-icon-button
-              *ngIf="isDownloadMenuAvailable(file)"
+              *ngIf="isCommentAvailable(file)"
               matTooltip="Ajouter des commentaires au rapport"
               (click)="openCommentDialog(file)">
               <mat-icon>add_comment</mat-icon>

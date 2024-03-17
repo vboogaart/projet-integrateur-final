@@ -6,6 +6,8 @@ from flask_login import LoginManager, login_user, current_user
 from auth_service import login_user_from_request, get_user_from_request
 from rbac import check_access, Role
 from logger import setup_logger
+from file_error import FileError
+from flask_api import status
 import pika
 import json
 import uuid
@@ -119,33 +121,49 @@ def download_preprocessed_data(filename:str):
     file_id = get_id(filename)
     LOGGER.info(f'Download Preprocessing Data for file {filename} with id:{file_id}')
 
-    response = requests.get(f'http://{READ_API_URL}/get_data?id={file_id}')
-    return Response(response.content, mimetype='application/octet-stream', headers={"Content-Disposition": f"attachment;filename={filename}"})
-
+    response = requests.get(f'http://{READ_API_URL}/get_data?id={file_id}').json()[0]
+    return Response(json.dumps(response, indent=4), mimetype='application/octet-stream', headers={"Content-Disposition": f"attachment;filename={filename}"})
 
 @app.route('/preprocess', methods=['POST']) # Module de Preprocessing
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
 def load_data():
+    def get_or_create_metadata(filename: str, file_size: int):
+        req_metadata = requests.get(f'http://{READ_API_URL}/get_metadata', params={"filename": filename })
+        if req_metadata.status_code != 200 or not len(req_metadata.json()):
+            return _create_file_metadata(filename, file_size), None
+        
+        metadata = req_metadata.json()[0]
+        if not metadata['status'] in FileError.__members__:
+            return None, "Filename already exists"
+            
+        return _create_file_metadata(filename, file_size, metadata['id']), None
+    
     file = request.files['data']
     filename = file.filename
     file_size = request.content_length 
-    file_metadata = _create_file_metadata(filename, file_size)
+
+    
+    file_metadata, error = get_or_create_metadata(filename, file_size)
+    
+    if error:
+        return jsonify(error), status.HTTP_400_BAD_REQUEST
+    
     file_id = file_metadata['id']
     
     LOGGER.info(f'Upload for file: {filename} with id: {file_id}')
+
+    # Save File Metadata
+    req_metadata = requests.post(f'http://{WRITE_API_URL}/save_metadata', json=file_metadata)
+
+    if req_metadata.status_code != 200:
+        return req_metadata.json(), req_metadata.status_code
     
     # Save Raw file to Object Storage
     req = requests.post(f'http://{RAW_STORAGE_URL}/raw/{filename}', file)
     
     if req.status_code != 200:
         return req.json(), req.status_code
-    
-    # Save File Metadata
-    req_metadata = requests.post(f'http://{WRITE_API_URL}/save_metadata', json=file_metadata)
-
-    if req_metadata.status_code != 200:
-        return req_metadata.json(), req_metadata.status_code
     
     _update_file_status(file_id, "Waiting for preprocessing")
     
@@ -183,11 +201,12 @@ def load_user(request):
     login_user(user)
     return user
 
-def _create_file_metadata(filename:str, file_size: int)->dict:
+def _create_file_metadata(filename:str, file_size: int, file_id=None)->dict:
+    file_id = str(uuid.uuid4()) if not file_id else file_id
     return {
             "date_upload": str(date.today()), 
             "filename": filename, 
-            "id": str(uuid.uuid4()), 
+            "id": file_id, 
             "author": current_user.name,
             'status': "Waiting for preprocessing",
             'file_size': file_size}

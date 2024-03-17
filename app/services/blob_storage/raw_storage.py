@@ -38,8 +38,6 @@ def upload_file(filename:str):
         str: A message indicating the status of the upload.
     '''
     try:
-        if _is_filename_exist(filename):
-            return jsonify("Filename already exists"), status.HTTP_400_BAD_REQUEST
         if request.get_data() is None:
             return jsonify("Missing file in request"), status.HTTP_400_BAD_REQUEST
 

@@ -9,8 +9,8 @@ from inference_handler import InferenceHandler
 import requests
 
 BATCH_SIZE = int(os.environ['INFERENCE_BATCH_SIZE'])
-WRITE_API_URL = f'http://{os.environ["WRITE_API_HOST"]}'
-READ_API_URL = f'http://{os.environ["READ_API_HOST"]}/get_data'
+WRITE_API_URL = f'http://{os.environ["WRITE_API_URL"]}'
+READ_API_URL = f'http://{os.environ["READ_API_URL"]}/get_data'
 MODEL_NAME = 'bert_v1'
 
 LOGGER = setup_logger(name=__name__)
