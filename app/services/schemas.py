@@ -43,20 +43,20 @@ REPORT_JSON_SCHEMA = {
         'id': { 'type': 'string' },
         'model': { 'type': 'string' },
         'results': {
-            'type': 'object',
+            'type': 'array',
+            'properties': {       
+                'label': { 'type': 'string' },
+                'score': { 'type': 'number' },
+            },
+            "additionalProperties": False,
+            'required': [
+                'label',
+                'score'
+            ],
+        },
+        'token_attributions': {
+            'type': 'array',
             'properties': {
-                'prediction': {
-                    'type': 'array',
-                    'items': { 
-                        'type': 'object',
-                        'properties': {
-                            'label': { 'type': 'string' },
-                            'score': { 'type': 'number' },
-                        },
-                        'required': ['label', 'score'],
-                        'additionalProperties': False,   
-                    },
-                },
                 'attributions': {
                     'type': 'array',
                     'items': {
@@ -71,16 +71,29 @@ REPORT_JSON_SCHEMA = {
                 },
                 'attributionsError': { 'type': 'number' },
                 'attributionsAlgo': { 'type': 'string' },
+                'prediction': {
+                    'type': 'array',
+                    'items': {
+                        'type': 'object',
+                        'properties': {
+                            'label': { 'type': 'string' },
+                            'score': { 'type': 'number' }
+                        },
+                        'required': [ 'label', 'score']
+                    }
+                },
+                'chunks': { 'type': 'array' }
             },
-            "additionalProperties": False,
+            'additionalProperties': False,
             'required': [
-                'prediction',
                 'attributions',
                 'attributionsError',
-                'attributionsAlgo'
+                'attributionsAlgo',
+                'prediction',
+                'chunks',
             ],
         },
-        'text': { 'type': 'string' }
+        'text': { 'type': 'string' },
     },
     'required': ['results', 'text'],   
     "additionalProperties": False,
