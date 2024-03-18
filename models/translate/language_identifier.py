@@ -24,7 +24,7 @@ class LanguageIdentifier:
 
     MODEL_NAME: str = 'lid.176.bin'
     DIR_HIERARCHY: str = os.path.join(
-        os.getcwd(), "models", "assets", "data", "safetensors")
+        os.getcwd(), "models", "assets", "data", "safetensors", "language_id")
 
     def __init__(self) -> None:
         self.model_ = fasttext.load_model(os.path.join(
