@@ -5,6 +5,7 @@ from get_data import get_data_wrapper
 import sys
 from logger import setup_logger
 from get_metadata import get_file_metadata_wrapper
+from get_task_progression import task_progression_wrapper
 
 app = Flask(__name__)
 
@@ -106,6 +107,26 @@ def authentification_request() -> None:
     
     logger.info('Processing request to authenticate')
     result = get_report_wrapper(incoming_request_data)
+
+    if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
+    return jsonify(list(result[1]))
+
+"""
+Flask route to fetch task progression update.
+
+Configuration:
+    route: /get_task_progress
+    supported HTTP methods: GET
+Returns:
+    HTTP: A HTTP Response with the HTTP code and a descriptive message
+
+"""
+@app.route("/get_task_progress", methods=["GET"])
+def task_progression_request() -> None:
+    incoming_request_data = request.args
+    
+    logger.info('Processing request to authenticate')
+    result = task_progression_wrapper(incoming_request_data)
 
     if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
     return jsonify(list(result[1]))

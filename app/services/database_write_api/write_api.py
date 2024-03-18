@@ -5,7 +5,7 @@ from save_treated_data import save_data_wrapper
 from save_metadata import save_metadata
 from add_comments import insert_comments
 from logger import setup_logger
-
+from app.services.database_write_api.update_task_progression import task_progression_wrapper, delete_task_progression 
 app = Flask(__name__)
 logger = setup_logger(name=__name__)
 
@@ -92,6 +92,40 @@ def add_comments() -> None:
     body = request.json
     logger.info('Processing request to add comments to report')
     [status, result] = insert_comments(body)
+
+    if status > 300: abort(status, description={"error": "operation failed", "message": result})
+    return jsonify({"message": result})
+
+"""
+Flask route to save task progression.
+Configuration:
+    route: /update_task
+    supported HTTP methods: POST
+Returns:
+    HTTP: A HTTP Response with the HTTP code and a descriptive message
+"""
+@app.route("/update_task", methods=["POST"])
+def save_file_metadata() -> None:
+    body = request.json
+    logger.info('Processing request to update task')
+    [status, result] = task_progression_wrapper(body)
+
+    if status > 300: abort(status, description={"error": "operation failed", "message": result})
+    return jsonify({"message": result})
+
+"""
+Flask route to delete task progression.
+Configuration:
+    route: /delete_task
+    supported HTTP methods: POST
+Returns:
+    HTTP: A HTTP Response with the HTTP code and a descriptive message
+"""
+@app.route("/delete_task", methods=["POST"])
+def save_file_metadata() -> None:
+    body = request.json
+    logger.info('Processing request to delete task')
+    [status, result] = delete_task_progression(body)
 
     if status > 300: abort(status, description={"error": "operation failed", "message": result})
     return jsonify({"message": result})

@@ -109,3 +109,23 @@ COMMENTS_JSON_SCHEMA = {
     'required': ['id', 'comments'],   
     "additionalProperties": False,
 }
+
+UPDATE_TASK_PROGRESSION = {
+    'type': 'object',
+    'properties': {
+        'id': { 'type': 'string' },
+        'task_name': {'type': 'string'},
+        'completion': {'type': 'number'},
+    },
+    'required': ['id', 'task'],   
+    "additionalProperties": False,
+}
+
+DELETE_TASK_PROGRESSION = {
+    'type': 'object',
+    'properties': {
+        'id': { 'type': 'string' },
+    },
+    'required': ['id'],   
+    "additionalProperties": False,
+}

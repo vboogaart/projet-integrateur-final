@@ -7,6 +7,7 @@ from logger import setup_logger
 from message_batcher import MessageBatcher
 from inference_handler import InferenceHandler
 import requests
+from task_progression import update_progression
 
 BATCH_SIZE = int(os.environ['INFERENCE_BATCH_SIZE'])
 WRITE_API_URL = f'http://{os.environ["WRITE_API_URL"]}'
@@ -92,13 +93,15 @@ def process_batch(batch: list[dict], inference_handler: InferenceHandler):
     """
     LOGGER.info('Batch Ready to be processed')
     LOGGER.info(f'Batch length {len(batch)}')
-    
     unpacked = [item['id'] for item in batch]
+    for id in unpacked:
+        update_progression(id, "inference/fetching saved text")
     data = [get_text(data_id) for data_id in unpacked]
-    results = inference_handler.process(data)
+    results = inference_handler.process(data, unpacked)
 
     LOGGER.debug(f'Predictions: {results}')
 
+    for id in unpacked: update_progression(id, "inference/saving inference results")
     save_predictions(text_batch=data, batch_results=results, batch_ids=unpacked)
     
     for file_id in unpacked:

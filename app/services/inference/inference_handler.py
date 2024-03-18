@@ -4,6 +4,7 @@ from captum.attr import GradientShap
 from captum.attr import configure_interpretable_embedding_layer, remove_interpretable_embedding_layer
 import torch
 from logger import setup_logger
+from task_progression import update_progression
 
 LOGGER = setup_logger(name=__name__)
 
@@ -57,18 +58,20 @@ class InferenceHandler:
 
         self.gs = GradientShap(foward_func)
 
-    def process(self, batch: list[str]) -> dict:
+    def process(self, batch: list[str], ids: list[str]) -> dict:
         """
         Processes a batch of text and returns the predictions and attributions.
 
         Args:
             batch (list[str]): The batch of text to process.
+            ids (list[str]): list of ids forming the batch.
 
         Returns:
             dict: A dictionary containing the predictions, attributions, errors, and attribution algorithm.
         """
-
+        for id in ids: update_progression(id, "inference/making inference")
         predictions = self.predict(batch)
+        for id in ids: update_progression(id, "inference/fetching attributions")
         attributions, errors = self.get_attributions(batch)
         return [
             {
