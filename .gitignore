@@ -15,4 +15,17 @@ model/public/test-results
 model/*/weights
 
 lid.176.bin
+
 thyroid-colon-lung.csv
+
+translate.zip
+benchmark_results.txt
+benchmark_translations.zip
+config.json
+generation_config.json
+pytorch_model.bin
+source.spm
+special_tokens_map.json
+target.spm
+tokenizer_config.json
+vocab.json

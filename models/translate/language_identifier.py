@@ -1,3 +1,6 @@
+# Source: https://fasttext.cc/docs/en/language-identification.html
+
+
 import fasttext
 import os
 
@@ -23,7 +26,7 @@ class LanguageIdentifier:
     DIR_HIERARCHY: str = os.path.join(
         os.getcwd(), "models", "assets", "data", "safetensors")
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.model_ = fasttext.load_model(os.path.join(
             LanguageIdentifier.DIR_HIERARCHY, LanguageIdentifier.MODEL_NAME))
 
@@ -56,5 +59,6 @@ if __name__ == "__main__":
 
     # Batch Language Identification
     sample_texts: list[str] = ["Hello, how are you?",
-                               "Bonjour, comment ça va ?", "Hola, cómo estás?"]
+                               "Bonjour, comment ça va ?",
+                               "Hola, cómo estás?"]
     print(f"Texts: {sample_texts} are in {language_identifier.apply_batch_language_identification(sample_texts)} languages.")

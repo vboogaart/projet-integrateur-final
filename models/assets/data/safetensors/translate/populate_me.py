@@ -1,8 +1,9 @@
 import gdown
 
-PREFIX: 		str = 'https://drive.google.com/uc?id='
+PREFIX: str = 'https://drive.google.com/uc?id='
+
 DATA_TO_FETCH: 	dict[str, str] = {
-    'lid.176.bin': '1Xwc8NpgOoDoSt7KQor9OuiznqYRpeZd-',
+    'translate.zip': '1Q8scc0tC1QbzxWkDRy9hfMn5eX5S76gf',
 }
 
 for output, id in DATA_TO_FETCH.items():
