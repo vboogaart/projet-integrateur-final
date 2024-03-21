@@ -111,25 +111,5 @@ def authentification_request() -> None:
     if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
     return jsonify(list(result[1]))
 
-"""
-Flask route to fetch task progression update.
-
-Configuration:
-    route: /get_task_progress
-    supported HTTP methods: GET
-Returns:
-    HTTP: A HTTP Response with the HTTP code and a descriptive message
-
-"""
-@app.route("/get_task_progress", methods=["GET"])
-def task_progression_request() -> None:
-    incoming_request_data = request.args
-    
-    logger.info('Processing request to authenticate')
-    result = task_progression_wrapper(incoming_request_data)
-
-    if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
-    return jsonify(list(result[1]))
-
 if __name__ == "__main__":
     app.run(host="0.0.0.0",port=os.environ["FLASK_PORT"], debug=1)

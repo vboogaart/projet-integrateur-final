@@ -8,3 +8,4 @@ requests
 pdf2image
 pika==1.3.2
 jsonschema==4.21.1
+aiohttp

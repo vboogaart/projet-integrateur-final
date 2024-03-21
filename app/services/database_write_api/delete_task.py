@@ -25,7 +25,7 @@ Example:
     >>> print(result)
     [201, "Report has been saved"]
 """
-def task_progression_wrapper(request_data: dict, db: Database = None) -> dict:
+def delete_task_wrapper(request_data: dict, db: Database = None) -> dict:
     if not db:
         client = MongoClient(os.environ["DATABASE_ENDPOINT"])
         db = client[os.environ["DATABASE_NAME"]]

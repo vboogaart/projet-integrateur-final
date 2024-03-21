@@ -4,7 +4,7 @@ from captum.attr import GradientShap
 from captum.attr import configure_interpretable_embedding_layer, remove_interpretable_embedding_layer
 import torch
 from logger import setup_logger
-from task_progression import update_progression
+from task_progression import update_status
 
 LOGGER = setup_logger(name=__name__)
 
@@ -69,9 +69,9 @@ class InferenceHandler:
         Returns:
             dict: A dictionary containing the predictions, attributions, errors, and attribution algorithm.
         """
-        for id in ids: update_progression(id, "inference/making inference")
+        for id in ids: update_status(id, "inference: making inference")
         predictions = self.predict(batch)
-        for id in ids: update_progression(id, "inference/fetching attributions")
+        for id in ids: update_status(id, "inference: fetching attributions")
         attributions, errors = self.get_attributions(batch)
         return [
             {

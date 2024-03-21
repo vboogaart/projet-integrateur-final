@@ -10,7 +10,7 @@ import os
 from logger import setup_logger
 from convert_image import convert_image_pdf
 from schemas import TREATED_DATA_JSON_SCHEMA
-from task_progression import update_progression
+from task_progression import update_status
 LOGGER = setup_logger(name=__name__)
 
 def convert_file(file_bytes: bytes, extension: str, file_id: str) -> dict:
@@ -24,9 +24,9 @@ def convert_file(file_bytes: bytes, extension: str, file_id: str) -> dict:
     Returns:
         dict: Converted data.
     """
-    update_progression(file_id, "preprocessing/saving-file")
+    update_status(file_id, "preprocessing/saving-file")
     path = save_file(file_bytes, extension)
-    update_progression(file_id, "preprocessing/converting-file-to-text")
+    update_status(file_id, "preprocessing/converting-file-to-text")
     if extension == "docx": data = convert_docx(path, file_id)
     elif extension == "pdf": data = convert_pdf(path, file_id)
     delete_temp_file(path)
@@ -43,12 +43,12 @@ def convert_docx(path: str, file_id:str) -> dict:
         dict: Converted data.
     """
     LOGGER.info("EXTRACTING_WORD...")
-    update_progression(file_id, "preprocessing/analysing word document")
+    update_status(file_id, "Preprocessing: analysing word document")
     my_doc = docx.Document(path)
     json_file = simplify(my_doc)
-    update_progression(file_id, "preprocessing/extracting text from word document")
+    update_status(file_id, "Preprocessing: extracting text from word document")
     text = extract_docx_words(json_file)
-    update_progression(file_id, "preprocessing/saving extracted text")
+    update_status(file_id, "Preprocessing: saving extracted text")
     data_id : str = save_data(text, file_id)
     return format_data(data_id)
 
@@ -64,12 +64,12 @@ def convert_pdf(path: str, file_id:str) -> dict:
     """
     LOGGER.info("EXTRACTING_PDF...")
     reader = PdfReader(path)
-    update_progression(file_id, "preprocessing/extracting pdf words")
+    update_status(file_id, "preprocessing: extracting pdf words")
     text = extract_pdf_words(reader)
     if not text:
         text = convert_image_pdf(path, file_id)
 
-    update_progression(file_id, "preprocessing/saving extracted text")
+    update_status(file_id, "preprocessing: saving extracted text")
     data_id = save_data(text, file_id)
     return format_data(data_id)
 
@@ -125,7 +125,7 @@ def extract_pdf_words(reader: PdfReader, file_id: str) -> str:
     i = 0
     for page in reader.pages:
         text += page.extract_text()
-        update_progression(file_id, "preprocessing/doing OCR on pdf pages", i/reader.pages.__len__)
+        update_status(file_id, f"preprocessing: doing OCR on pdf pages: {i/reader.pages.__len__ * 100}%", )
         i = i +1
     return text
 
