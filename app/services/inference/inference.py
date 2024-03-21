@@ -99,7 +99,7 @@ def process_file(file_id: int, inference_handler: InferenceHandler):
    
     results = []
     for i, items in enumerate(batch):
-        update_status(id, f"Inference: calculating attributions - {i/len(batch) * 100}%")
+        update_status(id, f"Inference: doing inference")
         LOGGER.debug(f'Processing batch {i+1}/{len(batch)}.')
         res = inference_handler.process(items)
         results.append(res)

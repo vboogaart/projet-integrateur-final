@@ -5,8 +5,6 @@ import uuid
 import jsonschema
 from schemas import FILE_METADATA_JSON_SCHEMA
 from logger  import setup_logger
-import aiohttp
-import asyncio
 logger = setup_logger(__name__)
 
 """
@@ -86,4 +84,4 @@ def execute_request(request_data: dict, db: Database) -> None:
     if not request_data.get("id"):
         request_data["id"] = str(uuid.uuid4())
 
-    db["file_metadata"].update_one({"id": request_data.get("id")}, request_data, upsert=True)
+    db["file_metadata"].update_one({"id": request_data.get("id")}, {"$set": request_data}, upsert=True)

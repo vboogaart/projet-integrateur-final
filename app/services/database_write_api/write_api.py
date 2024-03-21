@@ -5,8 +5,6 @@ from save_treated_data import save_data_wrapper
 from save_metadata import save_metadata
 from add_comments import insert_comments
 from logger import setup_logger
-from update_task_progression import task_progression_wrapper
-from delete_task import delete_task_wrapper 
 app = Flask(__name__)
 logger = setup_logger(name=__name__)
 

@@ -24,9 +24,9 @@ def convert_file(file_bytes: bytes, extension: str, file_id: str) -> dict:
     Returns:
         dict: Converted data.
     """
-    update_status(file_id, "preprocessing/saving-file")
+    update_status(file_id, "Preprocessing: saving-file")
     path = save_file(file_bytes, extension)
-    update_status(file_id, "preprocessing/converting-file-to-text")
+    update_status(file_id, "Preprocessing: converting-file-to-text")
     if extension == "docx": data = convert_docx(path, file_id)
     elif extension == "pdf": data = convert_pdf(path, file_id)
     delete_temp_file(path)
@@ -64,12 +64,12 @@ def convert_pdf(path: str, file_id:str) -> dict:
     """
     LOGGER.info("EXTRACTING_PDF...")
     reader = PdfReader(path)
-    update_status(file_id, "preprocessing: extracting pdf words")
-    text = extract_pdf_words(reader)
+    update_status(file_id, "Preprocessing: extracting pdf words")
+    text = extract_pdf_words(reader, file_id)
     if not text:
         text = convert_image_pdf(path, file_id)
 
-    update_status(file_id, "preprocessing: saving extracted text")
+    update_status(file_id, "Preprocessing: saving extracted text")
     data_id = save_data(text, file_id)
     return format_data(data_id)
 
@@ -125,7 +125,7 @@ def extract_pdf_words(reader: PdfReader, file_id: str) -> str:
     i = 0
     for page in reader.pages:
         text += page.extract_text()
-        update_status(file_id, f"preprocessing: doing OCR on pdf pages: {i/reader.pages.__len__ * 100}%", )
+        update_status(file_id, f"Preprocessing: doing OCR on pdf pages", )
         i = i +1
     return text
 
