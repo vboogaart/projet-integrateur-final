@@ -4,10 +4,10 @@ import jsonschema
 import json
 from schemas import INFERENCE_JSON_SCHEMA
 from logger import setup_logger
-from message_batcher import MessageBatcher
 from inference_handler import InferenceHandler
 import requests
 from task_progression import update_status
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 BATCH_SIZE = int(os.environ['INFERENCE_BATCH_SIZE'])
 WRITE_API_URL = f'http://{os.environ["WRITE_API_URL"]}'
@@ -26,6 +26,7 @@ connection = pika.BlockingConnection(
             username=os.environ['RABBITMQ_USER'],
             password=os.environ['RABBITMQ_PWD'],
         ),
+        heartbeat=300
     )
 )
 
@@ -81,34 +82,44 @@ def reject_message(ch, method):
         delivery_tag=method.delivery_tag,
         requeue=False,
     )
-
-def process_batch(batch: list[dict], inference_handler: InferenceHandler):
+    
+def process_file(file_id: int, inference_handler: InferenceHandler):
     """
-    Processes a batch of inference requests.
+    Processes a file into chunks for inference.
 
     Args:
-        batch (list[dict]): The batch of inference requests to be processed.
+        file_id (int): The ID of the file to be processed.
         inference_handler (InferenceHandler): The inference handler object.
 
     """
-    LOGGER.info('Batch Ready to be processed')
-    LOGGER.info(f'Batch length {len(batch)}')
-    unpacked = [item['id'] for item in batch]
-    for id in unpacked: update_status(id, "Inference: fetching saved text")
-    data = [get_text(data_id) for data_id in unpacked]
-    results = inference_handler.process(data, unpacked)
+    LOGGER.info('File Ready to be processed')
+    data = get_text(file_id)
+    chunks = text_splitter.split_text(data)
+    batch = [chunks[i:i + BATCH_SIZE] for i in range(0, len(chunks), BATCH_SIZE)] 
+   
+    results = []
+    for i, items in enumerate(batch):
+        update_status(id, f"Inference: calculating attributions - {i/len(batch) * 100}%")
+        LOGGER.debug(f'Processing batch {i+1}/{len(batch)}.')
+        res = inference_handler.process(items)
+        results.append(res)
 
-    LOGGER.debug(f'Predictions: {results}')
+    attributions = [result for sublist in results for result in sublist]
 
-    for id in unpacked: update_status(id, "Inference: saving inference results")
-    save_predictions(text_batch=data, batch_results=results, batch_ids=unpacked)
+    prediction_result = [result['prediction'] for result in attributions]
+    labels_name = inference_handler.model.config.label2id.keys()
+    file_length = len(data)
+    update_status(id, f"Inference: computing labels")
+    predictions = compute_average_label(prediction_result, chunks, file_length, labels_name, weighted=False)
+    LOGGER.debug(f'Final Prediction: {predictions}')
+    update_status(id, "Inference: saving inference results")
+    save_predictions(file_id, predictions, data, attributions)
     
-    for file_id in unpacked:
-        _update_file_status(file_id, "Success")
+    _update_file_status(file_id, "Success")
 
-    LOGGER.info('Batch done!')
+    LOGGER.info('File inference done!')
 
-def save_predictions(text_batch: list[str], batch_results: list[dict], batch_ids: list[str]):
+def save_predictions(file_id: str, predictions: list[dict], text: str, token_attributions: list[dict]):
     """
     Saves the predictions to the write API.
 
@@ -116,23 +127,19 @@ def save_predictions(text_batch: list[str], batch_results: list[dict], batch_ids
         text_batch (list[str]): The list of text inputs.
         batch_results (list[dict]): The list of prediction results.
     """
-    def send_prediction(body: dict):
+    try:
         requests.put(
             f'{WRITE_API_URL}/save_report',
-            json=body,
-        )
-
-    bodies = [
-        {
+            json={
             'id': file_id,
             'model': MODEL_NAME,
-            'results': results,
+            'results': predictions,
+            'token_attributions': token_attributions,
             'text': text,
-        } for results, text, file_id in zip(batch_results, text_batch, batch_ids)
-    ]
-
-    for body in bodies:
-        send_prediction(body)
+            },
+        )
+    except requests.exceptions.RequestException as e:
+        LOGGER.error(f'Error saving predictions: {e}')
 
 def get_text(data_id: str):
     """
@@ -153,13 +160,22 @@ def get_text(data_id: str):
         return None
     
 def _update_file_status(file_id: str, status: str):
+    """
+    Updates the status of a file in the write API.
+
+    Args:
+        file_id (str): The ID of the file to be updated.
+        status (str): The new status of the file.
+    Returns:
+        requests.Response: The response from the write API.
+    """
     try:
         return requests.post(f'{WRITE_API_URL}/save_metadata', json={"status": status, "id":file_id})
     except requests.exceptions.RequestException as e:
         LOGGER.error(f'Error updating file status: {e}')
         return None
     
-def handle_message(ch, method, properties, body, batcher: MessageBatcher):
+def handle_message(ch, method, properties, body):
     """
     Handles a message received from the RabbitMQ queue.
 
@@ -168,7 +184,6 @@ def handle_message(ch, method, properties, body, batcher: MessageBatcher):
         method: The RabbitMQ method containing delivery tag information.
         properties: The RabbitMQ message properties.
         body: The message body.
-        batcher (MessageBatcher): The message batcher object.
     """
     decoded = body.decode()
     LOGGER.info(f"Received message #{method.delivery_tag} {decoded}")
@@ -184,22 +199,57 @@ def handle_message(ch, method, properties, body, batcher: MessageBatcher):
         return
     
     _update_file_status(inference_req["id"], "In Inference")
+    
+    process_file(inference_req["id"], inference_handler)
 
-    batcher.add(inference_req, method.delivery_tag)
+    ch.basic_ack(delivery_tag=method.delivery_tag)
+
+def compute_average_label(results, chunks, file_length, labels_name, weighted=False):
+    """
+    Computes the average label scores for a file.
+
+    Args:
+        results (list[dict]): The list of prediction results.
+        chunks (list[str]): The list of text chunks.
+        file_length (int): The length of the original file.
+        labels_name (list[str]): The list of label names.
+        weighted (bool): Whether to use weighted average or not.
+    Results:
+        list[dict]: The average score for all labels.
+    """
+    final_scores = []
+    
+    if weighted:
+        weights = [len(chunk)/file_length for chunk in chunks]
+
+    for label in labels_name:
+        scores = [prediction['score'] for predictions in results for prediction in predictions if prediction['label'] == label]
+        
+        if weighted:
+            average_score = sum(score * weight for score, weight in zip(scores, weights))
+        else:
+            score_sum = sum(scores)
+            num_elements = len(scores)
+            average_score = score_sum/num_elements if score_sum != 0 else 0
+        
+        final_scores.append({'label': label, 'score': average_score})
+
+    return final_scores
+
 
 inference_handler = InferenceHandler()
 
-batcher = MessageBatcher(
-    connection=connection,
-    channel=channel,
-    on_batch_callback=lambda batch: process_batch(batch, inference_handler),
-    batch_size=BATCH_SIZE,
+text_splitter = RecursiveCharacterTextSplitter(
+    chunk_size=inference_handler.tokenizer.model_max_length,
+    chunk_overlap=10,
+    length_function=lambda x: len(inference_handler.tokenizer(x, add_special_tokens=False)['input_ids']),
+    is_separator_regex=False,
 )
 
 channel.basic_qos(prefetch_count=BATCH_SIZE)
 channel.basic_consume(
     queue=os.environ['INFERENCE_QUEUE'],
-    on_message_callback=lambda ch, method, properties, body: handle_message(ch, method, properties, body, batcher),
+    on_message_callback=lambda ch, method, properties, body: handle_message(ch, method, properties, body),
 )
 
 channel.start_consuming()

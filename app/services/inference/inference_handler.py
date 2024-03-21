@@ -34,7 +34,7 @@ class InferenceHandler:
     
     def __init__(self):
         self.tokenizer = BertTokenizer.from_pretrained(TOKENIZER_PATH, use_fast=True)
-        
+
         self.model = BertForSequenceClassification.from_pretrained(MODEL_PATH)
         self.model.eval()
         self.model.zero_grad()
@@ -68,8 +68,7 @@ class InferenceHandler:
 
         Returns:
             dict: A dictionary containing the predictions, attributions, errors, and attribution algorithm.
-        """
-        for id in ids: update_status(id, "inference: making inference")
+        """        
         predictions = self.predict(batch)
         for id in ids: update_status(id, "inference: fetching attributions")
         attributions, errors = self.get_attributions(batch)
@@ -79,7 +78,8 @@ class InferenceHandler:
                 'attributions': attribution,
                 'attributionsError': error,
                 'attributionsAlgo': ATTRIBUTION_ALGO,
-            } for prediction, attribution, error in zip(predictions, attributions, errors)
+                'chunk': chunk,
+            } for chunk, prediction, attribution, error in zip(batch, predictions, attributions, errors)
         ]
 
     def predict(self, batch: list[str]):
