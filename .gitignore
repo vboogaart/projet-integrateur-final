@@ -5,6 +5,7 @@ app/data/*
 app/.env
 *.pt
 app/services/inference/model
+app/services/translation/model
 *.pyc
 
 model/bert

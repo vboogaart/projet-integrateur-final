@@ -2,6 +2,7 @@ import os
 from flask import Flask, request, jsonify, abort
 from get_report import get_report_wrapper
 from get_data import get_data_wrapper
+from get_translation import get_translation_wrapper
 import sys
 from logger import setup_logger
 from get_metadata import get_file_metadata_wrapper
@@ -46,6 +47,18 @@ def save_data_request() -> None:
      
     logger.info('Processing request to save processed data')
     result = get_data_wrapper(incoming_request_data)
+
+    if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
+    return jsonify(list(result[1]))
+
+@app.route("/get_translation", methods=["GET"])
+def save_translation_request() -> None:
+    incoming_request_data = request.args
+    if not authenticate(incoming_request_data): 
+        abort(401, description={"error": "Authentication failed", "message": "Authentification failed"})
+     
+    logger.info('Processing request to save processed data')
+    result = get_translation_wrapper(incoming_request_data)
 
     if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
     return jsonify(list(result[1]))

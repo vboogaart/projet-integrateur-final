@@ -65,9 +65,9 @@ def get_data(filename: str) -> bytes | None:
         LOGGER.error(f'Error getting data from Minio: {e}')
         return None
 
-def send_to_inference_queue(channel, message: dict, tag):
+def send_to_translation_queue(channel, message: dict, tag):
     """
-    Send data to the inference queue.
+    Send data to the translation queue.
 
     Parameters:
         channel: The channel to use for sending the data.
@@ -81,14 +81,14 @@ def send_to_inference_queue(channel, message: dict, tag):
 
     channel.basic_publish(
         exchange='',
-        routing_key=os.environ['INFERENCE_QUEUE'],
+        routing_key=os.environ['TRANSLATION_QUEUE'],
         body=body,
         properties=pika.BasicProperties(
             delivery_mode=2,  # make message persistent
         )
     )
 
-    LOGGER.info(f'Message #{tag} sent to inference queue')
+    LOGGER.info(f'Message #{tag} sent to translation queue')
 
 
 def reject_message(ch, method):
@@ -173,13 +173,13 @@ def callback(ch, method, properties, body):
         parsed = parse_json(file_content)
         save_data(parsed['text'], preprocess_req["id"])
 
-    send_to_inference_queue(
+    send_to_translation_queue(
         channel=channel,
         message= { 'id': preprocess_req["id"] },
         tag=method.delivery_tag
     )
 
-    _update_file_status(preprocess_req["id"], "Waiting for Inference")
+    _update_file_status(preprocess_req["id"], "Waiting for Translation")
 
     LOGGER.info(f'Preprocess done for msg #{method.delivery_tag}')
 

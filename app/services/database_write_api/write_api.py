@@ -3,6 +3,7 @@ from flask import Flask, request, jsonify, abort
 from save_report import save_report_wrapper
 from save_treated_data import save_data_wrapper
 from save_metadata import save_metadata
+from save_translation import save_translation_wrapper
 from add_comments import insert_comments
 from logger import setup_logger
 
@@ -47,6 +48,28 @@ def save_data_request() -> None:
 
     if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
     return jsonify(result[1])
+
+"""
+Flask route to save treated_data.
+
+Configuration:
+    route: /save_data
+    supported HTTP methods: PUT
+Returns:
+    HTTP: A HTTP Response with the HTTP code and a descriptive message
+
+"""
+@app.route("/save_translation", methods=["PUT"])
+def save_translation() -> None:
+    incoming_request_data = request.json
+    if not authenticate(incoming_request_data): 
+        abort(401, description={"error": "Authentication failed", "message": "Authentification failed"})
+    
+    logger.info('Processing request to save translation')
+    result = save_translation_wrapper(incoming_request_data)
+
+    if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
+    return jsonify({"message": result[1]})
 
 """
 Flask route to save treated_data.
