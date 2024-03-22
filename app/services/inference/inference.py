@@ -10,7 +10,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 BATCH_SIZE = int(os.environ['INFERENCE_BATCH_SIZE'])
 WRITE_API_URL = f'http://{os.environ["WRITE_API_URL"]}'
-READ_API_URL = f'http://{os.environ["READ_API_URL"]}/get_data'
+READ_API_URL = f'http://{os.environ["READ_API_URL"]}/get_translation'
 MODEL_NAME = 'bert_v1'
 
 LOGGER = setup_logger(name=__name__)
@@ -128,11 +128,11 @@ def save_predictions(file_id: str, predictions: list[dict], text: str, token_att
         requests.put(
             f'{WRITE_API_URL}/save_report',
             json={
-            'id': file_id,
-            'model': MODEL_NAME,
-            'results': predictions,
-            'token_attributions': token_attributions,
-            'text': text,
+                'id': file_id,
+                'model': MODEL_NAME,
+                'results': predictions,
+                'token_attributions': token_attributions,
+                'text': text,
             },
         )
     except requests.exceptions.RequestException as e:
@@ -150,7 +150,7 @@ def get_text(data_id: str):
     try:
         response = requests.get(READ_API_URL, params={'id': data_id})
         if response.status_code == 200:
-            return json.loads(response.content.decode())[0]['text']
+            return json.loads(response.content.decode())[0]['translation']
         return None
     except requests.exceptions.RequestException as e:
         LOGGER.error(f'Error getting data from Minio: {e}')

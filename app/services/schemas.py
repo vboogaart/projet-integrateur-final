@@ -17,6 +17,38 @@ INFERENCE_JSON_SCHEMA = {
     "additionalProperties": False,
 }
 
+TRANSLATION_REQ_JSON_SCHEMA = INFERENCE_JSON_SCHEMA
+
+TRANSLATION_JSON_SCHEMA = {
+    'type': 'object',
+    'properties': {
+        'id': {'type': 'string'},
+        'translation': { 'type': 'string' },
+        'chunk_language_scores': {
+            'type': 'array',
+            'items': { 
+                'type': 'object',
+                'properties': {
+                    'text': { 'type': 'string' },
+                    'language': {
+                        'type': 'object',
+                        'properties': {
+                            'label': { 'type': 'string' },
+                            'score': { 'type': 'number' },
+                        },
+                        'required': ['label', 'score'],
+                        'additionalProperties': False,
+                    }
+                },
+                'required': ['text', 'language'],
+                'additionalProperties': False,
+            }
+        }
+    },
+    'required': ['id', 'translation', 'chunk_language_scores'],
+    "additionalProperties": False,
+}
+
 USER_LOGIN_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
