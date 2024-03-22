@@ -7,9 +7,8 @@ from logger import setup_logger
 
 LOGGER = setup_logger(name=__name__)
 
-MODEL_PATH = 'bert_v1_2500'
-TOKENIZER_PATH = 'bert_v1_tokenizer'
-MAX_TOKEN_LEN = 128
+MODEL_PATH = 'model'
+TOKENIZER_PATH = 'tokenizer'
 ATTRIBUTION_ALGO = 'shap'
 
 class InferenceHandler:
@@ -29,14 +28,16 @@ class InferenceHandler:
         get_attributions: Computes the attributions for a batch of text.
     """
 
-    tokenizer_kwargs = { 'padding': True, 'truncation': True, 'max_length': MAX_TOKEN_LEN }
     
     def __init__(self):
-        self.tokenizer = BertTokenizer.from_pretrained(TOKENIZER_PATH, use_fast=True)
 
         self.model = BertForSequenceClassification.from_pretrained(MODEL_PATH)
         self.model.eval()
         self.model.zero_grad()
+
+        self.max_token_length = self.model.config.max_position_embeddings
+        self.tokenizer_kwargs = { 'padding': True, 'truncation': True, 'max_length': self.max_token_length }
+        self.tokenizer = BertTokenizer.from_pretrained(TOKENIZER_PATH, use_fast=True)
 
         self.pipe = TextClassificationPipeline(
             model=self.model,
@@ -155,7 +156,7 @@ class InferenceHandler:
             inputs=emb_input_ids,
             baselines=emb_ref_ids,
             additional_forward_args=(tokenized['token_type_ids'], tokenized['attention_mask']),
-            target=self.model.config.label2id['Lung_Cancer'],
+            target=self.model.config.label2id['LUNG_CANCER'],
             return_convergence_delta=True
         )
         

@@ -1,26 +1,24 @@
 from transformers import BertTokenizer, BertForSequenceClassification
 import os
 
-CHECKPOINT_PATH = 'model/bert/checkpoint-2500'
+CHECKPOINT_PATH = 'model/biobert-pub-v2-syn-chunk-2024-03-17-17-12-29'
 WEIGHTS_DIR = 'app/services/inference/model'
-MODEL_PATH = os.path.join(WEIGHTS_DIR, 'bert_v1_2500')
-TOKENIZER_PATH = os.path.join(WEIGHTS_DIR, 'bert_v1_tokenizer')
+MODEL_PATH = os.path.join(WEIGHTS_DIR, 'model')
+TOKENIZER_PATH = os.path.join(WEIGHTS_DIR, 'tokenizer')
 
 os.makedirs(WEIGHTS_DIR, exist_ok=True)
 
 label2id = {
-    'Colon_Cancer': 0,
-    'Lung_Cancer': 1,
-    'Thyroid_Cancer': 2,
+    'LUNG_CANCER': 0,
+    'NOT_LUNG_CANCER': 1,
 }
 
 id2label = {
-    0: 'Colon_Cancer',
-    1: 'Lung_Cancer',
-    2: 'Thyroid_Cancer',
+    0: 'LUNG_CANCER',
+    1: 'NOT_LUNG_CANCER',
 }
 
 model = BertForSequenceClassification.from_pretrained(CHECKPOINT_PATH, label2id=label2id, id2label=id2label)
-tokenizer = BertTokenizer.from_pretrained('bert-base-uncased', use_fast=True)
+tokenizer = BertTokenizer.from_pretrained('dmis-lab/biobert-base-cased-v1.2', use_fast=True)
 model.save_pretrained(MODEL_PATH)
 tokenizer.save_pretrained(TOKENIZER_PATH)
