@@ -66,7 +66,7 @@ services:
       environment:
         PYTHONUNBUFFERED: 1
         PREPROCESS_QUEUE: "preprocess_queue"
-        INFERENCE_QUEUE: "inference_queue"
+        TRANSLATION_QUEUE: "translation_queue"
         RABBITMQ_HOST: rabbitmq
         RABBITMQ_PORT: 5672
          #TODO change
@@ -77,6 +77,32 @@ services:
       depends_on:
         rabbitmq:
           condition: service_healthy
+    
+    translation:
+      build:
+        dockerfile: ./translation/Dockerfile
+        context: ./services/
+        target: builder
+      environment:
+        PYTHONUNBUFFERED: 1
+        TRANSLATION_BATCH_SIZE: 4 # TODO adjust with respect to the host
+        WRITE_API_URL: "database_write_api:9095"
+        READ_API_URL: "database_read_api:9093"
+        TRANSLATION_QUEUE: "translation_queue"
+        INFERENCE_QUEUE: "inference_queue"
+        RABBITMQ_HOST: rabbitmq
+        RABBITMQ_PORT: 5672
+        #TODO change
+        RABBITMQ_USER: "admin"
+        RABBITMQ_PWD: "rabbitmq"
+      depends_on:
+        rabbitmq:
+          condition: service_healthy
+      deploy:
+        resources:
+          limits:
+            cpus: "5"
+            memory: 16GB
 
     inference:
       build:
@@ -100,8 +126,8 @@ services:
       deploy:
         resources:
           limits:
-            cpus: "8"
-            memory: 16GB
+            cpus: "2"
+            memory: 10GB
 
     report_api:
       build:

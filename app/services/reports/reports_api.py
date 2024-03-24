@@ -26,7 +26,7 @@ def get_report(file_id):
 def get_report_infos(file_id):
     LOGGER.info('Reports API: Get report info request received.')
     response = requests.get(f'http://{READ_API_URL}/get_report?id={file_id}')
-    data = {'predictions': json.loads(response.content)[0]['results']['prediction']}
+    data = {'predictions': json.loads(response.content)[0]['results']}
     return data
 
 @app.route('/reports', methods=['GET'])
