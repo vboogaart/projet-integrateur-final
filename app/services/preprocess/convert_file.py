@@ -125,8 +125,8 @@ def extract_pdf_words(reader: PdfReader, file_id: str) -> str:
     text = ""
     i = 0
     for page in reader.pages:
+        update_status(file_id, FileProcessStatus.OCR, (i/reader.pages.__len__) * 100)
         text += page.extract_text()
-        update_status(file_id, FileProcessStatus.OCR)
         i = i +1
     return text
 

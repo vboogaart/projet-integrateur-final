@@ -129,13 +129,17 @@ class InferenceHandler:
                 return construct_ref_seq_inplace(input_ids, refs)
 
             for i, seq in enumerate(input_ids):
+                update_status(file_id, FileProcessStatus.REFERENCE_SEQUENCE, (i/ len(input_ids)) * 100)
                 construct_ref_seq_inplace(seq, refs[i])
         
             return refs
         
         def package_attribution(input_ids, attributions):
             packaged = []
+            i = 0
             for seq, seq_attr in zip(input_ids, attributions):
+                update_status(file_id, FileProcessStatus.PACKAGING_ATTRIBUTIONS,(i /len(zip(input_ids, attributions)) )* 100)
+                i += 1
                 current = []
                 tokens = self.tokenizer.convert_ids_to_tokens(seq)
                 for token, attribution in zip(tokens, seq_attr):
@@ -152,7 +156,6 @@ class InferenceHandler:
             return_tensors='pt',
         )
 
-        update_status(file_id, FileProcessStatus.REFERENCE_SEQUENCE)
         ref_ids = construct_ref_seq(tokenized['input_ids'])
         emb_input_ids, emb_ref_ids = construct_embedded(tokenized['input_ids'], ref_ids)
         update_status(file_id, FileProcessStatus.CONSTRUCTING_ATTRIBUTES)
@@ -163,13 +166,13 @@ class InferenceHandler:
             target=self.model.config.label2id['Lung_Cancer'],
             return_convergence_delta=True
         )
-        
         token_attributions = attributions.sum(dim=-1)
+        update_status(file_id, FileProcessStatus.ATTRIBUTES_NORM)
         token_attributions_norm = torch.norm(token_attributions, dim=-1)
+        update_status(file_id, FileProcessStatus.NORMALISING_TOKENS)
         token_attributions = torch.div(token_attributions, token_attributions_norm.reshape(-1, 1))
 
         remove_interpretable_embedding_layer(self.model, interpretable_embedding)
-        update_status(file_id, FileProcessStatus.PACKAGING_ATTRIBUTIONS)
         return package_attribution(
             input_ids=tokenized['input_ids'],
             attributions=token_attributions.tolist()

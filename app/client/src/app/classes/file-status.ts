@@ -20,6 +20,8 @@ export enum FileProcessStatus {
   REFERENCE_SEQUENCE = "Inference: Constructing Reference Sequence",
   PACKAGING_ATTRIBUTIONS = "Inference: Packaging Attributions",
   CONSTRUCTING_ATTRIBUTES = "Inference: Constructing Attributions",
+  ATTRIBUTES_NORM = "Inference: Calculating token attribution norm",
+  NORMALISING_TOKENS = "Inference: Normalising tokens"
 
 
 

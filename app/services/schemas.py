@@ -139,7 +139,8 @@ FILE_METADATA_JSON_SCHEMA = {
         'status': { 'type': 'string' },
         'file_size': {'type': 'number'},
         'author': {'type': 'string'},
-        'date_upload':{'type':'string'}
+        'date_upload':{'type':'string'},
+        'completion': {'type': 'number'}
     },
     'required': ['id'],   
     "additionalProperties": False,
@@ -152,25 +153,5 @@ COMMENTS_JSON_SCHEMA = {
         'comments': {'type': 'array', 'items': {'type': 'string'}, 'minItems': 1},
     },
     'required': ['id', 'comments'],   
-    "additionalProperties": False,
-}
-
-UPDATE_TASK_PROGRESSION = {
-    'type': 'object',
-    'properties': {
-        'id': { 'type': 'string' },
-        'task_name': {'type': 'string'},
-        'completion': {'type': 'number'},
-    },
-    'required': ['id', 'task'],   
-    "additionalProperties": False,
-}
-
-DELETE_TASK_PROGRESSION = {
-    'type': 'object',
-    'properties': {
-        'id': { 'type': 'string' },
-    },
-    'required': ['id'],   
     "additionalProperties": False,
 }

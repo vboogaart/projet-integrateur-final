@@ -3,6 +3,6 @@ jsonschema==4.21.1
 torch==2.0.1
 transformers==4.32.1
 captum==0.7.0
-aiohttp
+aiohttp==3.8.5
+asyncio==3.4.3
 langchain-text-splitters==0.0.1
-asyncio

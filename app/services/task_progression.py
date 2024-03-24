@@ -7,7 +7,7 @@ WRITE_API_URL = f"http://{os.environ['WRITE_API_URL']}"
 
 from logger  import setup_logger
 logger = setup_logger(__name__)
-def update_status(file_id: str, status: str) -> None:
+def update_status(file_id: str, status: str, completion = 0) -> None:
     """
     update_progression function which will update task completion status
 
@@ -19,10 +19,9 @@ def update_status(file_id: str, status: str) -> None:
     status : str
         the current step of the task
     """
-    logger.warning(status)
     asyncio.run(send_request(file_id, status))
 
-async def send_request(file_id: str, status: FileProcessStatus) -> None:
+async def send_request(file_id: str, status: FileProcessStatus, completion = 0) -> None:
     """
     update_progression function which will update task completion status
 
@@ -36,9 +35,9 @@ async def send_request(file_id: str, status: FileProcessStatus) -> None:
     """
     try:
         headers = {'Content-Type': 'application/json'}
-        data=json.dumps({"status": f"{status.value}", "id":file_id})
+        data=json.dumps({"status": f"{status.value}", "id":file_id, "completion": completion})
         async with aiohttp.ClientSession(trust_env=True) as session:
             async with session.post(f'{WRITE_API_URL}/save_metadata', data=data, headers=headers):
                 pass
     except Exception as e:
-        logger.warning(e)
+        logger.error(e)

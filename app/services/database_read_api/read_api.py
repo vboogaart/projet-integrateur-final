@@ -6,7 +6,6 @@ from get_translation import get_translation_wrapper
 import sys
 from logger import setup_logger
 from get_metadata import get_file_metadata_wrapper
-from get_task_progression import task_progression_wrapper
 
 app = Flask(__name__)
 

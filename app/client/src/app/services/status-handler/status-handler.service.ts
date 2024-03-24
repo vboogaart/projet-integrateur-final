@@ -87,6 +87,8 @@ export class StatusHandlerService {
            status === FileProcessStatus.INFERENCE ||
            status === FileProcessStatus.LABELS ||
            status === FileProcessStatus.SAVING_RESULTS ||
+           status === FileProcessStatus.ATTRIBUTES_NORM ||
+           status === FileProcessStatus.NORMALISING_TOKENS ||
            status === FileProcessStatus.IN_INFERENCE ||
            status === FileProcessStatus.GENERATING_REPORT;
   }
@@ -155,11 +157,6 @@ processQueue(id: string): void {
         this.lastStatus[id] = this.currentStatus[id]
         this.currentStatus[id] = newStatus;
       } 
-      
-      window.console.log(this.queue)
-      window.console.log(this.currentStatus)
-      window.console.log(this.lastStatus)
-
     }
   }
   isFrenchLanguage(): boolean {
@@ -202,7 +199,8 @@ processQueue(id: string): void {
       case FileProcessStatus.PACKAGING_ATTRIBUTIONS:
       case FileProcessStatus.CONSTRUCTING_ATTRIBUTES:
       case FileProcessStatus.LABELS:
-      case FileProcessStatus.SAVING_RESULTS:
+      case FileProcessStatus.ATTRIBUTES_NORM:
+      case FileProcessStatus.NORMALISING_TOKENS:
           return '3';
       case FileProcessStatus.IN_INFERENCE:
       case FileProcessStatus.GENERATING_REPORT:
@@ -278,6 +276,12 @@ processQueue(id: string): void {
       case FileProcessStatus.SAVING_RESULTS:
                 if (this.isFrenchLanguage()) return "Inférence: sauvegarde des résultats de l'inference";
                 return 'Inference: saving inference results';
+      case FileProcessStatus.ATTRIBUTES_NORM:
+          if (this.isFrenchLanguage()) return "Inférence: calcul de la norme d'attribution";
+          return 'Inference: Calculating token attribution norm';
+      case FileProcessStatus.NORMALISING_TOKENS:
+          if (this.isFrenchLanguage()) return "Inférence: normalisation des tokens";
+          return 'Inference: Normalising tokens';
       case FileProcessStatus.INFERENCE:
             if (this.isFrenchLanguage()) return "Inférence: éxécution de l'inférence";
             return 'Inference: making inference';

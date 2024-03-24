@@ -16,4 +16,5 @@ export interface FileMetadata {
   date_upload: string;
   file_size: number;
   status: string;
+  completion: number
 }
