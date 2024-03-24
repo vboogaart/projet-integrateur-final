@@ -73,7 +73,7 @@
                 <mat-icon>storage</mat-icon> {{ filteredFile.size }} {{ isFrenchLanguage() ? 'Mo' : 'MB' }}
               </span>
               <span>
-                <mat-icon>info</mat-icon> {{ printFileStatus(filteredFile.status) }}
+                <mat-icon>info</mat-icon> {{ printFileStatus(filteredFile.id) }}
               </span>
             </mat-option>
           </mat-autocomplete>
@@ -168,7 +168,7 @@
           <mat-card-content [ngClass]="setStatusClass(file.status)">
             <span *ngIf="!isDone(file.status)">[{{this.getTaskStatusId(file.status)}}/4]</span>
             <mat-icon *ngIf="isDone(file.status)" class="logo-task-completed">{{ getIconForStatus(file.status) }}</mat-icon>
-            <span class="file-status-title">{{ printFileStatus(file.status) }}</span>
+            <span class="file-status-title">{{ printFileStatus(file.id) }}</span>
             <mat-spinner class="spinner-status-waiting-for-inference" *ngIf="isInProgress(file.status)" diameter="20"></mat-spinner>
           </mat-card-content>
         </mat-card>
@@ -216,7 +216,7 @@
           <td mat-cell *matCellDef="let file" [ngClass]="setStatusClass(file.status)">
             <span *ngIf="!isDone(file.status)">[{{ getTaskStatusId(file.status) }}/4]</span>
             <mat-icon *ngIf="isDone(file.status)" class="logo-task-completed">{{ getIconForStatus(file.status) }}</mat-icon>
-            <span class="file-status-title">{{ printFileStatus(file.status) }}</span>
+            <span class="file-status-title">{{ printFileStatus(file.id) }}</span>
             <mat-spinner *ngIf="isInProgress(file.status)" diameter="20"></mat-spinner>
           </td>
         </ng-container>
