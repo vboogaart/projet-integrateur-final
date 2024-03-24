@@ -5,6 +5,7 @@ from captum.attr import configure_interpretable_embedding_layer, remove_interpre
 import torch
 from logger import setup_logger
 from task_progression import update_status
+from file_status import FileProcessStatus
 
 LOGGER = setup_logger(name=__name__)
 
@@ -58,7 +59,7 @@ class InferenceHandler:
 
         self.gs = GradientShap(foward_func)
 
-    def process(self, batch: list[str], ids: list[str]) -> dict:
+    def process(self, batch: list[str], file_id: str) -> dict:
         """
         Processes a batch of text and returns the predictions and attributions.
 
@@ -70,8 +71,8 @@ class InferenceHandler:
             dict: A dictionary containing the predictions, attributions, errors, and attribution algorithm.
         """        
         predictions = self.predict(batch)
-        for id in ids: update_status(id, "inference: fetching attributions")
-        attributions, errors = self.get_attributions(batch)
+        update_status(file_id, FileProcessStatus.ATRIBUTIONS)
+        attributions, errors = self.get_attributions(batch, file_id)
         return [
             {
                 'prediction': prediction,
@@ -95,7 +96,7 @@ class InferenceHandler:
         LOGGER.debug('Computing batch predictions')
         return self.pipe(batch, **self.tokenizer_kwargs)
     
-    def get_attributions(self, batch):
+    def get_attributions(self, batch, file_id: str):
         """
         Computes the attributions for a batch of text.
 
@@ -151,9 +152,10 @@ class InferenceHandler:
             return_tensors='pt',
         )
 
+        update_status(file_id, FileProcessStatus.REFERENCE_SEQUENCE)
         ref_ids = construct_ref_seq(tokenized['input_ids'])
         emb_input_ids, emb_ref_ids = construct_embedded(tokenized['input_ids'], ref_ids)
-
+        update_status(file_id, FileProcessStatus.CONSTRUCTING_ATTRIBUTES)
         attributions, errors = self.gs.attribute(
             inputs=emb_input_ids,
             baselines=emb_ref_ids,
@@ -167,7 +169,7 @@ class InferenceHandler:
         token_attributions = torch.div(token_attributions, token_attributions_norm.reshape(-1, 1))
 
         remove_interpretable_embedding_layer(self.model, interpretable_embedding)
-
+        update_status(file_id, FileProcessStatus.PACKAGING_ATTRIBUTIONS)
         return package_attribution(
             input_ids=tokenized['input_ids'],
             attributions=token_attributions.tolist()

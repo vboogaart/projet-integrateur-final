@@ -83,5 +83,5 @@ Args:
 def execute_request(request_data: dict, db: Database) -> None:
     if not request_data.get("id"):
         request_data["id"] = str(uuid.uuid4())
-
+    logger.info(request_data)
     db["file_metadata"].update_one({"id": request_data.get("id")}, {"$set": request_data}, upsert=True)

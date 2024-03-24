@@ -8,6 +8,8 @@ from logger import setup_logger
 from convert_file import convert_file, parse_json, is_req_valid, save_data
 from file_error import raise_file_error, FileError
 import requests
+from task_progression import update_status
+from file_status import FileProcessStatus
 
 LOGGER = setup_logger(name=__name__)
 WRITE_API_URL = f'http://{os.environ["WRITE_API_URL"]}'
@@ -108,13 +110,6 @@ def reject_message(ch, method):
         requeue=False,
     )
 
-def _update_file_status(file_id: str, status: str):
-    try:
-        return requests.post(f'{WRITE_API_URL}/save_metadata', json={"status": status, "id":file_id})
-    except requests.exceptions.RequestException as e:
-        LOGGER.error(f'Error updating file status: {e}')
-        return None
-
 def callback(ch, method, properties, body):
     """
     Callback function for message processing.
@@ -141,7 +136,6 @@ def callback(ch, method, properties, body):
         return
     
     file_id = preprocess_req["id"]
-    _update_file_status(file_id, "In Preprocessing")
 
     path = preprocess_req["path"]
     extension = preprocess_req["path"].split(".")[-1]
@@ -179,7 +173,7 @@ def callback(ch, method, properties, body):
         tag=method.delivery_tag
     )
 
-    _update_file_status(preprocess_req["id"], "Waiting for Inference")
+    update_status(preprocess_req["id"], FileProcessStatus.WAITING_FOR_INFERENCE)
 
     LOGGER.info(f'Preprocess done for msg #{method.delivery_tag}')
 

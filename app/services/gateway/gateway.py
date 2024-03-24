@@ -6,6 +6,8 @@ from flask_login import LoginManager, login_user, current_user
 from auth_service import login_user_from_request, get_user_from_request
 from rbac import check_access, Role
 from logger import setup_logger
+from file_status import FileProcessStatus
+from task_progression import update_status
 from file_error import FileError
 from flask_api import status
 import pika
@@ -165,7 +167,7 @@ def load_data():
     if req.status_code != 200:
         return req.json(), req.status_code
     
-    _update_file_status(file_id, "Waiting for preprocessing")
+    update_status(file_id, FileProcessStatus.WAITING_FOR_PREPROCESSING)
     
     # Publish to Preprocess Queue
     _publish_to_preprocess_queue(filename, file_id)
@@ -210,13 +212,6 @@ def _create_file_metadata(filename:str, file_size: int, file_id=None)->dict:
             "author": current_user.name,
             'status': "Waiting for preprocessing",
             'file_size': file_size}
-
-def _update_file_status(file_id: str, status: str):
-    try:
-        return requests.post(f'http://{WRITE_API_URL}/save_metadata', json={"status": status, "id":file_id})
-    except requests.exceptions.RequestException as e:
-        LOGGER.error(f'Error updating file status: {e}')
-        return None
 
 
 def _publish_to_preprocess_queue(path: str, file_id: str):

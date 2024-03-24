@@ -8,6 +8,8 @@ from inference_handler import InferenceHandler
 import requests
 from task_progression import update_status
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from file_status import FileProcessStatus
+from task_progression import update_status
 
 BATCH_SIZE = int(os.environ['INFERENCE_BATCH_SIZE'])
 WRITE_API_URL = f'http://{os.environ["WRITE_API_URL"]}'
@@ -99,9 +101,9 @@ def process_file(file_id: int, inference_handler: InferenceHandler):
    
     results = []
     for i, items in enumerate(batch):
-        update_status(id, f"Inference: doing inference")
+        update_status(id, FileProcessStatus.INFERENCE)
         LOGGER.debug(f'Processing batch {i+1}/{len(batch)}.')
-        res = inference_handler.process(items)
+        res = inference_handler.process(items, file_id)
         results.append(res)
 
     attributions = [result for sublist in results for result in sublist]
@@ -109,13 +111,13 @@ def process_file(file_id: int, inference_handler: InferenceHandler):
     prediction_result = [result['prediction'] for result in attributions]
     labels_name = inference_handler.model.config.label2id.keys()
     file_length = len(data)
-    update_status(id, f"Inference: computing labels")
+    update_status(id, FileProcessStatus.LABELS)
     predictions = compute_average_label(prediction_result, chunks, file_length, labels_name, weighted=False)
     LOGGER.debug(f'Final Prediction: {predictions}')
-    update_status(id, "Inference: saving inference results")
+    update_status(id, FileProcessStatus.SAVING_RESULTS)
     save_predictions(file_id, predictions, data, attributions)
     
-    _update_file_status(file_id, "Success")
+    update_status(file_id, FileProcessStatus.SUCCESS)
 
     LOGGER.info('File inference done!')
 
@@ -159,22 +161,6 @@ def get_text(data_id: str):
         LOGGER.error(f'Error getting data from Minio: {e}')
         return None
     
-def _update_file_status(file_id: str, status: str):
-    """
-    Updates the status of a file in the write API.
-
-    Args:
-        file_id (str): The ID of the file to be updated.
-        status (str): The new status of the file.
-    Returns:
-        requests.Response: The response from the write API.
-    """
-    try:
-        return requests.post(f'{WRITE_API_URL}/save_metadata', json={"status": status, "id":file_id})
-    except requests.exceptions.RequestException as e:
-        LOGGER.error(f'Error updating file status: {e}')
-        return None
-    
 def handle_message(ch, method, properties, body):
     """
     Handles a message received from the RabbitMQ queue.
@@ -198,7 +184,6 @@ def handle_message(ch, method, properties, body):
         reject_message(ch, method)
         return
     
-    _update_file_status(inference_req["id"], "In Inference")
     
     process_file(inference_req["id"], inference_handler)
 
