@@ -13,9 +13,8 @@ from task_progression import update_status
 
 BATCH_SIZE = int(os.environ['INFERENCE_BATCH_SIZE'])
 WRITE_API_URL = f'http://{os.environ["WRITE_API_URL"]}'
-READ_API_URL = f'http://{os.environ["READ_API_URL"]}/get_translation'
-MODEL_NAME = 'bert_v1'
-
+READ_API_URL = f'http://{os.environ["READ_API_URL"]}/get_data'
+MODEL_NAME = "biobert-v2"
 LOGGER = setup_logger(name=__name__)
 
 LOGGER.info('Inference Service Starting')
@@ -225,9 +224,9 @@ def compute_average_label(results, chunks, file_length, labels_name, weighted=Fa
 inference_handler = InferenceHandler()
 
 text_splitter = RecursiveCharacterTextSplitter(
-    chunk_size=inference_handler.tokenizer.model_max_length,
+    chunk_size=inference_handler.max_token_length,
     chunk_overlap=10,
-    length_function=lambda x: len(inference_handler.tokenizer(x, add_special_tokens=False)['input_ids']),
+    length_function=lambda x: len(inference_handler.tokenizer(x)['input_ids']),
     is_separator_regex=False,
 )
 

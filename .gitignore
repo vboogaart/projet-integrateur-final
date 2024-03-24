@@ -15,3 +15,5 @@ model/public/test_cases
 model/public/test-results
 model/*/weights
 model/*/data/**
+model/*/config.json
+model/*/*.bin
