@@ -1,0 +1,8 @@
+<div class="language-toggle">
+    <div>
+        Select Language:
+        <select (change)="selectLanguage($event)">
+            <option *ngFor="let lang of supportedLanguages">{{lang}}</option>
+        </select>
+    </div>
+</div>
