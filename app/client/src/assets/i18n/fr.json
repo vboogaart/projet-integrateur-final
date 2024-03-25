@@ -1,0 +1,17 @@
+{
+    "dashboard": {
+        "title": "Tableau de bord"
+    },
+    "logout": "Se déconnecter",
+    "addFile": "Ajouter un fichier",
+    "listView": "Vue en liste",
+    "gridView": "Vue en grille",
+    "searchFile": "Rechercher un fichier...",
+    "fileNumber": "Fichier #",
+    "fileSizeUnit": "Mo",
+    "author": "Auteur.e",
+    "fileName": "Nom",
+    "uploadDate": "Date d'envoi",
+    "fileSize": "Taille",
+    "status": "Statut"
+}

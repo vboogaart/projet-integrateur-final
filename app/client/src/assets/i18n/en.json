@@ -1,0 +1,17 @@
+{
+    "dashboard": {
+        "title": "Dashboard"
+    },
+    "logout": "Logout",
+    "addFile": "Add File",
+    "listView": "List View",
+    "gridView": "Grid View",
+    "searchFile": "Search a file...",
+    "fileNumber": "File #",
+    "fileSizeUnit": "MB",
+    "author": "Author",
+    "fileName": "Name",
+    "uploadDate": "Upload Date",
+    "fileSize": "Size",
+    "status": "Status"
+}
