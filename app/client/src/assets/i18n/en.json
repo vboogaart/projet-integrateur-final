@@ -13,5 +13,40 @@
     "fileName": "Name",
     "uploadDate": "Upload Date",
     "fileSize": "Size",
-    "status": "Status"
+    "status": "Status",
+    "fileProcessStatus": {
+        "inProcessing": "In processing...",
+        "waitingForPreprocessing": "Waiting for preprocessing...",
+        "inInference": "In inference...",
+        "waitingForInference": "Waiting for inference...",
+        "generatingReport": "Generating report...",
+        "success": "Success"
+    },
+    "fileErrorStatus": {
+        "unsupportedLanguage": "Error: Language not supported",
+        "wrongJsonFormat": "Error: JSON does not have the correct format",
+        "wrongPreprocessFileType": "Error: The preprocessed file is not in a supported format",
+        "unknown": "Error: Unknown"
+    },
+    "download": {
+        "finalReport": "Download final report",
+        "pretrainingData": "Download pretraining data"
+    },
+    "brainInnovAgent": "BrainInnov inc. Agent",
+    "healthAgent": "Health Agent",
+    "comments": {
+        "title": "Add comments",
+        "modelPrediction": "The model predicts that the patient has a ",
+        "lungCancer": "lung cancer ",
+        "withProbability": "with a probability of ",
+        "incorrectPredictionText": "If you think that the prediction is incorrect, please specify the correct pathology.",
+        "selectPrediction": "Select a prediction",
+        "specifyPathologyName": "Specify the pathology name",
+        "addCommentsOnReport": "Add one or more comments regarding the final report of the document ",
+        "confirm": "Add",
+        "cancel": "Cancel",
+        "placeholder": "1. Comment 1\n2. Comment 2\n ..."
+    },
+    "lungCancer": "Lung cancer",
+    "other": "Other"
 }

@@ -2,6 +2,7 @@ import { Component, OnInit, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Prediction } from '@app/classes/predictions';
 import { ReportService } from '@app/services/report/report.service';
+import { TranslateService } from '@ngx-translate/core';
 
 export interface DialogData {
   filename: string;
@@ -15,20 +16,23 @@ export interface DialogData {
 })
 export class CommentDialogComponent implements OnInit {
   commentsText: string = '';
-  commentsPlaceholder: string = "1. Comment 1\n2. Comment 2\n ....";
-  predictionLabels: string[] = ['Cancer du poumon', 'Other'];
+  commentsPlaceholder: string = "";
+  predictionLabels: string[] = [];
   selectedLabel: string = this.predictionLabels[0];
   predictions: Prediction[] = [{label: '', score: 0}];
   doctorPrediction: string = '';
 
   constructor(
     public reportService: ReportService,
+    private trabslateService: TranslateService,
     public dialogRef: MatDialogRef<CommentDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: DialogData
   ) { }
 
   ngOnInit(): void {
     this.getPredictions();
+    this.commentsPlaceholder = this.trabslateService.instant('comments.placeholder');
+    this.predictionLabels = [this.trabslateService.instant('lungCancer'), this.trabslateService.instant('other')];
   }
 
   addComments() {
