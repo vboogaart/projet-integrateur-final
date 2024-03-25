@@ -96,7 +96,7 @@ def translate(item: dict, translation_handler: TranslationHandler):
     text = get_text(item['id'])
 
     try:
-        translation, chunk_language_scores = translation_handler.translate(text)
+        translation, chunk_language_scores = translation_handler.translate(text, item['id'])
     except UnsupportedLanguage:
         return FileError.LANGUAGE_NOT_SUPPORTED
 
@@ -169,13 +169,6 @@ def get_text(data_id: str):
         LOGGER.error(f'Error getting data from Minio: {e}')
         return None
     
-def _update_file_status(file_id: str, status: str):
-    try:
-        return requests.post(f'{WRITE_API_URL}/save_metadata', json={"status": status, "id":file_id})
-    except requests.exceptions.RequestException as e:
-        LOGGER.error(f'Error updating file status: {e}')
-        return None
-    
 def handle_message(ch, method, properties, body, translation_handler: TranslationHandler):
     """
     Handles a message received from the RabbitMQ queue.
@@ -200,7 +193,6 @@ def handle_message(ch, method, properties, body, translation_handler: Translatio
         reject_message(ch, method)
         return
     
-    _update_file_status(translation_req["id"], "In Translation")
 
     error = translate(translation_req, translation_handler)
     if error:

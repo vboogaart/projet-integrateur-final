@@ -19,7 +19,7 @@ def update_status(file_id: str, status: str, completion = 0) -> None:
     status : str
         the current step of the task
     """
-    asyncio.run(send_request(file_id, status))
+    asyncio.run(send_request(file_id, status, completion))
 
 async def send_request(file_id: str, status: FileProcessStatus, completion = 0) -> None:
     """

@@ -23,4 +23,5 @@ class FileProcessStatus(Enum):
     CONSTRUCTING_ATTRIBUTES = "Inference: Constructing Attributions"
     ATTRIBUTES_NORM = "Inference: Calculating token attribution norm"
     NORMALISING_TOKENS = "Inference: Normalising tokens"
+    TRANSLATION = "Translation: Text data is being translated into english"
     NONE = ""

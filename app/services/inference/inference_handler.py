@@ -138,7 +138,7 @@ class InferenceHandler:
             packaged = []
             i = 0
             for seq, seq_attr in zip(input_ids, attributions):
-                update_status(file_id, FileProcessStatus.PACKAGING_ATTRIBUTIONS,(i /len(zip(input_ids, attributions)) )* 100)
+                update_status(file_id, FileProcessStatus.PACKAGING_ATTRIBUTIONS,(i /len(input_ids) )* 100)
                 i += 1
                 current = []
                 tokens = self.tokenizer.convert_ids_to_tokens(seq)

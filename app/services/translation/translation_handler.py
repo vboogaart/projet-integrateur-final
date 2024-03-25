@@ -2,6 +2,8 @@ import math
 from transformers import MarianMTModel, MarianTokenizer, TranslationPipeline
 import fasttext
 from languages import Language, LABEL_TO_LANGUAGE, UnsupportedLanguage
+from task_progression import update_status
+from file_status import FileProcessStatus
 
 DEFAULT_CHUNK_SIZE = math.ceil(128 * 3 / 4) # 4 tokens for 3 words
 LANG_DETECT_MODEL_PATH = 'model/lid.176.bin'
@@ -20,17 +22,20 @@ class TranslationHandler:
             batch_size=batch_size
         )
 
-    def translate(self, text):
+    def translate(self, text, file_id: str):
+        update_status(file_id, FileProcessStatus.TRANSLATION)
         chunks = self._split_text(text)
         
+        update_status(file_id, FileProcessStatus.TRANSLATION, 10)
         chunk_lang_scores = self._detect_text_language(chunks)
         
         if not self._are_chunk_languages_valid(chunk_lang_scores):
             raise UnsupportedLanguage('Unsupported Language')
-    
-        translated_chunks = self._translate_chunks(chunk_lang_scores)
+        update_status(file_id, FileProcessStatus.TRANSLATION, 30)
+        translated_chunks = self._translate_chunks(chunk_lang_scores, file_id)
+        update_status(file_id, FileProcessStatus.TRANSLATION, 90)
         translation = self._merge_translated_chunks(translated_chunks)
-
+        update_status(file_id, FileProcessStatus.TRANSLATION, 100)
         return translation, chunk_lang_scores
 
     def _split_text(self, text: str, text_size=DEFAULT_CHUNK_SIZE) -> list[str]:
@@ -75,7 +80,7 @@ class TranslationHandler:
         
         return { 'label': language, 'score': prob[0].item() }
     
-    def _translate_chunks(self, chunk_language_scores: dict) -> list[str]:
+    def _translate_chunks(self, chunk_language_scores: dict, file_id: str) -> list[str]:
         chunk_idx_to_translate = [
             idx for idx, chunk in enumerate(chunk_language_scores) if chunk['language']['label'] == Language.FRENCH.value
         ]
@@ -83,7 +88,6 @@ class TranslationHandler:
         translated_texts = self.translate_pipe(
             [chunk_language_scores[idx]['text'] for idx in chunk_idx_to_translate]
         )
-
         translated_chunks = [chunk['text'] for chunk in chunk_language_scores]
         
         for idx, translated_text in zip(chunk_idx_to_translate, translated_texts):

@@ -68,7 +68,7 @@ def convert_pdf(path: str, file_id:str) -> dict:
     update_status(file_id, FileProcessStatus.EXTRACTING_PDF)
     text = extract_pdf_words(reader, file_id)
     if not text:
-        text = convert_image_pdf(path, file_id)
+        text = convert_image_pdf(path)
 
     update_status(file_id, FileProcessStatus.SAVING_TEXT)
     data_id = save_data(text, file_id)
@@ -125,7 +125,7 @@ def extract_pdf_words(reader: PdfReader, file_id: str) -> str:
     text = ""
     i = 0
     for page in reader.pages:
-        update_status(file_id, FileProcessStatus.OCR, (i/reader.pages.__len__) * 100)
+        update_status(file_id, FileProcessStatus.OCR, (i/reader.pages.__len__()) * 100)
         text += page.extract_text()
         i = i +1
     return text
