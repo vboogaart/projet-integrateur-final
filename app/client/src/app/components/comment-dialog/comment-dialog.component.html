@@ -3,7 +3,7 @@
 <mat-dialog-content>
   <p>
     {{ 'comments.modelPrediction' | translate }} <strong>{{ 'comments.lungCancer' | translate }}</strong>
-    {{ 'comments.withProbability' | translate }} <strong>{{0 | percent}}</strong>.
+    {{ 'comments.withProbability' | translate }} <strong>{{predictions[0]['score'] | percent}}</strong>.
     {{ 'comments.incorrectPredictionText' | translate }}
   </p>
   <div class="predictions">
