@@ -53,7 +53,12 @@ def verify_result() -> str:
     if len(filtered_metadata) != 4: return "Missing word document in uploaded files"
 
     for file in filtered_metadata:
-        if not get_data(file["id"]): f"Missing preprocessed data for uploaded word document: {file}"
-        if not get_report(file["id"]): f"Missing report for uploaded word documents: document: {file}"
+        data = get_data(file["id"])
+        report = get_report(file["id"])
+        if not data: return f"Missing preprocessed data for uploaded word document: {file}"
+        if not report: return f"Missing report for uploaded word documents: document: {file}"
+        if not valid_format([data], schema=PREPROCESSING_JSON_SCHEMA): return f"Invalid preprocessing schema for: {data}"
+        if not valid_format([report], schema=REPORT_JSON_SCHEMA): return f"Invalid report schema for: {report}"
+        
     
     return "Success"
