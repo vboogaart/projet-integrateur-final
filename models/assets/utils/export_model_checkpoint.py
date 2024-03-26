@@ -1,7 +1,7 @@
 from transformers import BertTokenizer, BertForSequenceClassification
 import os
 
-CHECKPOINT_PATH = 'model/biobert-pub-v2-syn-chunk-2024-03-17-17-12-29'
+CHECKPOINT_PATH = 'app/services/inference/model/biobert-pub-v2-syn-chunk-2024-03-17-17_12_29'
 WEIGHTS_DIR = 'app/services/inference/model'
 MODEL_PATH = os.path.join(WEIGHTS_DIR, 'model')
 TOKENIZER_PATH = os.path.join(WEIGHTS_DIR, 'tokenizer')

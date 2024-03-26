@@ -28,7 +28,7 @@ connection = pika.BlockingConnection(
             username=os.environ['RABBITMQ_USER'],
             password=os.environ['RABBITMQ_PWD'],
         ),
-        heartbeat=300
+        heartbeat=60000
     )
 )
 

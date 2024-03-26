@@ -17,3 +17,4 @@ model/*/weights
 model/*/data/**
 model/*/config.json
 model/*/*.bin
+tests/data

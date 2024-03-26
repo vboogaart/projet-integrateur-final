@@ -1,0 +1,226 @@
+services:
+    gateway:
+      build: 
+        context: ../app/services
+        dockerfile: ./gateway/Dockerfile
+        target: builder
+      container_name: gateway
+      environment:
+        MONGODB_DATABASE: auth
+        DATABASE_ENDPOINT: mongodb://${MONGODB_AUTH_USERNAME}:${MONGODB_AUTH_PASSWORD}@mongodb_auth:27017/?retryWrites=true&w=majority
+        SECRET_KEY: ${SECRET_KEY}
+        RAW_STORAGE_URL: raw-storage:9000
+        WRITE_API_URL: database_write_api:9095
+        READ_API_URL: database_read_api:9093
+        REPORT_API_URL: report_api:9094
+
+        #RABBIT MQ PARAM
+        PREPROCESS_QUEUE: "preprocess_queue"
+        RABBITMQ_HOST: rabbitmq
+        RABBITMQ_PORT: 5672
+        RABBITMQ_USER: "admin"
+        RABBITMQ_PWD: "rabbitmq"
+      ports:
+        - 80:8080
+      depends_on:
+        mongo_auth:
+          condition: service_started
+        rabbitmq:
+          condition: service_healthy
+
+    mongo_auth:
+        image: mongo
+        container_name: mongodb_auth
+        environment:
+          MONGO_INITDB_DATABASE: auth
+          MONGO_INITDB_ROOT_USERNAME: ${MONGODB_AUTH_USERNAME}
+          MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_AUTH_PASSWORD}
+        ports:
+          - 27017:27017
+        command: mongod --quiet --logpath /dev/null
+        volumes:
+          - mongodb_auth:/data/mongodb_auth
+          - ../app/services/authentication/mongo-auth-init.js:/docker-entrypoint-initdb.d/mongo-auth-init.js:ro
+
+    rabbitmq:
+      image: rabbitmq:3.12-management-alpine
+      environment:
+        RABBITMQ_DEFAULT_USER: "admin"
+        RABBITMQ_DEFAULT_PASS: "rabbitmq"
+      ports:
+          - 5672:5672
+          - 15672:15672
+      volumes:
+        - ./data/rabbitmq:/var/lib/rabbitmq
+      healthcheck:
+        test: rabbitmq-diagnostics check_port_connectivity
+        interval: 1s
+        timeout: 3s
+        retries: 30
+  
+    preprocess:
+      build:
+        dockerfile: ./preprocess/Dockerfile
+        context: ../app/services/
+        target: builder
+      environment:
+        PYTHONUNBUFFERED: 1
+        PREPROCESS_QUEUE: "preprocess_queue"
+        TRANSLATION_QUEUE: "translation_queue"
+        RABBITMQ_HOST: rabbitmq
+        RABBITMQ_PORT: 5672
+         #TODO change
+        RABBITMQ_USER: "admin"
+        RABBITMQ_PWD: "rabbitmq"
+        RAW_STORAGE_URL: raw-storage:9000
+        WRITE_API_URL: "database_write_api:9095"
+      depends_on:
+        rabbitmq:
+          condition: service_healthy
+    
+    translation:
+      build:
+        dockerfile: ./translation/Dockerfile
+        context: ../app/services/
+        target: builder
+      environment:
+        PYTHONUNBUFFERED: 1
+        TRANSLATION_BATCH_SIZE: 4 # TODO adjust with respect to the host
+        WRITE_API_URL: "database_write_api:9095"
+        READ_API_URL: "database_read_api:9093"
+        TRANSLATION_QUEUE: "translation_queue"
+        INFERENCE_QUEUE: "inference_queue"
+        RABBITMQ_HOST: rabbitmq
+        RABBITMQ_PORT: 5672
+        #TODO change
+        RABBITMQ_USER: "admin"
+        RABBITMQ_PWD: "rabbitmq"
+      depends_on:
+        rabbitmq:
+          condition: service_healthy
+      deploy:
+        resources:
+          limits:
+            cpus: "5"
+            memory: 16GB
+
+    inference:
+      build:
+        dockerfile: ./inference/Dockerfile
+        context: ../app/services/
+        target: builder
+      environment:
+        PYTHONUNBUFFERED: 1
+        INFERENCE_BATCH_SIZE: 8 # TODO adjust with respect to the host
+        WRITE_API_URL: "database_write_api:9095"
+        READ_API_URL: "database_read_api:9093"
+        INFERENCE_QUEUE: "inference_queue"
+        RABBITMQ_HOST: rabbitmq
+        RABBITMQ_PORT: 5672
+        #TODO change
+        RABBITMQ_USER: "admin"
+        RABBITMQ_PWD: "rabbitmq"
+      depends_on:
+        rabbitmq:
+          condition: service_healthy
+      deploy:
+        resources:
+          limits:
+            cpus: "2"
+            memory: 10GB
+
+    report_api:
+      build:
+        dockerfile: ./reports/Dockerfile
+        context: ../app/services/
+        target: builder
+      environment:
+        FLASK_PORT: 9094
+        FLASK_DEBUG: 1
+      ports:
+        - "9094:9094"
+        - "5685:5685"
+      depends_on:
+        database_read_api:
+          condition: service_started
+
+    database_write_api:
+       build:
+         dockerfile: ./database_write_api/Dockerfile
+         context: ../app/services/
+         target: builder
+       stop_signal: SIGINT
+       environment:
+         FLASK_PORT: 9095
+         FLASK_DEBUG: 1
+         DATABASE_ENDPOINT: mongodb://${MONGODB_USERNAME}:${MONGODB_PASSWORD}@mongodb_data:27017/?retryWrites=true&w=majority
+         DATABASE_NAME: LOG89xx-21
+       ports:
+         - "9095:9095"
+         - "5691:5691"
+       depends_on:
+          mongo_data:
+            condition: service_started
+
+    database_read_api:
+       build:
+         dockerfile: ./database_read_api/Dockerfile
+         context: ../app/services/
+         target: builder
+       stop_signal: SIGINT
+       environment:
+         FLASK_PORT: 9093
+         FLASK_DEBUG: 1
+         DATABASE_ENDPOINT: mongodb://${MONGODB_USERNAME}:${MONGODB_PASSWORD}@mongodb_data:27017/?retryWrites=true&w=majority
+         DATABASE_NAME: LOG89xx-21
+       ports:
+         - "9093:9093"
+         - "5680:5680"
+       depends_on:
+          mongo_data:
+            condition: service_started
+
+    mongo_data:
+        image: mongo
+        container_name: mongodb_data
+        environment:
+          MONGO_INITDB_DATABASE: LOG89xx-21
+          MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USERNAME}
+          MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD}
+        ports:
+          - 27018:27017
+        command: mongod --quiet --logpath /dev/null
+        volumes:
+          - mongodb_data:/data/mongodb
+          - ../app/services/database/mongo-data-init.js:/docker-entrypoint-initdb.d/mongo-data-init.js:ro
+
+    raw-storage:
+      build: 
+        context: ../app/services
+        dockerfile: ./blob_storage/Dockerfile
+        target: builder
+      environment:
+        MINIO_PORT: 9000
+        MINIO_SERVER_URL: minio:9000
+        MINIO_ACCESS_KEY_ID : ${MINIO_ROOT_USER}
+        MINIO_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+        MINIO_BUCKET_NAME: "file-storage"
+      depends_on:
+        - minio
+
+    minio:
+      image: minio/minio
+      environment:
+        MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+        MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      ports:
+        - '9000:9000'
+        - '9001:9001'
+      volumes:
+        - 'minio_data:/data'
+      command: server --console-address ":9001" /data
+
+volumes:
+  mongodb_auth:
+  mongodb_data:
+  minio_data:
