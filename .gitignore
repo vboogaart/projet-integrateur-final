@@ -12,12 +12,10 @@ model/public/wandb
 model/public/db
 model/public/test_cases
 model/public/test-results
-model/*/weights
+model/*/data/**
 
 lid.176.bin
-
 thyroid-colon-lung.csv
-
 translate.zip
 benchmark_results.txt
 benchmark_translations.zip
