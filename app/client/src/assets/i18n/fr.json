@@ -1,6 +1,8 @@
 {
     "dashboard": {
-        "title": "Tableau de bord"
+        "title": "Tableau de bord",
+        "listView": "Vue en liste",
+        "gridView": "Vue en grille"
     },
     "auth": {
         "login": "Se connecter",
@@ -12,20 +14,18 @@
         "logout": "Se déconnecter"
     },
     "file": {
+        "add": "Ajouter un fichier",
+        "search": "Rechercher un fichier...",
+        "number": "Fichier #",
+        "sizeUnit": "Mo",
+        "author": "Auteur.e",
+        "name": "Nom",
+        "uploadDate": "Date d'envoi",
+        "size": "Taille",
+        "status": "Statut",
         "uploadSucceeded": "Le fichier a été téléversé avec succès",
         "uploadFailed": "Une erreur est survenue lors du téléversement du fichier"
     },
-    "addFile": "Ajouter un fichier",
-    "listView": "Vue en liste",
-    "gridView": "Vue en grille",
-    "searchFile": "Rechercher un fichier...",
-    "fileNumber": "Fichier #",
-    "fileSizeUnit": "Mo",
-    "author": "Auteur.e",
-    "fileName": "Nom",
-    "uploadDate": "Date d'envoi",
-    "fileSize": "Taille",
-    "status": "Statut",
     "fileProcessStatus": {
         "inProcessing": "En prétraitement...",
         "waitingForPreprocessing": "En attente du prétraitement...",

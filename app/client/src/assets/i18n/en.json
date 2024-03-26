@@ -1,6 +1,8 @@
 {
     "dashboard": {
-        "title": "Dashboard"
+        "title": "Dashboard",
+        "listView": "List View",
+        "gridView": "Grid View"
     },
     "auth": {
         "login": "Login",
@@ -12,20 +14,18 @@
         "logout": "Logout"
     },
     "file": {
+        "add": "Add File",
+        "search": "Search a file...",
+        "number": "File #",
+        "sizeUnit": "MB",
+        "author": "Author",
+        "name": "Name",
+        "uploadDate": "Upload Date",
+        "size": "Size",
+        "status": "Status",
         "uploadSucceeded": "FileData uploaded successfully",
         "uploadFailed": "An error occurred while uploading the file"
     },
-    "addFile": "Add File",
-    "listView": "List View",
-    "gridView": "Grid View",
-    "searchFile": "Search a file...",
-    "fileNumber": "File #",
-    "fileSizeUnit": "MB",
-    "author": "Author",
-    "fileName": "Name",
-    "uploadDate": "Upload Date",
-    "fileSize": "Size",
-    "status": "Status",
     "fileProcessStatus": {
         "inProcessing": "In processing...",
         "waitingForPreprocessing": "Waiting for preprocessing...",
