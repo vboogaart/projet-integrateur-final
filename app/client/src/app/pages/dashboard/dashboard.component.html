@@ -6,19 +6,14 @@
     <div>
       <h1>{{ 'dashboard.title' | translate }}</h1>
       <h2>
-        {{ viewModelText }}
+        {{ authService.role === 1 ? ('agent.health' | translate) : ('agent.brainInnov' | translate) }}
       </h2>
     </div>
     <div id="main-title-wrapper">
-      <!-- <div class="language-toggle">
-        <span class="language-label" [class.active-translate]="!isFrenchLanguage()">EN</span>
-        <mat-slide-toggle (change)="toggleLanguage()" [checked]="isFrenchLanguage()"></mat-slide-toggle>
-        <span class="language-label" [class.active-translate]="isFrenchLanguage()">FR</span>
-      </div> -->
       <app-language-selector></app-language-selector>
       <button mat-raised-button color="primary" id="logoutButton" (click)="logout()">
         <mat-icon>exit_to_app</mat-icon>
-        {{ 'logout' | translate }}
+        {{ 'auth.logout' | translate }}
       </button>
     </div>
   </header>
@@ -110,7 +105,7 @@
               <button 
                 mat-icon-button
                 *ngIf="isDownloadMenuAvailable(file)"
-                matTooltip="Ajouter des commentaires au rapport"
+                matTooltip="{{ 'comments.tooltip' | translate }}"
                 (click)="openCommentDialog(file)">
                 <mat-icon>add_comment</mat-icon>
               </button>
@@ -243,7 +238,7 @@
             <button 
               mat-icon-button
               *ngIf="isCommentAvailable(file)"
-              matTooltip="Ajouter des commentaires au rapport"
+              matTooltip="{{ 'comments.tooltip' | translate }}"
               (click)="openCommentDialog(file)">
               <mat-icon>add_comment</mat-icon>
             </button>
