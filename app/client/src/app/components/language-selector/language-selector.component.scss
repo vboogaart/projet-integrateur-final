@@ -1,14 +1,7 @@
-.language-toggle, .viewmodel-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  
-    .language-label, .viewmodel-label {
-      font-weight: bold;
-      margin: 0 8px;
-    }
-}
-
-.active-translate {
-    animation: languageFireEffect 5s infinite;
+.selector {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
 }

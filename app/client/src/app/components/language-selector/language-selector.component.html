@@ -1,8 +1,15 @@
-<div class="language-toggle">
-    <div>
-        Select Language:
-        <select (change)="selectLanguage($event)">
-            <option *ngFor="let lang of supportedLanguages">{{lang}}</option>
-        </select>
+<button mat-button [matMenuTriggerFor]="menu">
+    <div class="selector">
+        <mat-icon>language</mat-icon>
+        <div>{{ translateService.currentLang === 'en' ? 'English' : 'Français' }}</div>
     </div>
-</div>
+</button>
+<mat-menu #menu="matMenu">
+    <button 
+        mat-menu-item
+        *ngFor="let lang of supportedLanguages"
+        (click)="selectLanguage(lang)"
+        >
+        {{ lang }}
+    </button>
+</mat-menu>

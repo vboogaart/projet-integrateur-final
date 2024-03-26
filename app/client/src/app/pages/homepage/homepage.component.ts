@@ -54,14 +54,6 @@ export class HomepageComponent implements OnInit {
     private translateService: TranslateService,
   ) {}
 
-  isFrenchLanguage(): boolean {
-    return this.languageService.getLanguage() === Language.FR;
-  }
-
-  toggleLanguage(): void {
-    this.languageService.setLanguage(this.languageService.getLanguage() === Language.FR ? Language.EN : Language.FR);
-  }
-
   ngOnInit(): void {
     this.username.setValue(HomepageComponent.getCredentialsRichPresence());
   }

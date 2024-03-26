@@ -11,7 +11,7 @@ import { StorageKeys } from '@app/classes/storage-keys';
 export class LanguageSelectorComponent implements OnInit {
   supportedLanguages = ['English', 'Français'];
   
-  constructor(private translateService: TranslateService) {
+  constructor(public translateService: TranslateService) {
     this.translateService.addLangs(this.supportedLanguages);
     this.translateService.setDefaultLang('en');
 
@@ -19,17 +19,11 @@ export class LanguageSelectorComponent implements OnInit {
     this.translateService.use(browserLang);
   }
 
-  selectLanguage(event: Event): void {
-    let language = (event.target as HTMLSelectElement).value;
+  selectLanguage(language: string): void {
     language = language === 'English' ? 'en' : 'fr';
     this.translateService.use(language);   
     StorageManagerService.setItem(StorageKeys.LANGUAGE, language.toUpperCase());
   }
 
-  ngOnInit(): void {
-    this.supportedLanguages = [
-      this.translateService.currentLang === 'en' ? 'English' : 'Français',
-      this.translateService.currentLang === 'en' ? 'Français' : 'English'
-    ]
-  }
+  ngOnInit(): void {}
 }
