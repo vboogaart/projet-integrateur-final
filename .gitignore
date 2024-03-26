@@ -5,6 +5,7 @@ app/data/*
 app/.env
 *.pt
 app/services/inference/model
+app/services/translation/model
 *.pyc
 
 model/bert
@@ -13,3 +14,5 @@ model/public/db
 model/public/test_cases
 model/public/test-results
 model/*/data/**
+model/*/config.json
+model/*/*.bin
