@@ -8,11 +8,14 @@ app/services/inference/model
 app/services/translation/model
 *.pyc
 
-model/bert
-model/public/wandb
-model/public/db
-model/public/test_cases
-model/public/test-results
-model/*/data/**
-model/*/config.json
-model/*/*.bin
+models/bert
+models/public/wandb
+models/public/db
+models/public/test_cases
+models/public/test-results
+models/*/data/**
+models/*/config.json
+models/*/*.bin
+
+models/data/datasets/**
+models/data/weights/*
