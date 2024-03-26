@@ -2,7 +2,19 @@
     "dashboard": {
         "title": "Tableau de bord"
     },
-    "logout": "Se déconnecter",
+    "auth": {
+        "login": "Se connecter",
+        "username": "Nom d'utilisateur",
+        "password": "Mot de passe",
+        "invalidUsername": "Nom d'utilisateur invalide",
+        "invalidPassword": "Mot de passe invalide",
+        "hidePassword": "Cacher le mot de passe",
+        "logout": "Se déconnecter"
+    },
+    "file": {
+        "uploadSucceeded": "Le fichier a été téléversé avec succès",
+        "uploadFailed": "Une erreur est survenue lors du téléversement du fichier"
+    },
     "addFile": "Ajouter un fichier",
     "listView": "Vue en liste",
     "gridView": "Vue en grille",
@@ -32,10 +44,15 @@
         "finalReport": "Télécharger le rapport final",
         "pretrainingData": "Télécharger les données de prétraitement"
     },
+    "agent": {
+        "brainInnov": "Agent de BrainInnov inc.",
+        "health": "Agent de la Santé"
+    },
     "brainInnovAgent": "Agent de BrainInnov inc.",
     "healthAgent": "Agent de la santé",
     "comments": {
         "title": "Ajouter des commentaires",
+        "tooltip": "Ajouter des commentaires au rapport",
         "modelPrediction": "Le modèle a prédit que le patient a un ",
         "lungCancer": "cancer du poumon",
         "withProbability": "avec une probabilité de",
@@ -45,7 +62,9 @@
         "addCommentsOnReport": "Ajouter un ou plusieurs commentaires concernant le rapport de prédictions final du document",
         "confirm": "Ajouter",
         "cancel": "Annuler",
-        "placeholder": "1. Commentaire 1\n2. Commentaire 2\n ..."
+        "placeholder": "1. Commentaire 1\n2. Commentaire 2\n ...",
+        "success": "Les commentaires ont été ajoutés avec succès",
+        "error": "Une erreur est survenue lors de l'ajout des commentaires"
     },
     "lungCancer": "Cancer du poumon",
     "other": "Autre"

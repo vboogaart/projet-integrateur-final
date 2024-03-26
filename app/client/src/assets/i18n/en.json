@@ -2,7 +2,19 @@
     "dashboard": {
         "title": "Dashboard"
     },
-    "logout": "Logout",
+    "auth": {
+        "login": "Login",
+        "username": "Username",
+        "password": "Password",
+        "invalidUsername": "Invalid username",
+        "invalidPassword": "Invalid password",
+        "hidePassword": "Hide password",
+        "logout": "Logout"
+    },
+    "file": {
+        "uploadSucceeded": "FileData uploaded successfully",
+        "uploadFailed": "An error occurred while uploading the file"
+    },
     "addFile": "Add File",
     "listView": "List View",
     "gridView": "Grid View",
@@ -32,10 +44,13 @@
         "finalReport": "Download final report",
         "pretrainingData": "Download pretraining data"
     },
-    "brainInnovAgent": "BrainInnov inc. Agent",
-    "healthAgent": "Health Agent",
+    "agent": {
+        "brainInnov": "BrainInnov inc. Agent",
+        "health": "Health Agent"
+    },
     "comments": {
         "title": "Add comments",
+        "tooltip": "Add comments to the final report",
         "modelPrediction": "The model predicts that the patient has a ",
         "lungCancer": "lung cancer ",
         "withProbability": "with a probability of ",
@@ -45,7 +60,9 @@
         "addCommentsOnReport": "Add one or more comments regarding the final report of the document ",
         "confirm": "Add",
         "cancel": "Cancel",
-        "placeholder": "1. Comment 1\n2. Comment 2\n ..."
+        "placeholder": "1. Comment 1\n2. Comment 2\n ...",
+        "success": "Comments added successfully",
+        "error": "An error occurred while adding comments"
     },
     "lungCancer": "Lung cancer",
     "other": "Other"

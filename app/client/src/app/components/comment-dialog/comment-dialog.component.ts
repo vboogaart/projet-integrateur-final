@@ -24,15 +24,15 @@ export class CommentDialogComponent implements OnInit {
 
   constructor(
     public reportService: ReportService,
-    private trabslateService: TranslateService,
+    private translateService: TranslateService,
     public dialogRef: MatDialogRef<CommentDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: DialogData
   ) { }
 
   ngOnInit(): void {
     this.getPredictions();
-    this.commentsPlaceholder = this.trabslateService.instant('comments.placeholder');
-    this.predictionLabels = [this.trabslateService.instant('lungCancer'), this.trabslateService.instant('other')];
+    this.commentsPlaceholder = this.translateService.instant('comments.placeholder');
+    this.predictionLabels = [this.translateService.instant('lungCancer'), this.translateService.instant('other')];
   }
 
   addComments() {
