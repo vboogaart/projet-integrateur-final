@@ -12,6 +12,7 @@ import { LanguageService } from '@app/services/language/language.service';
 import { ReportService } from '@app/services/report/report.service';
 import { StorageManagerService } from '@app/services/storage-manager/storage-manager.service';
 import { StorageService } from '@app/services/storage/storage.service';
+import { TranslateService } from '@ngx-translate/core';
 import { Subscription, take } from 'rxjs';
 
 @Component({
@@ -50,15 +51,8 @@ export class HomepageComponent implements OnInit {
     private readonly reportService: ReportService,
     private readonly languageService: LanguageService,
     private readonly router: AppRoutingModule,
+    private translateService: TranslateService,
   ) {}
-
-  isFrenchLanguage(): boolean {
-    return this.languageService.getLanguage() === Language.FR;
-  }
-
-  toggleLanguage(): void {
-    this.languageService.setLanguage(this.languageService.getLanguage() === Language.FR ? Language.EN : Language.FR);
-  }
 
   ngOnInit(): void {
     this.username.setValue(HomepageComponent.getCredentialsRichPresence());
@@ -77,12 +71,12 @@ export class HomepageComponent implements OnInit {
 
   getUsernameErrorMessage() {
     if (!this.username.hasError('required') && !this.username.hasError('username')) return;
-    return this.isFrenchLanguage() ? 'Courriel invalide' : 'Invalid username';
+    return this.translateService.instant('auth.invalidUsername');
   }
 
   getPasswordErrorMessage() {
     if (!this.password.hasError('required')) return;
-    return this.isFrenchLanguage() ? 'Mot de passe invalide' : 'Invalid password';
+    return this.translateService.instant('auth.invalidPassword');
   }
 
   logout() {
