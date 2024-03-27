@@ -110,7 +110,6 @@ export class DashboardComponent implements OnInit {
   }
 
   toggleLanguage(): void { // TODO refactor this, duplicata, in a component, but for now it's OK
-    // this.languageService.setLanguage(this.languageService.getLanguage() === Language.FR ? Language.EN : Language.FR);
     this.originalViewModelText = this.getViewModel();
     clearInterval(this.typeWriterInterval);
     this.animateRoleText();
