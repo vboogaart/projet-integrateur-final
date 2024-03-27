@@ -1,6 +1,9 @@
+import subprocess
+import importlib.util
 import gdown
 import os
 import time
+import sys
 
 
 __author__:   str = "Équipe de développement BrainInnov inc."
@@ -11,10 +14,11 @@ class Filename:
     """
     Interface regarding constants of filenames (weights & datasets).
     """
-
     PUBLIC_DATASET: str = 'thyroid-colon-lung.csv'
     TRANSLATE: str = 'translate.zip'
     LANGUAGE_IDENTIFIER: str = 'lid.176.bin'
+    BIOBERT_INITIAL: str = 'biobert-base-cased-v1.2.zip'
+    BIOBERT_LATEST: str = 'biobert-pub-v2-syn-chunk-2024-03-17-17-12-29.zip'
 
 
 class ScreenWiper:
@@ -114,13 +118,16 @@ class DriveDownloaderConstants:
     """
     Constants for class <DriveDownloader>.
     """
+    MODULES: list[str] = ['gdown']
     DRIVE_LINK_PREFIX: str = 'https://drive.google.com/uc?id='
     DATASETS: dict[str, str] = {
-        Filename.PUBLIC_DATASET: '1PavvKaZst12An7FiwscPgks6PFhUpjvq'
+        Filename.PUBLIC_DATASET: '1IRyr5S2x9Ie92hAiwuiLmukZHheARAbV',
     }
     WEIGHTS: dict[str, str] = {
-        Filename.TRANSLATE: '1Q8scc0tC1QbzxWkDRy9hfMn5eX5S76gf',
-        Filename.LANGUAGE_IDENTIFIER: '1Xwc8NpgOoDoSt7KQor9OuiznqYRpeZd-'
+        Filename.TRANSLATE: '1r1viPJ-1Ucb8CgPLtuLTCuJCOl4kC3oF',
+        Filename.LANGUAGE_IDENTIFIER: '1z95x_filSfHVvTMi7vv6jF76AETQFvb7',
+        Filename.BIOBERT_INITIAL: '1FtIrXaysiRu4jH6doqqk8z093GFrazE0',
+        Filename.BIOBERT_LATEST: '12nYb6tyWRsDPOfEUl_QTrZYprO6oM2TM',
     }
     UPSERT_FOLDER_PARENT_DIRECTORY: str = '../data/'
     DATASETS_FOLDER_NAME: str = 'datasets'
@@ -133,12 +140,39 @@ class DriveDownloader:
     Singleton utilitary class to download files from Google Drive.
     """
     _instance = None
+    _librairies_checked: bool = False
 
     def __new__(cls, *args, **kwargs):
         if cls._instance is None:
             cls._instance = super(DriveDownloader,
                                   cls).__new__(cls)
         return cls._instance
+
+    @staticmethod
+    def _ensure_module_installed(module: str) -> None:
+        """
+        Ensures a module is installed.
+
+        Args:
+            module (str): The module to be installed.
+        """
+        TextStyle.print("Verifying required modules...",
+                        Severity.HEADER,
+                        True)
+        if not importlib.util.find_spec(module):
+            TextStyle.print(f"Installing '{module}'...",
+                            Severity.INFO,
+                            True)
+            subprocess.check_call([sys.executable,
+                                   "-m",
+                                   "pip",
+                                   "install",
+                                   module])
+        TextStyle.print("All modules were verified successfully.",
+                        Severity.INFO,
+                        True)
+        time.sleep(DriveDownloaderConstants.MENU_REFRESH_DELAY)
+        ScreenWiper.do_wipe()
 
     @staticmethod
     def _download(output: str, id: str, quiet: bool = False) -> None:
@@ -278,7 +312,7 @@ class DriveDownloader:
         """
         Exits the application smoothly.
         """
-        TextStyle.print("Quitting...",
+        TextStyle.print("Exiting...",
                         Severity.WARNING,
                         True)
         time.sleep(DriveDownloaderConstants.MENU_REFRESH_DELAY)
@@ -393,6 +427,11 @@ class DriveDownloader:
         """
         Requests the download of specific files from Google Drive with user interaction.
         """
+        if not DriveDownloader._librairies_checked:
+            for module in DriveDownloaderConstants.MODULES:
+                DriveDownloader._ensure_module_installed(module)
+            DriveDownloader._librairies_checked = True
+
         DriveDownloader._print_menu()
 
         choice: str = DriveDownloader._ask_user_input(

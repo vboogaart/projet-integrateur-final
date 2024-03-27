@@ -9,6 +9,9 @@ app/services/translation/model
 *.pyc
 
 models/bert
+models/cancer-classifier/test-results/**
+models/data/datasets/**
+models/data/weights/*
 models/public/wandb
 models/public/db
 models/public/test_cases
@@ -16,6 +19,3 @@ models/public/test-results
 models/*/data/**
 models/*/config.json
 models/*/*.bin
-
-models/data/datasets/**
-models/data/weights/*
