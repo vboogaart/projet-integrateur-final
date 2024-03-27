@@ -5,6 +5,7 @@ from save_treated_data import save_data_wrapper
 from save_metadata import save_metadata
 from save_translation import save_translation_wrapper
 from add_comments import insert_comments
+from delete_file_metadata import delete_file_metadata_wrapper
 from logger import setup_logger
 
 app = Flask(__name__)
@@ -110,11 +111,36 @@ def save_file_metadata() -> None:
     if status > 300: abort(status, description={"error": "operation failed", "message": result})
     return jsonify({"message": result})
 
+"""
+Flask route to add comments to a report.
+Configuration:
+    route: /add_comments
+    supported HTTP methods: POST
+Returns:
+    HTTP: A HTTP Response with the HTTP code and a descriptive message
+"""
 @app.route("/add_comments", methods=["POST"])
 def add_comments() -> None:
     body = request.json
     logger.info('Processing request to add comments to report')
     [status, result] = insert_comments(body)
+
+    if status > 300: abort(status, description={"error": "operation failed", "message": result})
+    return jsonify({"message": result})
+
+"""
+Flask route to delete file metadata.
+Configuration:
+    route: /delete_file_metadata
+    supported HTTP methods: DELETE
+Returns:
+    HTTP: A HTTP Response with the HTTP code and a descriptive message
+"""
+@app.route("/delete_file_metadata", methods=["DELETE"])
+def delete_file_metadata() -> None:
+    body = request.json
+    logger.info('Processing request to delete file')
+    [status, result] = delete_file_metadata_wrapper(body)
 
     if status > 300: abort(status, description={"error": "operation failed", "message": result})
     return jsonify({"message": result})

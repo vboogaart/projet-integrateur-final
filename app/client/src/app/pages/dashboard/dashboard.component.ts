@@ -44,7 +44,7 @@ export class DashboardComponent implements OnInit {
   viewModelText: string = '';
   originalViewModelText: string = this.getViewModel();
   isGridView: boolean = false;
-  displayedColumns: string[] = ['id', 'author', 'name', 'uploadedDate', 'size', 'status', 'comment', 'download'];
+  displayedColumns: string[] = ['id', 'author', 'name', 'uploadedDate', 'size', 'status', 'comment', 'download', 'delete'];
   FILES: FileData[] = [];
 
   private typeWriterInterval: any;
@@ -380,6 +380,18 @@ export class DashboardComponent implements OnInit {
           this.snackbarService.error(this.translateService.instant('comments.error'), 'Ok', 2500);
         },
       });
+    });
+  }
+
+  deleteFile(file: FileData) {
+    this.storageService.deleteFile(file.id).subscribe({
+      next: () => {
+        this.snackbarService.success(this.translateService.instant('file.deleteSucceeded'), 'Ok', 2500);
+        this.refreshData();
+      },
+      error: (e) => {
+        this.snackbarService.error(this.translateService.instant('file.deleteFailed'), 'Ok', 2500);
+      },
     });
   }
 

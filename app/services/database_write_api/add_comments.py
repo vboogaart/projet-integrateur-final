@@ -35,7 +35,6 @@ Returns:
     list: A response list containing status code and result message.
 """
 def process_request(request_data : dict, db:Database) -> list:
-    LOGGER.info('REQUEST DATA: ' + str(request_data))
     if not validate_request(request_data): return [400, "Add comments request is not well formatted"]
     execute_request(request_data, db)
     return [201, "Comments have been added"]
