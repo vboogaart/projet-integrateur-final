@@ -37,6 +37,9 @@ class TestConstant:
 
 
 class TestLanguageIdentifier(unittest.TestCase):
+    """
+    Tests the language identifier model to identify its bias (now known as towards the French language).
+    """
     LANGUAGE_IDENTIFIER: LanguageIdentifier = LanguageIdentifier()
 
     @staticmethod
@@ -140,9 +143,9 @@ class TestLanguageIdentifier(unittest.TestCase):
         self.assertEqual(TestLanguageIdentifier.LANGUAGE_IDENTIFIER.apply_single_language_identification(TestLanguageIdentifier._do_equilibrium(4302, 5698)),
                          LanguageTag.FRENCH)
 
-    def _test_ensure_perfect_randomness_integrity(self, n_retries: int = 1000) -> None:
+    def _test_ensure_perfect_randomness_integrity(self, n_retries: int = 10000) -> None:
         """
-        Runs all the previous tests 'n_retries' times to ensure randomness integrity.
+        Runs all the previous tests 'n_retries' times to ensure randomness integrity (convergence).
 
         Args:
             n_retries (int): Number of retries.
@@ -158,6 +161,43 @@ class TestLanguageIdentifier(unittest.TestCase):
             self.test_47_percent_french()
             self.test_44_percent_french()
             self.test_lowest_percent_french()
+
+
+class TestTranslate(unittest.TestCase):
+    """
+    Tests the translation model to validate maximum number of entry tokens.
+    """
+    FR_TO_EN_TRANSLATOR: FrToEnTranslator = FrToEnTranslator()
+
+    def test_maximum_sole_token(self) -> None:
+        """
+        Tests the maximum number of tokens possible to inject for a collection of sole French token.
+        This confirms us that:
+        - Lower bound is: 319 chars.
+        - Upper bound is: 375 chars.
+        Therefore, choosing an inner batch boundary of 300 chars is a good choice.
+        """
+        sample_french_sentences: list[str] = [
+            'Bonjour, comment ça va ? ',
+            'Pardonnez-moi, mon cher ami. ',
+        ]
+        sample_english_translations: list[str] = [
+            'hello, how are you?',
+            'forgive me, my dear friend.',
+        ]
+        max_multiplier: list[int] = [
+            15,
+            11,
+        ]
+        expected_counts: list[int] = [
+            14,
+            11,
+        ]
+
+        for i, sample_french_sentence in enumerate(sample_french_sentences):
+            self.assertEqual(TestTranslate.FR_TO_EN_TRANSLATOR.do_single_translate(sample_french_sentence * max_multiplier[i],
+                                                                                   bypass_security=True).lower().count(sample_english_translations[i]),
+                             expected_counts[i])
 
 
 if __name__ == "__main__":
