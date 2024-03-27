@@ -15,6 +15,7 @@
     },
     "file": {
         "add": "Add File",
+        "deleteTitle": "Delete File",
         "search": "Search a file...",
         "number": "File #",
         "sizeUnit": "MB",
@@ -25,6 +26,9 @@
         "status": "Status",
         "uploadSucceeded": "FileData uploaded successfully",
         "uploadFailed": "An error occurred while uploading the file",
+        "confirmDelete": "Are you sure you want to delete the file ",
+        "delete": "Delete",
+        "cancel": "Cancel",
         "deleteSucceeded": "FileData deleted successfully",
         "deleteFailed": "An error occurred while deleting the file"
     },
@@ -69,5 +73,6 @@
     },
     "lungCancer": "Lung cancer",
     "other": "Other",
-    "delete": "Delete"
+    "delete": "Delete",
+    "refresh": "Refresh"
 }
