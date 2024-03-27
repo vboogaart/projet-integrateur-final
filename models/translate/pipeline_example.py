@@ -14,12 +14,13 @@ if __name__ == "__main__":
     # English Text
     english_text: str = "Hello, how are you?"
     is_french: bool = \
-        language_identifier.apply_single_language_identification(english_text) == LanguageTag.FRENCH
+        language_identifier.apply_single_language_identification(
+            english_text) == LanguageTag.FRENCH
 
     print('Is this French?', is_french)
 
     if (is_french):
-        print(f"Translated Text: 
+        print(f"Translated Text: \
               {frToEnTranslator.do_single_translate(english_text)}")
 
     # French Text
@@ -28,9 +29,9 @@ if __name__ == "__main__":
     is_french: bool = language_identifier.apply_single_language_identification(
         french_text) == LanguageTag.FRENCH
 
-    print('Is this French?', 
+    print('Is this French?',
           is_french)
 
     if (is_french):
-        print(f"Translated Text: 
+        print(f"Translated Text: \
               {frToEnTranslator.do_single_translate(english_text)}")

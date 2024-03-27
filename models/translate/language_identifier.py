@@ -33,10 +33,8 @@ class LanguageIdentifier:
     MODEL_NAME: str = 'lid.176.bin'
     DIR_HIERARCHY: str = os.path.join(os.getcwd(),
                                       "models",
-                                      "assets",
                                       "data",
-                                      "safetensors",
-                                      "language_id")
+                                      "weights")
 
     def __init__(self) -> None:
         """
