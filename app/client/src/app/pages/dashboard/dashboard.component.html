@@ -39,7 +39,7 @@
 
       <div>
         <button mat-icon-button (click)="refreshData()">
-          <mat-icon>refresh</mat-icon>
+          <mat-icon matTooltip="{{ 'refresh' | translate }}">refresh</mat-icon>
         </button>
       </div>
 
@@ -92,7 +92,7 @@
 
             <div class="menu">
               <button mat-icon-button [matMenuTriggerFor]="menu" *ngIf="isDownloadMenuAvailable(file)">
-                <mat-icon>download</mat-icon>
+                <mat-icon class="download-icon" matTooltip="{{ 'download.title' | translate }}">download</mat-icon>
               </button>
               <mat-menu #menu="matMenu">
                 <button class="options-menu-dropdown" mat-menu-item *ngFor="let downloadOption of getUserDownloadOptions(file)" (click)="download(downloadOption, file)">
@@ -104,10 +104,19 @@
             <div>
               <button 
                 mat-icon-button
-                *ngIf="isDownloadMenuAvailable(file)"
+                *ngIf="isCommentAvailable(file)"
                 matTooltip="{{ 'comments.tooltip' | translate }}"
                 (click)="openCommentDialog(file)">
-                <mat-icon>add_comment</mat-icon>
+                <mat-icon class="add-comment-icon">add_comment</mat-icon>
+              </button>
+            </div>
+            <div>
+              <button 
+                mat-icon-button
+                *ngIf="isCommentAvailable(file)"
+                matTooltip="{{ 'delete' | translate }}"
+                (click)="deleteFile(file)">
+                <mat-icon class="delete-icon">delete</mat-icon>
               </button>
             </div>
           </div>
@@ -220,8 +229,13 @@
         <ng-container matColumnDef="download">
           <th mat-header-cell *matHeaderCellDef></th>
           <td mat-cell *matCellDef="let file" class="reset-offsets download-column">
-            <button mat-icon-button [matMenuTriggerFor]="menu" *ngIf="isDownloadMenuAvailable(file)">
-              <mat-icon>download</mat-icon>
+            <button
+              mat-icon-button
+              [matMenuTriggerFor]="menu"
+              *ngIf="isDownloadMenuAvailable(file)"
+              matTooltip="{{ 'download.title' | translate }}"
+              >
+              <mat-icon class="download-icon">download</mat-icon>
             </button>
             <mat-menu #menu="matMenu">
               <button class="options-menu-dropdown" mat-menu-item *ngFor="let downloadOption of getUserDownloadOptions(file)" (click)="download(downloadOption, file)">
@@ -240,7 +254,20 @@
               *ngIf="isCommentAvailable(file)"
               matTooltip="{{ 'comments.tooltip' | translate }}"
               (click)="openCommentDialog(file)">
-              <mat-icon>add_comment</mat-icon>
+              <mat-icon class="add-comment-icon">add_comment</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="delete">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let file" class="reset-offsets download-column">
+            <button 
+              mat-icon-button
+              *ngIf="isCommentAvailable(file)"
+              matTooltip="{{ 'delete' | translate }}"
+              (click)="deleteFile(file)">
+              <mat-icon class="delete-icon">delete</mat-icon>
             </button>
           </td>
         </ng-container>

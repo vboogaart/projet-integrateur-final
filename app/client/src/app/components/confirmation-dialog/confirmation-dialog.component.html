@@ -1,0 +1,16 @@
+<h2 mat-dialog-title>{{ 'file.deleteTitle' | translate }}</h2>
+<mat-dialog-content>
+  {{ 'file.confirmDelete' | translate }} <strong>{{ data.filename }}</strong> ?
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>{{ 'file.cancel' | translate }}</button>
+  <button 
+    mat-button
+    mat-dialog-close
+    cdkFocusInitial
+    color="warn"
+    (click)="deleteFile()"
+    >
+    {{ 'file.delete' | translate }}
+    </button>
+</mat-dialog-actions>
