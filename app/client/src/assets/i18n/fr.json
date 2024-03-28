@@ -1,0 +1,71 @@
+{
+    "dashboard": {
+        "title": "Tableau de bord",
+        "listView": "Vue en liste",
+        "gridView": "Vue en grille"
+    },
+    "auth": {
+        "login": "Se connecter",
+        "username": "Nom d'utilisateur",
+        "password": "Mot de passe",
+        "invalidUsername": "Nom d'utilisateur invalide",
+        "invalidPassword": "Mot de passe invalide",
+        "hidePassword": "Cacher le mot de passe",
+        "logout": "Se déconnecter"
+    },
+    "file": {
+        "add": "Ajouter un fichier",
+        "search": "Rechercher un fichier...",
+        "number": "Fichier #",
+        "sizeUnit": "Mo",
+        "author": "Auteur.e",
+        "name": "Nom",
+        "uploadDate": "Date d'envoi",
+        "size": "Taille",
+        "status": "Statut",
+        "uploadSucceeded": "Le fichier a été téléversé avec succès",
+        "uploadFailed": "Une erreur est survenue lors du téléversement du fichier"
+    },
+    "fileProcessStatus": {
+        "inProcessing": "En prétraitement...",
+        "waitingForPreprocessing": "En attente du prétraitement...",
+        "inInference": "En inférence...",
+        "waitingForInference": "En attente d'inférence...",
+        "generatingReport": "Génération du rapport...",
+        "success": "Succès"
+    },
+    "fileErrorStatus": {
+        "unsupportedLanguage": "Erreur: Language non supporté",
+        "wrongJsonFormat": "Erreur: JSON n'a pas le bon format",
+        "wrongPreprocessFileType": "Erreur: Le fichier prétraité n'a pas le bon type",
+        "unknown": "Erreur: Inconnue"
+    },
+    "download": {
+        "finalReport": "Télécharger le rapport final",
+        "pretrainingData": "Télécharger les données de prétraitement"
+    },
+    "agent": {
+        "brainInnov": "Agent de BrainInnov inc.",
+        "health": "Agent de la Santé"
+    },
+    "brainInnovAgent": "Agent de BrainInnov inc.",
+    "healthAgent": "Agent de la santé",
+    "comments": {
+        "title": "Ajouter des commentaires",
+        "tooltip": "Ajouter des commentaires au rapport",
+        "modelPrediction": "Le modèle a prédit que le patient a un ",
+        "lungCancer": "cancer du poumon",
+        "withProbability": "avec une probabilité de",
+        "incorrectPredictionText": "Si vous pensez que la prédiction est incorrecte, veuillez sélectionner une autre prédiction et préciser le nom de la pathologie.",
+        "selectPrediction": "Sélectionner une prédiction",
+        "specifyPathologyName": "Préciser le nom de la pathologie",
+        "addCommentsOnReport": "Ajouter un ou plusieurs commentaires concernant le rapport de prédictions final du document",
+        "confirm": "Ajouter",
+        "cancel": "Annuler",
+        "placeholder": "1. Commentaire 1\n2. Commentaire 2\n ...",
+        "success": "Les commentaires ont été ajoutés avec succès",
+        "error": "Une erreur est survenue lors de l'ajout des commentaires"
+    },
+    "lungCancer": "Cancer du poumon",
+    "other": "Autre"
+}

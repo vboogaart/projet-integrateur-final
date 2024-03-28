@@ -4,20 +4,16 @@
       <img src="../assets/images/logo.png" alt="logo" />
     </div>
     <div>
-      <h1>{{ isFrenchLanguage() ? 'Tableau de bord' : 'Dashboard' }}</h1>
+      <h1>{{ 'dashboard.title' | translate }}</h1>
       <h2>
-        {{ viewModelText }}
+        {{ authService.role === 1 ? ('agent.health' | translate) : ('agent.brainInnov' | translate) }}
       </h2>
     </div>
     <div id="main-title-wrapper">
-      <div class="language-toggle">
-        <span class="language-label" [class.active-translate]="!isFrenchLanguage()">EN</span>
-        <mat-slide-toggle (change)="toggleLanguage()" [checked]="isFrenchLanguage()"></mat-slide-toggle>
-        <span class="language-label" [class.active-translate]="isFrenchLanguage()">FR</span>
-      </div>
+      <app-language-selector></app-language-selector>
       <button mat-raised-button color="primary" id="logoutButton" (click)="logout()">
         <mat-icon>exit_to_app</mat-icon>
-        {{ isFrenchLanguage() ? 'Se déconnecter' : 'Logout' }}
+        {{ 'auth.logout' | translate }}
       </button>
     </div>
   </header>
@@ -25,7 +21,7 @@
     <mat-card id="controls">
       <div>
         <button mat-raised-button (click)="fileUpload.click()" style="background: rgba(255, 0, 0, 0.1); font-weight: bold; color: black;">
-          <mat-icon>upload</mat-icon> {{ isFrenchLanguage() ? 'Ajouter un fichier' : 'Add a file' }}
+          <mat-icon>upload</mat-icon> {{ 'file.add' | translate }}
         </button>
         <input type="file" class="file-input" [accept]="SUPPORTED_FILES" (change)="uploadFile($event)" #fileUpload />
 
@@ -33,11 +29,11 @@
 
       <div class="viewmodel-toggle">
         <span class="viewmodel-label" [class.active-viewmodel]="!isGridView">
-          {{ isFrenchLanguage() ? 'Vue liste' : 'List View' }}
+          {{ 'dashboard.listView' | translate }}
         </span>
         <mat-slide-toggle (change)="toggleViewModelChange()" [checked]="isGridView"></mat-slide-toggle>
         <span class="viewmodel-label" [class.active-viewmodel]="isGridView">
-          {{ isFrenchLanguage() ? 'Vue grille' : 'Grid View' }}
+          {{ 'dashboard.gridView' | translate }}
         </span>
       </div>
 
@@ -49,7 +45,7 @@
 
       <mat-card-content>
         <mat-form-field id="search">
-          <mat-label id="search-label"><mat-icon id="search-icon">search</mat-icon>{{ isFrenchLanguage() ? 'Rechercher un fichier...' : 'Find a file...'}}</mat-label>
+          <mat-label id="search-label"><mat-icon id="search-icon">search</mat-icon>{{ 'file.search' | translate }}</mat-label>
           <input type="text" matInput [formControl]="search" [matAutocomplete]="auto">
           <button mat-icon-button matSuffix *ngIf="search.value" (click)="clearSearch()">
             <mat-icon>close</mat-icon>
@@ -58,7 +54,7 @@
             <mat-option class="search-option" *ngFor="let filteredFile of filteredFiles| async | slice:0:5; let i = index " [value]="filteredFile">
               <span>
                 <mat-icon>arrow_forward</mat-icon>
-                {{ isFrenchLanguage() ? 'Fichier #' +  i.toString() : 'File #' + i.toString() }}
+                {{ 'file.number' | translate }}{{ i.toString() }} 
               </span>
               <span>
                 <mat-icon>account_circle</mat-icon> {{ filteredFile.author }}
@@ -70,7 +66,7 @@
                 <mat-icon>calendar_today</mat-icon> {{ filteredFile.uploadedDate }}
               </span>
               <span>
-                <mat-icon>storage</mat-icon> {{ filteredFile.size }} {{ isFrenchLanguage() ? 'Mo' : 'MB' }}
+                <mat-icon>storage</mat-icon> {{ filteredFile.size }} {{ 'file.sizeUnit' | translate }}
               </span>
               <span>
                 <mat-icon>info</mat-icon> {{ printFileStatus(filteredFile.status) }}
@@ -89,7 +85,7 @@
 
             <mat-card-content class="file-id-header">
               <span>
-                {{ isFrenchLanguage() ? 'Fichier #' : 'File #' }}
+                {{ 'file.number' | translate }}
               </span>
               <span>{{ i + 1 }}</span>
             </mat-card-content>
@@ -109,7 +105,7 @@
               <button 
                 mat-icon-button
                 *ngIf="isDownloadMenuAvailable(file)"
-                matTooltip="Ajouter des commentaires au rapport"
+                matTooltip="{{ 'comments.tooltip' | translate }}"
                 (click)="openCommentDialog(file)">
                 <mat-icon>add_comment</mat-icon>
               </button>
@@ -121,7 +117,7 @@
               account_circle
             </mat-icon>
             <span class="wrapper-description">
-              {{ isFrenchLanguage() ? 'Auteur.e:' : 'Author:' }}
+              {{ 'file.author' | translate }}:
             </span>
             <span class="wrapper-content">
               {{ file.author }}
@@ -133,7 +129,7 @@
               description
             </mat-icon>
             <span class="wrapper-description">
-              {{ isFrenchLanguage() ? 'Nom:' : 'Name:' }}
+              {{ 'file.name' | translate }}:
             </span>
             <span class="wrapper-content">
               {{ file.name }}
@@ -145,7 +141,7 @@
               calendar_today
             </mat-icon>
             <span class="wrapper-description">
-              {{ isFrenchLanguage() ? 'Date d\'envoi:' : 'Uploaded Date:' }}
+              {{ 'file.uploadDate' | translate }}:
             </span>
             <span class="wrapper-content">
               {{ file.uploadedDate }}
@@ -157,11 +153,11 @@
               storage
             </mat-icon>
             <span class="wrapper-description">
-              {{ isFrenchLanguage() ? 'Taille:' : 'Size:' }}
+              {{ 'file.size' | translate }}:
             </span>
             <span class="wrapper-content">
               {{ (file.size/(1000*1000)).toFixed(8) }}
-              {{ isFrenchLanguage() ? 'Mo' : 'MB' }}
+              {{ 'file.sizeUnit' | translate }}
             </span>
           </mat-card-content>
 
@@ -179,40 +175,40 @@
       <table mat-table [dataSource]="filteredFiles" aria-describedby="tableDescription" [@tileAnimation]>
 
         <ng-container matColumnDef="id">
-          <th mat-header-cell *matHeaderCellDef> {{ isFrenchLanguage() ? '# Fichier' : 'File #' }} </th>
+          <th mat-header-cell *matHeaderCellDef> {{ 'file.number' | translate }} </th>
           <td mat-cell *matCellDef="let file; let i = index"> {{ i + 1}} </td>
         </ng-container>
 
         <ng-container matColumnDef="author">
-          <th mat-header-cell *matHeaderCellDef> <mat-icon>account_circle</mat-icon> {{ isFrenchLanguage() ? 'Auteur.e' : 'Author' }} </th>
+          <th mat-header-cell *matHeaderCellDef> <mat-icon>account_circle</mat-icon> {{ 'file.author' | translate }} </th>
           <td mat-cell *matCellDef="let file">
             {{ file.author }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="name">
-          <th mat-header-cell *matHeaderCellDef> <mat-icon>description</mat-icon> {{ isFrenchLanguage() ? 'Nom' : 'Name' }} </th>
+          <th mat-header-cell *matHeaderCellDef> <mat-icon>description</mat-icon> {{ 'file.name' | translate }} </th>
           <td mat-cell *matCellDef="let file">
             {{ file.name }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="uploadedDate">
-          <th mat-header-cell *matHeaderCellDef> <mat-icon>calendar_today</mat-icon> {{ isFrenchLanguage() ? 'Date d\'envoi' : 'Uploaded Date' }} </th>
+          <th mat-header-cell *matHeaderCellDef> <mat-icon>calendar_today</mat-icon> {{ 'file.uploadDate' | translate }} </th>
           <td mat-cell *matCellDef="let file">
            {{ file.uploadedDate }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="size">
-          <th mat-header-cell *matHeaderCellDef> <mat-icon>storage</mat-icon> {{ isFrenchLanguage() ? 'Taille' : 'Size' }} </th>
+          <th mat-header-cell *matHeaderCellDef> <mat-icon>storage</mat-icon> {{ 'file.size' | translate }} </th>
           <td mat-cell *matCellDef="let file">
-            {{ (file.size/(1000*1000)).toFixed(8) }} {{ isFrenchLanguage() ? 'Mo' : 'MB' }}
+            {{ (file.size/(1000*1000)).toFixed(8) }} {{ 'file.sizeUnit' | translate }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="status">
-          <th mat-header-cell *matHeaderCellDef> <mat-icon>info</mat-icon> {{ isFrenchLanguage() ? 'Statut' : 'Status' }} </th>
+          <th mat-header-cell *matHeaderCellDef> <mat-icon>info</mat-icon> {{ 'file.status' | translate }} </th>
           <td mat-cell *matCellDef="let file" [ngClass]="setStatusClass(file.status)">
             <span *ngIf="!isDone(file.status)">[{{ getTaskStatusId(file.status) }}/4]</span>
             <mat-icon *ngIf="isDone(file.status)" class="logo-task-completed">{{ getIconForStatus(file.status) }}</mat-icon>
@@ -242,7 +238,7 @@
             <button 
               mat-icon-button
               *ngIf="isCommentAvailable(file)"
-              matTooltip="Ajouter des commentaires au rapport"
+              matTooltip="{{ 'comments.tooltip' | translate }}"
               (click)="openCommentDialog(file)">
               <mat-icon>add_comment</mat-icon>
             </button>
