@@ -2,6 +2,9 @@ import subprocess
 import importlib.util
 import gdown
 import os
+import shutil
+import zipfile
+import platform
 import time
 import sys
 
@@ -10,11 +13,21 @@ __author__:   str = "Équipe de développement BrainInnov inc."
 __version__:  str = "2.0.0"
 
 
+class PlatformConstant:
+    """
+    Interface regarding constants of platforms.
+    """
+    DARWIN: str = 'Darwin'
+    DS_STORE: str = '.DS_Store'
+    MACOSX: str = '__MACOSX'
+
+
 class Filename:
     """
     Interface regarding constants of filenames (weights & datasets).
     """
     PUBLIC_DATASET: str = 'thyroid-colon-lung.csv'
+    SYNTH_DATASET: str = 'synthetic.json'
     TRANSLATE: str = 'translate.zip'
     LANGUAGE_IDENTIFIER: str = 'lid.176.bin'
     BIOBERT_INITIAL: str = 'biobert-base-cased-v1.2.zip'
@@ -118,10 +131,19 @@ class DriveDownloaderConstants:
     """
     Constants for class <DriveDownloader>.
     """
-    MODULES: list[str] = ['gdown']
+    MODULES: list[str] = ['gdown',
+                          'subprocess',
+                          'importlib',
+                          'os',
+                          'shutil',
+                          'zipfile',
+                          'platform',
+                          'time',
+                          'sys']
     DRIVE_LINK_PREFIX: str = 'https://drive.google.com/uc?id='
     DATASETS: dict[str, str] = {
         Filename.PUBLIC_DATASET: '1IRyr5S2x9Ie92hAiwuiLmukZHheARAbV',
+        Filename.SYNTH_DATASET: '1CDe2emwyI-HNXVkRN84ox__mMiqcty7P',
     }
     WEIGHTS: dict[str, str] = {
         Filename.TRANSLATE: '1r1viPJ-1Ucb8CgPLtuLTCuJCOl4kC3oF',
@@ -133,6 +155,8 @@ class DriveDownloaderConstants:
     DATASETS_FOLDER_NAME: str = 'datasets'
     WEIGHTS_FOLDER_NAME: str = 'weights'
     MENU_REFRESH_DELAY: float = 1.25
+    ZIP_EXTENSION: str = '.zip'
+    ZIP_FILE_OPEN_MODE: str = 'r'
 
 
 class DriveDownloader:
@@ -156,9 +180,6 @@ class DriveDownloader:
         Args:
             module (str): The module to be installed.
         """
-        TextStyle.print("Verifying required modules...",
-                        Severity.HEADER,
-                        True)
         if not importlib.util.find_spec(module):
             TextStyle.print(f"Installing '{module}'...",
                             Severity.INFO,
@@ -168,11 +189,9 @@ class DriveDownloader:
                                    "pip",
                                    "install",
                                    module])
-        TextStyle.print("All modules were verified successfully.",
+        TextStyle.print(f"Module {module} was checked successfully.",
                         Severity.INFO,
                         True)
-        time.sleep(DriveDownloaderConstants.MENU_REFRESH_DELAY)
-        ScreenWiper.do_wipe()
 
     @staticmethod
     def _download(output: str, id: str, quiet: bool = False) -> None:
@@ -195,6 +214,61 @@ class DriveDownloader:
         DriveDownloader._move_file(output)
 
     @staticmethod
+    def _move_zip_file(target_path: str, file: str) -> None:
+        """
+        Moves a zip file to the appropriate folder.
+
+        Args:
+            target_path (str): Target path.
+            file (str): File name.
+        """
+        folder_name = os.path.splitext(os.path.basename(file))[0]
+        DriveDownloader._upsert_folder(folder_name,
+                                       target_path)
+        new_folder_path = os.path.join(target_path,
+                                       folder_name)
+        shutil.move(file,
+                    new_folder_path)
+        file_path_in_new_folder = os.path.join(new_folder_path,
+                                               os.path.basename(file))
+
+        with zipfile.ZipFile(file_path_in_new_folder,
+                             DriveDownloaderConstants.ZIP_FILE_OPEN_MODE) as zip_ref:
+            zip_ref.extractall(new_folder_path)
+
+        if platform.system() == PlatformConstant.DARWIN:
+            for root, dirs, files in os.walk(new_folder_path):
+                for file in files:
+                    if file == PlatformConstant.DS_STORE or root.endswith(PlatformConstant.MACOSX):
+                        os.remove(os.path.join(root,
+                                               file))
+                for dir in dirs:
+                    if dir == PlatformConstant.MACOSX:
+                        shutil.rmtree(os.path.join(root,
+                                                   dir))
+
+        os.remove(file_path_in_new_folder)
+        TextStyle.print(f"Zip file '{file}' has been processed and its contents have been moved to \
+            '{new_folder_path}' successfully.",
+                        Severity.INFO,
+                        True)
+
+    @staticmethod
+    def _move_other_file(target_path: str, file: str) -> None:
+        """
+        Moves a file to the appropriate folder (not .zip).
+
+        Args:
+            target_path (str): Target path.
+            file (str): File name.
+        """
+        shutil.move(file,
+                    target_path)
+        TextStyle.print(f"File '{file}' has been moved to '{target_path}' successfully.",
+                        Severity.INFO,
+                        True)
+
+    @staticmethod
     def _move_file(file: str) -> None:
         """
         Moves a file to the appropriate folder.
@@ -203,22 +277,27 @@ class DriveDownloader:
             file (str): File name.
         """
         try:
+            target_folder: str = ""
             if file in DriveDownloaderConstants.DATASETS:
-                os.rename(file,
-                          os.path.join(DriveDownloaderConstants.UPSERT_FOLDER_PARENT_DIRECTORY,
-                                       DriveDownloaderConstants.DATASETS_FOLDER_NAME,
-                                       file))
-                TextStyle.print(f"Dataset '{file}' has been moved to '{DriveDownloaderConstants.UPSERT_FOLDER_PARENT_DIRECTORY}{DriveDownloaderConstants.WEIGHTS_FOLDER_NAME}' successfully.",
-                                Severity.INFO,
-                                True)
+                target_folder = DriveDownloaderConstants.DATASETS_FOLDER_NAME
             elif file in DriveDownloaderConstants.WEIGHTS:
-                os.rename(file,
-                          os.path.join(DriveDownloaderConstants.UPSERT_FOLDER_PARENT_DIRECTORY,
-                                       DriveDownloaderConstants.WEIGHTS_FOLDER_NAME,
-                                       file))
-                TextStyle.print(f"Weights '{file}' has been moved to '{DriveDownloaderConstants.UPSERT_FOLDER_PARENT_DIRECTORY}{DriveDownloaderConstants.WEIGHTS_FOLDER_NAME}' successfully.",
-                                Severity.INFO,
-                                True)
+                target_folder = DriveDownloaderConstants.WEIGHTS_FOLDER_NAME
+
+            if not target_folder:
+                raise ValueError("File not found in datasets or weights.")
+
+            target_path = os.path.join(DriveDownloaderConstants.UPSERT_FOLDER_PARENT_DIRECTORY,
+                                       target_folder)
+
+            if file.endswith(DriveDownloaderConstants.ZIP_EXTENSION):
+                DriveDownloader._move_zip_file(target_path,
+                                               file)
+            else:
+                final_path = os.path.join(target_path,
+                                          file)
+                DriveDownloader._move_other_file(final_path,
+                                                 file)
+
         except Exception as e:
             TextStyle.print(f"Error: {e}",
                             Severity.ERROR,
@@ -408,17 +487,14 @@ class DriveDownloader:
         key: str = keys[int(choice) - 1]
 
         if key in DriveDownloaderConstants.DATASETS:
-            DriveDownloader._download_datasets()
             DriveDownloader._upsert_datasets()
-            DriveDownloader._download(
-                key,
-                DriveDownloaderConstants.DATASETS[key])
+            DriveDownloader._download(key,
+                                      DriveDownloaderConstants.DATASETS[key])
 
         if key in DriveDownloaderConstants.WEIGHTS:
             DriveDownloader._upsert_weights()
-            DriveDownloader._download(
-                key,
-                DriveDownloaderConstants.WEIGHTS[key])
+            DriveDownloader._download(key,
+                                      DriveDownloaderConstants.WEIGHTS[key])
 
         DriveDownloader.request_download()
 
@@ -428,9 +504,16 @@ class DriveDownloader:
         Requests the download of specific files from Google Drive with user interaction.
         """
         if not DriveDownloader._librairies_checked:
+            TextStyle.print("Verifying required modules...",
+                            Severity.HEADER,
+                            True)
+
             for module in DriveDownloaderConstants.MODULES:
                 DriveDownloader._ensure_module_installed(module)
+
             DriveDownloader._librairies_checked = True
+            time.sleep(DriveDownloaderConstants.MENU_REFRESH_DELAY)
+            ScreenWiper.do_wipe()
 
         DriveDownloader._print_menu()
 
