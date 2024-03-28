@@ -1,0 +1,69 @@
+{
+    "dashboard": {
+        "title": "Dashboard",
+        "listView": "List View",
+        "gridView": "Grid View"
+    },
+    "auth": {
+        "login": "Login",
+        "username": "Username",
+        "password": "Password",
+        "invalidUsername": "Invalid username",
+        "invalidPassword": "Invalid password",
+        "hidePassword": "Hide password",
+        "logout": "Logout"
+    },
+    "file": {
+        "add": "Add File",
+        "search": "Search a file...",
+        "number": "File #",
+        "sizeUnit": "MB",
+        "author": "Author",
+        "name": "Name",
+        "uploadDate": "Upload Date",
+        "size": "Size",
+        "status": "Status",
+        "uploadSucceeded": "FileData uploaded successfully",
+        "uploadFailed": "An error occurred while uploading the file"
+    },
+    "fileProcessStatus": {
+        "inProcessing": "In processing...",
+        "waitingForPreprocessing": "Waiting for preprocessing...",
+        "inInference": "In inference...",
+        "waitingForInference": "Waiting for inference...",
+        "generatingReport": "Generating report...",
+        "success": "Success"
+    },
+    "fileErrorStatus": {
+        "unsupportedLanguage": "Error: Language not supported",
+        "wrongJsonFormat": "Error: JSON does not have the correct format",
+        "wrongPreprocessFileType": "Error: The preprocessed file is not in a supported format",
+        "unknown": "Error: Unknown"
+    },
+    "download": {
+        "finalReport": "Download final report",
+        "pretrainingData": "Download pretraining data"
+    },
+    "agent": {
+        "brainInnov": "BrainInnov inc. Agent",
+        "health": "Health Agent"
+    },
+    "comments": {
+        "title": "Add comments",
+        "tooltip": "Add comments to the final report",
+        "modelPrediction": "The model predicts that the patient has a ",
+        "lungCancer": "lung cancer ",
+        "withProbability": "with a probability of ",
+        "incorrectPredictionText": "If you think that the prediction is incorrect, please specify the correct pathology.",
+        "selectPrediction": "Select a prediction",
+        "specifyPathologyName": "Specify the pathology name",
+        "addCommentsOnReport": "Add one or more comments regarding the final report of the document ",
+        "confirm": "Add",
+        "cancel": "Cancel",
+        "placeholder": "1. Comment 1\n2. Comment 2\n ...",
+        "success": "Comments added successfully",
+        "error": "An error occurred while adding comments"
+    },
+    "lungCancer": "Lung cancer",
+    "other": "Other"
+}

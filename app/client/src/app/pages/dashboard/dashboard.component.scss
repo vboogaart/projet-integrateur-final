@@ -299,8 +299,10 @@ html, body {
 #main-title-wrapper {
   display: flex;
   flex-direction: row;
-  justify-content: space-around;
+  justify-content: center;
+  gap: 0.5rem;
   min-width: 20%;
+  flex-wrap: wrap;
 }
 
 .options-menu-dropdown {
