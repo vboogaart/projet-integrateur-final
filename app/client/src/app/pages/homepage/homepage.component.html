@@ -4,37 +4,36 @@
       <img src="../assets/images/logo.png" alt="logo" />
     </div>
   </div>
+  <app-language-selector class="language-selector"></app-language-selector>
   <form id="login">
     <div id="main-title-wrapper">
-      <h1>{{ this.isFrenchLanguage() ? 'Connexion' : 'Login' }}</h1>
-      <div class="language-toggle">
-        <span class="language-label" [class.active]="!isFrenchLanguage()">EN</span>
-        <mat-slide-toggle (change)="toggleLanguage()" [checked]="isFrenchLanguage()"></mat-slide-toggle>
-        <span class="language-label" [class.active]="isFrenchLanguage()">FR</span>
-      </div>
+      <h1>{{ 'auth.login' | translate }}</h1>
     </div>
     <mat-form-field appearance="fill">
-      <mat-label>{{ isFrenchLanguage() ? displayController.LOGIN.USERNAME.LABEL.FR : displayController.LOGIN.USERNAME.LABEL.EN }}</mat-label>
+      <mat-label>{{ 'auth.username' | translate }}</mat-label>
       <input matInput [formControl]="username" value="this.getCredentialsRichPresence()" required>
       <mat-error *ngIf="username.invalid && (username.dirty || username.touched)">
         {{getUsernameErrorMessage()}}
       </mat-error>
     </mat-form-field>
-
+    <div>
+      <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="home"></mat-icon>
+    </div>
     <mat-form-field appearance="fill">
-      <mat-label>{{ this.isFrenchLanguage() ? displayController.LOGIN.PASSWORD.LABEL.FR : displayController.LOGIN.PASSWORD.LABEL.EN }}</mat-label>
+      <mat-label>{{ 'auth.password' | translate }}</mat-label>
       <input matInput [formControl]="password" [type]="hidePassword ? 'password' : 'text'" required>
       <mat-error *ngIf="password.invalid && (password.dirty || password.touched)">
         {{getPasswordErrorMessage()}}
       </mat-error>
 
-      <button mat-icon-button matSuffix (click)="switchHiddenPassword()" [attr.aria-label]="this.isFrenchLanguage() ? displayController.LOGIN.PASSWORD.HIDE.AREA_LABEL.FR : displayController.LOGIN.PASSWORD.HIDE.AREA_LABEL.EN" [attr.aria-pressed]="hidePassword">
+      <button mat-icon-button matSuffix (click)="switchHiddenPassword()" [attr.aria-label]="'auth.hidePassword' | translate" [attr.aria-pressed]="hidePassword">
         <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
       </button>
     </mat-form-field>
 
     <button mat-raised-button color="primary" (click)="submitLogin()" [disabled]="!isValidLoginButton()" #connectionButton>
-      {{ this.isFrenchLanguage() ? 'Se connecter' : 'Log in' }}
+      {{ 'auth.login' | translate }}
     </button>
   </form>
 </section>
+

@@ -22,6 +22,7 @@ services:
         RABBITMQ_PWD: "rabbitmq"
       ports:
         - 80:8080
+      restart: always
       depends_on:
         mongo_auth:
           condition: service_started
@@ -37,6 +38,7 @@ services:
           MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_AUTH_PASSWORD}
         ports:
           - 27017:27017
+        restart: always
         command: mongod --quiet --logpath /dev/null
         volumes:
           - mongodb_auth:/data/mongodb_auth
@@ -50,6 +52,7 @@ services:
       ports:
           - 5672:5672
           - 15672:15672
+      restart: always
       volumes:
         - ./data/rabbitmq:/var/lib/rabbitmq
       healthcheck:
@@ -74,6 +77,7 @@ services:
         RABBITMQ_PWD: "rabbitmq"
         RAW_STORAGE_URL: raw-storage:9000
         WRITE_API_URL: "database_write_api:9095"
+      restart: always
       depends_on:
         rabbitmq:
           condition: service_healthy
@@ -95,6 +99,7 @@ services:
         #TODO change
         RABBITMQ_USER: "admin"
         RABBITMQ_PWD: "rabbitmq"
+      restart: always
       depends_on:
         rabbitmq:
           condition: service_healthy
@@ -120,6 +125,7 @@ services:
         #TODO change
         RABBITMQ_USER: "admin"
         RABBITMQ_PWD: "rabbitmq"
+      restart: always
       depends_on:
         rabbitmq:
           condition: service_healthy
@@ -140,6 +146,7 @@ services:
       ports:
         - "9094:9094"
         - "5685:5685"
+      restart: always
       depends_on:
         database_read_api:
           condition: service_started
@@ -158,6 +165,7 @@ services:
        ports:
          - "9095:9095"
          - "5691:5691"
+       restart: always
        depends_on:
           mongo_data:
             condition: service_started
@@ -176,6 +184,7 @@ services:
        ports:
          - "9093:9093"
          - "5680:5680"
+       restart: always
        depends_on:
           mongo_data:
             condition: service_started
@@ -189,6 +198,7 @@ services:
           MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD}
         ports:
           - 27018:27017
+        restart: always
         command: mongod --quiet --logpath /dev/null
         volumes:
           - mongodb_data:/data/mongodb
@@ -205,6 +215,7 @@ services:
         MINIO_ACCESS_KEY_ID : ${MINIO_ROOT_USER}
         MINIO_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
         MINIO_BUCKET_NAME: "file-storage"
+      restart: always
       depends_on:
         - minio
 
@@ -216,6 +227,7 @@ services:
       ports:
         - '9000:9000'
         - '9001:9001'
+      restart: always
       volumes:
         - 'minio_data:/data'
       command: server --console-address ":9001" /data

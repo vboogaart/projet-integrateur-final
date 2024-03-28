@@ -8,6 +8,7 @@ app/services/inference/model
 app/services/translation/model
 *.pyc
 
+<<<<<<< HEAD
 model/bert
 model/public/wandb
 model/public/db
@@ -18,3 +19,16 @@ model/*/data/**
 model/*/config.json
 model/*/*.bin
 tests/data
+=======
+models/bert
+models/cancer-classifier/test-results/**
+models/data/datasets/**
+models/data/weights/*
+models/public/wandb
+models/public/db
+models/public/test_cases
+models/public/test-results
+models/*/data/**
+models/*/config.json
+models/*/*.bin
+>>>>>>> main

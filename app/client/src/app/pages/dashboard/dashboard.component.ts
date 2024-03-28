@@ -16,7 +16,11 @@ import { timer } from "rxjs";
 import { MatDialog } from "@angular/material/dialog";
 import { CommentDialogComponent } from "@app/components/comment-dialog/comment-dialog.component";
 import { ReportService } from "@app/services/report/report.service";
+<<<<<<< HEAD
 import { StatusHandlerService } from "@app/services/status-handler/status-handler.service";
+=======
+import { TranslateService } from "@ngx-translate/core";
+>>>>>>> main
 
 const TIME_INTERVAL = 1000 * 10;
 @Component({
@@ -58,15 +62,20 @@ export class DashboardComponent implements OnInit {
   constructor(
     private readonly router: AppRoutingModule,
     private readonly languageService: LanguageService,
-    private readonly authService: AuthService,
+    public readonly authService: AuthService,
     private readonly storageService: StorageService,
     private readonly snackbarService: SnackbarService,
     private readonly reportService: ReportService,
     private readonly dialog: MatDialog,
+<<<<<<< HEAD
     private readonly statusService: StatusHandlerService
+=======
+    private readonly translateService: TranslateService,
+>>>>>>> main
   ) {
     // TODO link this... this.checkAuthentication();
     timer(0, TIME_INTERVAL).subscribe(() => {this.refreshData();});
+    this.originalViewModelText = this.translateService.instant('brainInnovAgent');
 
     this.FILES.sort((a: FileData, b: FileData): number => b.id < a.id ? -1 : 1);
     this.filteredFiles = this.search.valueChanges.pipe(
@@ -109,17 +118,21 @@ export class DashboardComponent implements OnInit {
   getViewModel(): string {
     switch (this.authService.role) {
       case Role.BrainInnov:
-        if (this.languageService.getLanguage() === Language.FR) return 'Agent de BrainInnov inc.';
-        return 'BrainInnov inc. Agent';
-      case Role.Health:
+        return this.translateService.instant('agent.brainInnov');
       default:
-        if (this.languageService.getLanguage() === Language.FR) return 'Agent de la santé';
-        return 'Health Agent';
+        return this.translateService.instant('agent.health');
     }
   }
 
+<<<<<<< HEAD
   setStatusClass(status: FileStatus): string {
     return this.statusService.setStatusClass(status)
+=======
+  toggleLanguage(): void { // TODO refactor this, duplicata, in a component, but for now it's OK
+    this.originalViewModelText = this.getViewModel();
+    clearInterval(this.typeWriterInterval);
+    this.animateRoleText();
+>>>>>>> main
   }
 
   isInProgress(status: FileStatus): boolean {
@@ -156,6 +169,35 @@ export class DashboardComponent implements OnInit {
     return status === FileProcessStatus.SUCCESS || status in FileErrorStatus;
   }
 
+<<<<<<< HEAD
+=======
+  printFileStatus(status: FileStatus): string {
+    switch (status) {
+      case FileProcessStatus.IN_PREPROCESSING:
+        return this.translateService.instant('fileProcessStatus.inPreprocessing');
+      case FileProcessStatus.WAITING_FOR_PREPROCESSING:
+        return this.translateService.instant('fileProcessStatus.waitingForPreprocessing');
+      case FileProcessStatus.IN_INFERENCE:
+        return this.translateService.instant('fileProcessStatus.inInference');
+      case FileProcessStatus.WAITING_FOR_INFERENCE:
+        return this.translateService.instant('fileProcessStatus.waitingForInference');
+      case FileProcessStatus.GENERATING_REPORT:
+        return this.translateService.instant('fileProcessStatus.generatingReport');
+      case FileProcessStatus.SUCCESS:
+        return this.translateService.instant('fileProcessStatus.success');
+      case FileErrorStatus.LANGUAGE_NOT_SUPPORTED:
+        return this.translateService.instant('fileErrorStatus.unsupportedLanguage');
+      case FileErrorStatus.WRONG_PREPROCESS_JSON_FORMAT:
+        return this.translateService.instant('fileErrorStatus.wrongJsonFormat');
+      case FileErrorStatus.WRONG_PREPROCESS_FILE_TYPE:
+        return this.translateService.instant('fileErrorStatus.wrongPreprocessFileType');
+      case FileErrorStatus.UNKNOWN:
+        return this.translateService.instant('fileErrorStatus.unknown');
+      default:
+        return '';
+    }
+  }
+>>>>>>> main
 
   convertDateToString(date: Date, forceFrench: boolean = false): string {
     const month = date.getMonth() + 1;
@@ -172,9 +214,33 @@ export class DashboardComponent implements OnInit {
     return monthToString + sep + day + sep + year;
   }
 
+<<<<<<< HEAD
+=======
+  getTaskStatusId(fileStatus: FileStatus): string {
+    if (fileStatus in FileErrorStatus) {
+      return '';
+    }
+
+    switch (fileStatus) {
+      case FileProcessStatus.WAITING_FOR_PREPROCESSING:
+        return '1';
+      case FileProcessStatus.IN_PREPROCESSING:
+        return '2';
+      case FileProcessStatus.WAITING_FOR_INFERENCE:
+        return '3';
+      case FileProcessStatus.IN_INFERENCE:
+        return '4';
+      case FileProcessStatus.GENERATING_REPORT:
+      default:
+        return '5';
+    }
+  }
+
+  ngOnInit(): void {}
+>>>>>>> main
 
   isFrenchLanguage(): boolean {
-    return this.languageService.getLanguage() === Language.FR;
+    return this.translateService.currentLang === 'fr'; 
   }
 
   logout(): void {
@@ -208,11 +274,12 @@ export class DashboardComponent implements OnInit {
     const file = fileList[0];
     this.storageService.uploadFile(file).subscribe({
       next: () => {
-        this.snackbarService.success('FileData uploaded successfully', 'Ok', 2500);
+        this.snackbarService.success(this.translateService.instant("file.uploadSucceeded"), 'Ok', 2500);
         this.refreshData();
       },
       error: (e) => {
-        this.snackbarService.error(`An error occured: ${e.error}`, 'Ok', 2500);
+        console.log(e);
+        this.snackbarService.error(`${this.translateService.instant("file.uploadFailed")}: ${e.error}`, 'Ok', 2500);
       },
     })
   }
@@ -283,12 +350,10 @@ export class DashboardComponent implements OnInit {
   printDownloadOption(option: FileDownloads): string {
     switch (option) {
       case FileDownloads.FINAL_REPORT:
-        if (this.isFrenchLanguage()) return 'Télécharger le rapport final';
-        return 'Download The Final Report';
+        return this.translateService.instant('download.finalReport');
       case FileDownloads.PREPROCESSED:
       default:
-        if (this.isFrenchLanguage()) return 'Télécharger les données de prétraitement';
-        return 'Download Pretraining Data';
+        return this.translateService.instant('download.pretrainingData');
     }
   }
 
@@ -311,11 +376,11 @@ export class DashboardComponent implements OnInit {
       }
       this.reportService.addCommentsToReport(file.id, comments).subscribe({
         next: () => {
-          this.snackbarService.success('Les commentaires ont été ajouté avec succès', 'Ok', 2500);
+          this.snackbarService.success(this.translateService.instant('comments.success'), 'Ok', 2500);
           this.refreshData();
         },
         error: (e) => {
-          this.snackbarService.error(`Une erreur est survenue`, 'Ok', 2500);
+          this.snackbarService.error(this.translateService.instant('comments.error'), 'Ok', 2500);
         },
       });
     });
@@ -337,7 +402,7 @@ export class DashboardComponent implements OnInit {
   }
 
   private convertStringOptionToFileDownload(option: string): FileDownloads {
-    if (option === 'Télécharger le rapport final' || option == 'Download The Final Report') {
+    if (option === this.translateService.instant('download.finalReport')) {
       return FileDownloads.FINAL_REPORT;
     }
     return FileDownloads.PREPROCESSED;
