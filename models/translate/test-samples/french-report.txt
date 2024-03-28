@@ -1,0 +1,26 @@
+Rapport Médical
+
+Patient: Jean Dupont
+Date de Naissance: 12 mars 1970
+Date du Rapport: 27 mars 2024
+Médecin Traitant: Dr. Léa Dubois
+
+Résumé Clinique:
+Jean Dupont, 54 ans, a été référé à notre clinique pour une toux persistante, une perte de poids et une fatigue excessive sur les derniers mois. Un antécédent de tabagisme de 30 ans est noté.
+
+Résultats des Examens:
+
+Radiographie Thoracique: Masse suspecte de 3 cm observée dans le lobe supérieur droit.
+TDM Thoracique: Confirmation de la présence d'une masse de 3 cm avec des caractéristiques suggestives d'une malignité. Pas d'adénopathie médiastinale évidente.
+Biopsie Pulmonaire: La biopsie guidée par TDM a confirmé un carcinome pulmonaire non à petites cellules (CPNPC).
+Diagnostic:
+Carcinome pulmonaire non à petites cellules au stade IIIB.
+
+Plan de Traitement:
+Le plan inclut une chimiothérapie ciblée suivie d'une évaluation pour une possible intervention chirurgicale. Le patient sera également orienté vers un programme de soutien psychologique et de cessation tabagique.
+
+Prognostic:
+Le patient est actuellement sous évaluation pour déterminer la réponse au traitement. Le stade de la maladie et la santé globale du patient joueront un rôle crucial dans le pronostic.
+
+Remarques:
+Il est impératif que le patient arrête de fumer immédiatement pour améliorer les chances de succès du traitement.
