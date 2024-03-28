@@ -38,15 +38,18 @@ export class StatusHandlerService {
       case FileProcessStatus.SAVING_TEXT:
       case FileProcessStatus.EXTRACTING_PDF:
       case FileProcessStatus.OCR:
+      case FileProcessStatus.TRANSLATION:
           return 'status-in-preprocessing';
       case FileProcessStatus.WAITING_FOR_PREPROCESSING:
           return 'status-waiting-for-preprocessing';
       case FileProcessStatus.IN_INFERENCE:
-      case FileProcessStatus.ATRIBUTIONS:
+      case FileProcessStatus.ATTRIBUTIONS:
       case FileProcessStatus.INFERENCE:
       case FileProcessStatus.REFERENCE_SEQUENCE:
       case FileProcessStatus.PACKAGING_ATTRIBUTIONS:
       case FileProcessStatus.CONSTRUCTING_ATTRIBUTES:
+      case FileProcessStatus.ATTRIBUTES_NORM:
+      case FileProcessStatus.NORMALISING_TOKENS:
       case FileProcessStatus.LABELS:
       case FileProcessStatus.SAVING_RESULTS:
           return 'status-in-inference';
@@ -83,13 +86,14 @@ export class StatusHandlerService {
            status === FileProcessStatus.CONSTRUCTING_ATTRIBUTES ||
            status === FileProcessStatus.EXTRACTING_PDF ||
            status === FileProcessStatus.OCR ||
-           status === FileProcessStatus.ATRIBUTIONS ||
+           status === FileProcessStatus.ATTRIBUTIONS ||
            status === FileProcessStatus.INFERENCE ||
            status === FileProcessStatus.LABELS ||
            status === FileProcessStatus.SAVING_RESULTS ||
            status === FileProcessStatus.ATTRIBUTES_NORM ||
            status === FileProcessStatus.NORMALISING_TOKENS ||
            status === FileProcessStatus.IN_INFERENCE ||
+           status === FileProcessStatus.TRANSLATION ||
            status === FileProcessStatus.GENERATING_REPORT;
   }
 /*
@@ -191,9 +195,10 @@ processQueue(id: string): void {
       case FileProcessStatus.SAVING_TEXT:
       case FileProcessStatus.EXTRACTING_PDF:
       case FileProcessStatus.OCR:
+      case FileProcessStatus.TRANSLATION:
           return '2';
       case FileProcessStatus.WAITING_FOR_INFERENCE:
-      case FileProcessStatus.ATRIBUTIONS:
+      case FileProcessStatus.ATTRIBUTIONS:
       case FileProcessStatus.INFERENCE:
       case FileProcessStatus.REFERENCE_SEQUENCE:
       case FileProcessStatus.PACKAGING_ATTRIBUTIONS:
@@ -243,6 +248,7 @@ processQueue(id: string): void {
       status text
   """  
   */
+  // TODO: Change this to use the translation service
   private getStatusText(status: FileStatus): string {
     
     switch (status) {
@@ -267,10 +273,13 @@ processQueue(id: string): void {
       case FileProcessStatus.EXTRACTING_PDF:
           if (this.isFrenchLanguage()) return "Prétraitement: Extraction des mots du fichier pdf";
           return 'Preprocessing: extracting pdf words';
+      case FileProcessStatus.TRANSLATION:
+          if (this.isFrenchLanguage()) return "Translation: Texte en cours de traduction en anglais";
+          return 'Translation: Text data is being translated into english';
       case FileProcessStatus.LABELS:
             if (this.isFrenchLanguage()) return "Inférence: calculs des labels";
             return 'Inference: computing labels';
-      case FileProcessStatus.ATRIBUTIONS:
+      case FileProcessStatus.ATTRIBUTIONS:
               if (this.isFrenchLanguage()) return "Inférence: calculs des attributions";
               return 'Inference: fetching attributions';
       case FileProcessStatus.SAVING_RESULTS:

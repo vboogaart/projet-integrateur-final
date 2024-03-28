@@ -16,11 +16,8 @@ import { timer } from "rxjs";
 import { MatDialog } from "@angular/material/dialog";
 import { CommentDialogComponent } from "@app/components/comment-dialog/comment-dialog.component";
 import { ReportService } from "@app/services/report/report.service";
-<<<<<<< HEAD
 import { StatusHandlerService } from "@app/services/status-handler/status-handler.service";
-=======
 import { TranslateService } from "@ngx-translate/core";
->>>>>>> main
 
 const TIME_INTERVAL = 1000 * 10;
 @Component({
@@ -67,11 +64,8 @@ export class DashboardComponent implements OnInit {
     private readonly snackbarService: SnackbarService,
     private readonly reportService: ReportService,
     private readonly dialog: MatDialog,
-<<<<<<< HEAD
-    private readonly statusService: StatusHandlerService
-=======
+    private readonly statusService: StatusHandlerService,
     private readonly translateService: TranslateService,
->>>>>>> main
   ) {
     // TODO link this... this.checkAuthentication();
     timer(0, TIME_INTERVAL).subscribe(() => {this.refreshData();});
@@ -124,15 +118,9 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-<<<<<<< HEAD
   setStatusClass(status: FileStatus): string {
     return this.statusService.setStatusClass(status)
-=======
-  toggleLanguage(): void { // TODO refactor this, duplicata, in a component, but for now it's OK
-    this.originalViewModelText = this.getViewModel();
-    clearInterval(this.typeWriterInterval);
-    this.animateRoleText();
->>>>>>> main
+
   }
 
   isInProgress(status: FileStatus): boolean {
@@ -169,36 +157,6 @@ export class DashboardComponent implements OnInit {
     return status === FileProcessStatus.SUCCESS || status in FileErrorStatus;
   }
 
-<<<<<<< HEAD
-=======
-  printFileStatus(status: FileStatus): string {
-    switch (status) {
-      case FileProcessStatus.IN_PREPROCESSING:
-        return this.translateService.instant('fileProcessStatus.inPreprocessing');
-      case FileProcessStatus.WAITING_FOR_PREPROCESSING:
-        return this.translateService.instant('fileProcessStatus.waitingForPreprocessing');
-      case FileProcessStatus.IN_INFERENCE:
-        return this.translateService.instant('fileProcessStatus.inInference');
-      case FileProcessStatus.WAITING_FOR_INFERENCE:
-        return this.translateService.instant('fileProcessStatus.waitingForInference');
-      case FileProcessStatus.GENERATING_REPORT:
-        return this.translateService.instant('fileProcessStatus.generatingReport');
-      case FileProcessStatus.SUCCESS:
-        return this.translateService.instant('fileProcessStatus.success');
-      case FileErrorStatus.LANGUAGE_NOT_SUPPORTED:
-        return this.translateService.instant('fileErrorStatus.unsupportedLanguage');
-      case FileErrorStatus.WRONG_PREPROCESS_JSON_FORMAT:
-        return this.translateService.instant('fileErrorStatus.wrongJsonFormat');
-      case FileErrorStatus.WRONG_PREPROCESS_FILE_TYPE:
-        return this.translateService.instant('fileErrorStatus.wrongPreprocessFileType');
-      case FileErrorStatus.UNKNOWN:
-        return this.translateService.instant('fileErrorStatus.unknown');
-      default:
-        return '';
-    }
-  }
->>>>>>> main
-
   convertDateToString(date: Date, forceFrench: boolean = false): string {
     const month = date.getMonth() + 1;
     const year = date.getFullYear();
@@ -213,31 +171,6 @@ export class DashboardComponent implements OnInit {
     if (this.isFrenchLanguage() || forceFrench) return day + sep + monthToString + sep + year;
     return monthToString + sep + day + sep + year;
   }
-
-<<<<<<< HEAD
-=======
-  getTaskStatusId(fileStatus: FileStatus): string {
-    if (fileStatus in FileErrorStatus) {
-      return '';
-    }
-
-    switch (fileStatus) {
-      case FileProcessStatus.WAITING_FOR_PREPROCESSING:
-        return '1';
-      case FileProcessStatus.IN_PREPROCESSING:
-        return '2';
-      case FileProcessStatus.WAITING_FOR_INFERENCE:
-        return '3';
-      case FileProcessStatus.IN_INFERENCE:
-        return '4';
-      case FileProcessStatus.GENERATING_REPORT:
-      default:
-        return '5';
-    }
-  }
-
-  ngOnInit(): void {}
->>>>>>> main
 
   isFrenchLanguage(): boolean {
     return this.translateService.currentLang === 'fr'; 
@@ -395,6 +328,7 @@ export class DashboardComponent implements OnInit {
           for (let i = 0; i < this.FILES.length; i++) {
             this.statusService.updateStatus(this.FILES[i].id, this.FILES[i].status)
           }
+        console.log(this.FILES)
         this.search.setValue(''); // To trigger list refresh on first load
       },
       error: (e) => { console.error(e);},
