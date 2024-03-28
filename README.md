@@ -1,31 +1,26 @@
 # LOG8985 - Projet Intégrateur Final
 ## Projet: BrainInnov inc.
 
-### Superviseur: M. Lévis Thériault
-### Développeurs:
+## Superviseur: M. Lévis Thériault
+## Développeurs
 - Vincent BOOGAART
 - Charles DE LAFONTAINE
 - Julie-Anne JAEGGI
 - Olivier SAINT-CYR
 - Einstein Franck TIOMO EPONGO
 
-### Architecture
+## Architecture
 
-#### Model
-- **Description**: relié au développement du modèle IA d'inférence du cancer du poumon.
-- Plusieurs modèles sont développés, mais sont essentiellement scindés en deux parties: les modèles développés sur le dataset public (**Public**), et un second répertoire (**Private**) qui sont ceux développés sur le dataset privé (obtenu plus tard au sein de la session).
-- Pour chaque modèle développé, des métriques sont fournies pour les comparer et, en vain, choisir le meilleur. Les résultats obtenus sont aussi intéressants à présenter au fur et à mesure au client.
-- Pour chaque modèle développé, des références appropriées sont fournies à même les calepins Jupyter.
-- Deux calepins globaux sont prévus (un par dataset) qui contiennent l'intégralité du développement jusqu'à maintenant. Advenant une lisibilité médiocre et un calepin surpassant X nombre de pages, lesdits calepins seront scindés à nouveau.
-
-#### App
+### >>> app <<<
 - **Description**: contient l'application développée qui intègre le modèle IA.
-### Installation
-## Dépendances
-Plusieurs dépendances sont nécessaires pour rouler le projet. Il faut donc un ordinateur où il est installé Docker (https://docs.docker.com/get-docker/) et Node.js (https://nodejs.org/en/download)
 
-## Utilisation
-A. Pour partir le **backend**, voici les étapes à effectuer:
+#### Dépendances
+- Plusieurs dépendances sont nécessaires pour rouler le projet. 
+
+- Il faut donc un ordinateur où **[Docker](https://docs.docker.com/get-docker/)** et **[Node.js](https://nodejs.org/en/download)** sont installés.
+
+#### Utilisation
+A. Pour partir le **l'application dorsale (*backend*)**, voici les étapes à effectuer:
 
 1. Télécharger les checkpoints du modèle à utiliser pour l'inférence.
 2. Copier les fichiers dans le répertoire */Modele/bert/*
@@ -82,3 +77,22 @@ C. **API**
 
 - Obtenir un rapport:\
     [GET] ht<span>tp://<span>localhost:80/reports/id
+
+
+### >>> models <<<
+
+- Pour télécharger les jeux de données et points de contrôle (ou poids des modèles), veuillez exécuter le fichier *Python* utilitaire **drive_downloader.py** au sein de `/models/utils/`. Déplacez votre invité de commandes au sein de ce répertoire et exécutez la commande suivante :
+
+        python drive_downloader.py
+
+#### Architecture
+
+- **cancer_classifier**: Modèle **[BIOBert](https://www.kaggle.com/code/firozchowdury/bert-unbased-fine-tuning-for-text-classification)** pour l'inférence sur la détection préliminaire du cancer du poumon.
+
+- **translate**:
+
+    1. **fr_to_en_translator.py**: Implémentation du **[modèle de traduction](https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-fr-en)** (du français à l'anglais).
+
+    2. **language_identifier.py**: Implémentation du **[modèle d'identification de langue](https://fasttext.cc/docs/en/language-identification.html)** (français, anglais ou autre langue).
+
+    3. **pipeline_example.py**: Offre un exemple pipeliné et complet qui intègre l'identification de la langue suivi d'une traduction réussie.
