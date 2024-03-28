@@ -15,10 +15,8 @@ class FrToEnTranslator:
     """
     DIR_HIERARCHY: str = os.path.join(os.getcwd(),
                                       "models",
-                                      "assets",
                                       "data",
-                                      "safetensors",
-                                      "translate")
+                                      "weights")
     MAX_BATCH_SIZE: int = 50
 
     def __init__(self) -> None:
@@ -30,17 +28,18 @@ class FrToEnTranslator:
         self.model_ = MarianMTModel.from_pretrained(
             FrToEnTranslator.DIR_HIERARCHY)
 
-    def do_single_translate(self, text: str) -> str:
+    def do_single_translate(self, text: str, bypass_security: bool = False) -> str:
         """
         Single translation of a text.
 
         Args:
             text (str): Text to be translated.
+            bypass_security (bool): Bypasses the security flag. Defaults to False.
 
         Returns:
             str: Translated text.
         """
-        if len(text) > FrToEnTranslator.MAX_BATCH_SIZE:
+        if not bypass_security and len(text) > FrToEnTranslator.MAX_BATCH_SIZE:
             raise ValueError("Security Flag: Text should not exceed 50 words.")
 
         tokenized_text = self.tokenizer_(text,

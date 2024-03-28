@@ -1,0 +1,26 @@
+Medical Report
+
+Patient: Jean Dupont
+Date of Birth: March 12, 1970
+Report Date: March 27, 2024
+Attending Physician: Dr. Léa Dubois
+
+Clinical Summary:
+Jean Dupont, 54 years old, was referred to our clinic due to persistent coughing, weight loss, and excessive fatigue over the past few months. A 30-year smoking history is noted.
+
+Examination Results:
+
+Chest X-Ray: Suspected 3 cm mass observed in the right upper lobe.
+Chest CT Scan: Confirmation of a 3 cm mass with characteristics suggestive of malignancy. No evident mediastinal lymphadenopathy.
+Lung Biopsy: CT-guided biopsy confirmed non-small cell lung carcinoma (NSCLC).
+Diagnosis:
+Stage IIIB non-small cell lung carcinoma.
+
+Treatment Plan:
+The plan includes targeted chemotherapy followed by an evaluation for possible surgical intervention. The patient will also be referred to a psychological support and smoking cessation program.
+
+Prognosis:
+The patient is currently under evaluation to determine the treatment response. The stage of the disease and the overall health of the patient will play a crucial role in the prognosis.
+
+Remarks:
+It is imperative that the patient immediately stops smoking to improve the chances of treatment success.
