@@ -1,0 +1,140 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+#home {
+  display: flex;
+  flex-direction: row;
+  height: 98.65vh;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+#logo {
+  padding: 2% 10% 2% 10%;
+  flex-grow: 1.75;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background: linear-gradient(to right, black, black, black, white);
+  animation: fadeInScaleUp 1s ease-out backwards;
+  min-height: 100%;
+}
+
+#login {
+  padding: 5%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: dropDown 1.8s ease-out forwards;
+}
+
+h1 {
+  font-family: 'Times New Roman', cursive;
+  text-align: center;
+  font-size: 300%;
+}
+
+mat-form-field {
+  margin-bottom: 12px;
+}
+
+@keyframes fadeInScaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dropDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-100vh);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(0vh);
+  }
+  59.25% {
+    opacity: 0.40;
+    transform: translateY(-5vh);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0vh);
+  }
+  75% {
+    opacity: 0.6;
+    transform: translateY(-2.5vh);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  85% {
+    opacity: 0.8;
+    transform: translateY(-1.25vh);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  95% {
+    opacity: 0.9;
+    transform: translateY(-0.75vh);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.language-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .language-label {
+    font-weight: bold;
+    margin: 0 8px;
+  }
+}
+
+@keyframes fireEffect {
+  0% {
+    color: black;
+    text-shadow: none;
+  }
+  50% {
+    color: red;
+    text-shadow: 0 0 10px red, 0 0 20px indianred;
+  }
+  100% {
+    color: black;
+    text-shadow: none;
+  }
+}
+
+.active {
+  animation: fireEffect 5s infinite;
+}
+
+#main-title-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 10%;
+}

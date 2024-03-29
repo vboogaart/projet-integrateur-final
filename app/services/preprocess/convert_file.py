@@ -1,11 +1,11 @@
 import json
 import jsonschema
 from simplify_docx import simplify
-import base64
 from pypdf import PdfReader
 import uuid
 import docx
 import requests
+import sys
 import os
 from logger import setup_logger
 from convert_image import convert_image_pdf
@@ -13,6 +13,7 @@ from schemas import TREATED_DATA_JSON_SCHEMA
 from task_progression import update_status
 from file_status import FileProcessStatus
 LOGGER = setup_logger(name=__name__)
+TWO_HUNDRED_KB = 200000
 
 def convert_file(file_bytes: bytes, extension: str, file_id: str) -> dict:
     """
@@ -49,6 +50,10 @@ def convert_docx(path: str, file_id:str) -> dict:
     json_file = simplify(my_doc)
     update_status(file_id, FileProcessStatus.EXTRACT_WORD)
     text = extract_docx_words(json_file)
+
+    if not text: return {"error": "NO_TEXT"}
+    if sys.getsizeof(text) > TWO_HUNDRED_KB : return {"error": "TOO_MUCH_TEXT"}
+
     update_status(file_id, FileProcessStatus.SAVING_TEXT)
     data_id : str = save_data(text, file_id)
     return format_data(data_id)
@@ -70,6 +75,8 @@ def convert_pdf(path: str, file_id:str) -> dict:
     if not text:
         text = convert_image_pdf(path)
 
+    if not text: return {"error": "NO_TEXT"}
+    if sys.getsizeof(text) > TWO_HUNDRED_KB: return {"error": "TOO_MUCH_TEXT"}
     update_status(file_id, FileProcessStatus.SAVING_TEXT)
     data_id = save_data(text, file_id)
     return format_data(data_id)

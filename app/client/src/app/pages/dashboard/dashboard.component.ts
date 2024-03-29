@@ -120,7 +120,15 @@ export class DashboardComponent implements OnInit {
 
   setStatusClass(status: FileStatus): string {
     return this.statusService.setStatusClass(status)
+<<<<<<< Updated upstream
 
+=======
+  }
+  toggleLanguage(): void { // TODO refactor this, duplicata, in a component, but for now it's OK
+    this.originalViewModelText = this.getViewModel();
+    clearInterval(this.typeWriterInterval);
+    this.animateRoleText();
+>>>>>>> Stashed changes
   }
 
   isInProgress(status: FileStatus): boolean {
@@ -139,13 +147,6 @@ export class DashboardComponent implements OnInit {
     return this.statusService.getTaskStatusId(fileStatus)
   }
 
-  toggleLanguage(): void { // TODO refactor this, duplicata, in a component, but for now it's OK
-    this.languageService.setLanguage(this.languageService.getLanguage() === Language.FR ? Language.EN : Language.FR);
-    this.originalViewModelText = this.getViewModel();
-    clearInterval(this.typeWriterInterval);
-    this.animateRoleText();
-  }
-
 
   clearSearch() {
     this.search.reset();
@@ -157,6 +158,10 @@ export class DashboardComponent implements OnInit {
     return status === FileProcessStatus.SUCCESS || status in FileErrorStatus;
   }
 
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
   convertDateToString(date: Date, forceFrench: boolean = false): string {
     const month = date.getMonth() + 1;
     const year = date.getFullYear();
@@ -167,14 +172,18 @@ export class DashboardComponent implements OnInit {
     const isNeedingZeroOverflow = month < zeroOverflowMonthThreshold;
 
     const monthToString = isNeedingZeroOverflow ? '0' + month : month;
-
-    if (this.isFrenchLanguage() || forceFrench) return day + sep + monthToString + sep + year;
+    window.console.log(this.translateService.currentLang)
+    if (this.translateService.currentLang == "fr" || forceFrench) return day + sep + monthToString + sep + year;
     return monthToString + sep + day + sep + year;
   }
 
+<<<<<<< Updated upstream
   isFrenchLanguage(): boolean {
     return this.translateService.currentLang === 'fr'; 
   }
+=======
+
+>>>>>>> Stashed changes
 
   logout(): void {
     this.authService.isAuthenticated$

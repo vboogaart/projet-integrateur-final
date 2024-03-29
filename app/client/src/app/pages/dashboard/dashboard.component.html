@@ -212,7 +212,7 @@
           <td mat-cell *matCellDef="let file" [ngClass]="setStatusClass(file.status)">
             <span *ngIf="!isDone(file.status)">[{{ getTaskStatusId(file.status) }}/4]</span>
             <mat-icon *ngIf="isDone(file.status)" class="logo-task-completed">{{ getIconForStatus(file.status) }}</mat-icon>
-            <span class="file-status-title">{{ printFileStatus(file.id) }}</span>
+            <span class="file-status-title">{{ printFileStatus(file.id) | translate }}<span *ngIf="file.completion > 0"> - {{file.completion}} %</span></span>
             <mat-spinner *ngIf="isInProgress(file.status)" diameter="20"></mat-spinner>
           </td>
         </ng-container>

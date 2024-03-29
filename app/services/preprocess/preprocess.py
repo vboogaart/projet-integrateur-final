@@ -155,8 +155,18 @@ def callback(ch, method, properties, body):
     
     if extension != 'json':
         result = preprocess(data)
+        LOGGER.warning(result)
+
+        if result.get("error"):
+            if result.get("error") == "NO_TEXT": error = FileError.EMPTY_FILE
+            else: error = FileError.BIG_FILE
+            reject_message(ch, method) # The error is not user based
+            raise_file_error(
+                file_id=file_id,
+                error=error,
+            )
     
-        if result["id"] is None:
+        elif result["id"] is None:
             reject_message(ch, method) # The error is not user based
             raise_file_error(
                 file_id=file_id,

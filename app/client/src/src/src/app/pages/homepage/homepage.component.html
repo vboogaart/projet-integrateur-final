@@ -1,0 +1,40 @@
+<section id="home">
+  <div id="logo" #logo>
+    <div>
+      <img src="../assets/images/logo.png" alt="logo" />
+    </div>
+  </div>
+  <form id="login">
+    <div id="main-title-wrapper">
+      <h1>{{ this.isFrenchLanguage() ? 'Connexion' : 'Login' }}</h1>
+      <div class="language-toggle">
+        <span class="language-label" [class.active]="!isFrenchLanguage()">EN</span>
+        <mat-slide-toggle (change)="toggleLanguage()" [checked]="isFrenchLanguage()"></mat-slide-toggle>
+        <span class="language-label" [class.active]="isFrenchLanguage()">FR</span>
+      </div>
+    </div>
+    <mat-form-field appearance="fill">
+      <mat-label>{{ isFrenchLanguage() ? displayController.LOGIN.USERNAME.LABEL.FR : displayController.LOGIN.USERNAME.LABEL.EN }}</mat-label>
+      <input matInput [formControl]="username" value="this.getCredentialsRichPresence()" required>
+      <mat-error *ngIf="username.invalid && (username.dirty || username.touched)">
+        {{getUsernameErrorMessage()}}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>{{ this.isFrenchLanguage() ? displayController.LOGIN.PASSWORD.LABEL.FR : displayController.LOGIN.PASSWORD.LABEL.EN }}</mat-label>
+      <input matInput [formControl]="password" [type]="hidePassword ? 'password' : 'text'" required>
+      <mat-error *ngIf="password.invalid && (password.dirty || password.touched)">
+        {{getPasswordErrorMessage()}}
+      </mat-error>
+
+      <button mat-icon-button matSuffix (click)="switchHiddenPassword()" [attr.aria-label]="this.isFrenchLanguage() ? displayController.LOGIN.PASSWORD.HIDE.AREA_LABEL.FR : displayController.LOGIN.PASSWORD.HIDE.AREA_LABEL.EN" [attr.aria-pressed]="hidePassword">
+        <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="submitLogin()" [disabled]="!isValidLoginButton()" #connectionButton>
+      {{ this.isFrenchLanguage() ? 'Se connecter' : 'Log in' }}
+    </button>
+  </form>
+</section>

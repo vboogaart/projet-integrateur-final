@@ -1,0 +1,90 @@
+{
+    "dashboard": {
+        "title": "Tableau de bord",
+        "listView": "Vue en liste",
+        "gridView": "Vue en grille"
+    },
+    "auth": {
+        "login": "Se connecter",
+        "username": "Nom d'utilisateur",
+        "password": "Mot de passe",
+        "invalidUsername": "Nom d'utilisateur invalide",
+        "invalidPassword": "Mot de passe invalide",
+        "hidePassword": "Cacher le mot de passe",
+        "logout": "Se déconnecter"
+    },
+    "file": {
+        "add": "Ajouter un fichier",
+        "search": "Rechercher un fichier...",
+        "number": "Fichier #",
+        "sizeUnit": "Mo",
+        "author": "Auteur.e",
+        "name": "Nom",
+        "uploadDate": "Date d'envoi",
+        "size": "Taille",
+        "status": "Statut",
+        "uploadSucceeded": "Le fichier a été téléversé avec succès",
+        "uploadFailed": "Une erreur est survenue lors du téléversement du fichier"
+    },
+    "fileProcessStatus": {
+        "In Preprocessing": "En prétraitement",
+        "Waiting for preprocessing": "En attente de prétraitement",
+        "In Inference": "En inférence",
+        "Waiting for Inference": "En attente d'inférence",
+        "Generating report": "Génération de rapport",
+        "Success": "Succès",
+        "Inference: fetching attributions": "Inférence : récupération des attributions",
+        "Inference: doing inference": "Inférence : réalisation de l'inférence",
+        "Inference: computing labels": "Inférence : calcul des étiquettes",
+        "Inference: saving inference results": "Inférence : sauvegarde des résultats d'inférence",
+        "Preprocessing: saving-file": "Prétraitement : sauvegarde du fichier",
+        "Preprocessing: converting-file-to-text": "Prétraitement : conversion du fichier en texte",
+        "Preprocessing: analysing word document": "Prétraitement : analyse du document Word",
+        "Preprocessing: extracting text from word document": "Prétraitement : extraction du texte du document Word",
+        "Preprocessing: saving extracted text": "Prétraitement : sauvegarde du texte extrait",
+        "Preprocessing: extracting pdf words": "Prétraitement : extraction des mots du PDF",
+        "Preprocessing: doing OCR on pdf pages": "Prétraitement : OCR sur les pages du PDF",
+        "Inference: Constructing Reference Sequence": "Inférence : construction de la séquence de référence",
+        "Inference: Packaging Attributions": "Inférence : emballage des attributions",
+        "Inference: Constructing Attributions": "Inférence : construction des attributions",
+        "Inference: Calculating token attribution norm": "Inférence : calcul de la norme d'attribution des jetons",
+        "Inference: Normalising tokens": "Inférence : normalisation des jetons",
+        "Translation: Text data is being translated into english": "Traduction : les données textuelles sont en cours de traduction en anglais"
+    },
+    "fileErrorStatus": {
+        "unsupportedLanguage": "Erreur: Language non supporté",
+        "wrongJsonFormat": "Erreur: JSON n'a pas le bon format",
+        "wrongPreprocessFileType": "Erreur: Le fichier prétraité n'a pas le bon type",
+        "unknown": "Erreur: Inconnue",
+        "EMPTY_FILE" : "Erreur: le fichier ne contient pas de texte",
+        "BIG_FILE" : "Error: le fichier fourni contient trop de texte"
+    },
+    "download": {
+        "finalReport": "Télécharger le rapport final",
+        "pretrainingData": "Télécharger les données de prétraitement"
+    },
+    "agent": {
+        "brainInnov": "Agent de BrainInnov inc.",
+        "health": "Agent de la Santé"
+    },
+    "brainInnovAgent": "Agent de BrainInnov inc.",
+    "healthAgent": "Agent de la santé",
+    "comments": {
+        "title": "Ajouter des commentaires",
+        "tooltip": "Ajouter des commentaires au rapport",
+        "modelPrediction": "Le modèle a prédit que le patient a un ",
+        "lungCancer": "cancer du poumon",
+        "withProbability": "avec une probabilité de",
+        "incorrectPredictionText": "Si vous pensez que la prédiction est incorrecte, veuillez sélectionner une autre prédiction et préciser le nom de la pathologie.",
+        "selectPrediction": "Sélectionner une prédiction",
+        "specifyPathologyName": "Préciser le nom de la pathologie",
+        "addCommentsOnReport": "Ajouter un ou plusieurs commentaires concernant le rapport de prédictions final du document",
+        "confirm": "Ajouter",
+        "cancel": "Annuler",
+        "placeholder": "1. Commentaire 1\n2. Commentaire 2\n ...",
+        "success": "Les commentaires ont été ajoutés avec succès",
+        "error": "Une erreur est survenue lors de l'ajout des commentaires"
+    },
+    "lungCancer": "Cancer du poumon",
+    "other": "Autre"
+}

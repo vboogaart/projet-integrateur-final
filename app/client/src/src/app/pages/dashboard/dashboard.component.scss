@@ -1,0 +1,364 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+#dashboard {
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+#main-view {
+  flex: 1;
+}
+
+#dashboard > header {
+  display: flex;
+  flex: 1;
+  flex-grow: 0.5;
+  flex-direction: row;
+  justify-content: space-around;
+  text-align: center;
+  align-items: center;
+  vertical-align: middle;
+  animation: fadeIn 1.5s ease-out forwards;
+  background: linear-gradient(to bottom, black, black, black, black, white);
+  height: 100%;
+  width: 100%;
+  color: white;
+  padding: 10px;
+  padding-bottom: 40px;
+}
+
+#dashboard > header h1 {
+  font-family: 'Times New Roman', cursive;
+  font-size: 400%;
+  margin-top: 1.25%;
+  min-width: 100%;
+  width: 100%;
+}
+
+#dashboard > header h2 {
+  color: white;
+  animation: glowPulse 5s infinite alternate ease-in-out;
+  font-family: Consolas, monaco, monospace;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    text-shadow: 0 0 8px #ffffff, 0 0 12px #ffffff, 0 0 24px #eeeeee;
+  }
+  50% {
+    text-shadow: 0 0 15px #ffffff, 0 0 20px #ffffff, 0 0 30px #eeeeee;
+  }
+}
+
+#logoutButton {
+  animation: fadeIn 1.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: left;
+  text-align: left;
+  min-width: 50%;
+  min-height: 60%;
+  box-shadow: 10px 10px 5px grey;
+  padding: 3%;
+  border: 1px groove black;
+}
+
+.desc {
+  font-weight: bold;
+  margin-right: 10%;
+}
+
+.file-id-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  border: 1px groove grey;
+  font-weight: bold;
+  font-family: 'Arial Black', Gadget, sans-serif;
+  font-size: 1.5em;
+  padding: 3%;
+  border-radius: 5px;
+}
+
+@keyframes eternalBlob {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+.status-in-preprocessing, .status-waiting-for-inference, .status-in-inference, .status-waiting-for-preprocessing, .status-generating-report {
+  // opacity: 0.5;
+  animation: eternalBlob 5s infinite;
+  justify-content: space-evenly;
+}
+
+.status-in-preprocessing, .status-in-inference, .status-waiting-for-preprocessing, .status-waiting-for-inference, .status-generating-report, .status-error, .status-success {
+  padding: 2%;
+  color: white;
+  font-family: Consolas, monaco, monospace;
+  font-size: 1em;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+ }
+
+ .status-error, .status-success {
+  justify-content: center;
+ }
+
+.status-in-preprocessing {
+  background-color: orange;
+  color: black;
+}
+.status-in-inference {
+  background-color: yellow;
+  color: black;
+}
+
+.status-waiting-for-inference, .status-waiting-for-preprocessing {
+  background-color: rgb(119, 116, 127);
+}
+
+.status-generating-report {
+  background-color: blue;
+}
+
+.status-success {
+  background-color: green;
+}
+
+.status-error {
+  background-color: red;
+  color: white;
+}
+
+
+.wrapper {
+  display: flex;
+  flex-direction: row;
+  text-align: left;
+  align-items: center;
+}
+
+.wrapper-icon {
+  flex: 0.33;
+}
+
+.wrapper-description {
+  font-weight: bold;
+  flex: 1;
+}
+
+.wrapper-content {
+  flex: 1;
+}
+
+.logo-task-completed {
+  margin-right: 2%;
+  margin-left: 2%;
+  animation: rotateThenScale 2s ease-in-out forwards infinite;
+}
+
+@keyframes rotateThenScale {
+  0%, 50% {
+    transform: rotate(0deg);
+  }
+  25%, 50% {
+    transform: rotate(360deg);
+  }
+  50%, 100% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+#controls {
+  animation: fadeIn 1.8s ease-out forwards;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  vertical-align: center;
+  align-items: center;
+  padding-left: 10%;
+  padding-right: 40%;
+}
+
+.file-input {
+  display: none;
+}
+
+#search {
+  min-width: 200%;
+  width: 400%;
+  padding: 2%;
+}
+
+#search #search-label {
+  font-size: 1.15em;
+}
+
+#search #search-label #search-icon {
+  margin-right: 1%;
+}
+
+.search-option {
+  font-size: 1em;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  height: 100%;
+  text-align: center;
+}
+
+.search-option span {
+  padding: 5%;
+  white-space: wrap;
+}
+
+.menu-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.file-status-title {
+  font-weight: bold;
+}
+
+.language-toggle, .viewmodel-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .language-label, .viewmodel-label {
+    font-weight: bold;
+    margin: 0 8px;
+  }
+}
+
+@keyframes languageFireEffect {
+  0% {
+    color: white;
+    text-shadow: none;
+  }
+  50% {
+    color: red;
+    text-shadow: 0 0 10px red, 0 0 20px indianred;
+  }
+  100% {
+    color: white;
+    text-shadow: none;
+  }
+}
+
+@keyframes viewModelFireEffect {
+  0% {
+    color: black;
+    text-shadow: none;
+  }
+  50% {
+    color: red;
+    text-shadow: 0 0 10px red, 0 0 20px indianred;
+  }
+  100% {
+    color: black;
+    text-shadow: none;
+  }
+}
+
+.active-translate {
+  animation: languageFireEffect 5s infinite;
+}
+
+.active-viewmodel {
+  animation: viewModelFireEffect 5s infinite;
+}
+
+#main-title-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  min-width: 20%;
+}
+
+.options-menu-dropdown {
+  text-wrap: wrap;
+  height: 120%;
+  line-height: 120%;
+  padding: 3%;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+#list-view {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  vertical-align: middle;
+  margin-top: 3%;
+  margin-bottom: 3%;
+}
+
+.mat-cell, .mat-header-cell {
+  text-align: center;
+  padding: 25px;
+}
+
+.column-size .mat-cell,
+.column-size .mat-header-cell {
+  max-width: 30%;
+  min-width: 15%;
+}
+
+.mat-cell mat-icon, .mat-header-cell mat-icon {
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.reset-offsets {
+  margin: 0;
+  padding: 0;
+}
+
+.list-download {
+  margin-left: 5%;
+}
+
+.download-column {
+  text-align: center;
+  padding-left: 2%;
+  font-size: 1em;
+}

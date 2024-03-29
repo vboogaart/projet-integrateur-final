@@ -139,9 +139,9 @@ export class StatusHandlerService {
   """  
   */
   getStatus(id: string): string {
-    if (!this.currentStatus.hasOwnProperty(id) && this.lastStatus.hasOwnProperty(id)) return this.getStatusText(this.lastStatus[id]);
+    if (!this.currentStatus.hasOwnProperty(id) && this.lastStatus.hasOwnProperty(id)) return this.lastStatus[id];
       
-    return this.getStatusText(this.currentStatus[id]);
+    return this.currentStatus[id];
   }
 
 /*
@@ -195,7 +195,11 @@ processQueue(id: string): void {
       case FileProcessStatus.SAVING_TEXT:
       case FileProcessStatus.EXTRACTING_PDF:
       case FileProcessStatus.OCR:
+<<<<<<< Updated upstream
       case FileProcessStatus.TRANSLATION:
+=======
+        case FileProcessStatus.TRANSLATION:
+>>>>>>> Stashed changes
           return '2';
       case FileProcessStatus.WAITING_FOR_INFERENCE:
       case FileProcessStatus.ATTRIBUTIONS:
@@ -239,6 +243,7 @@ processQueue(id: string): void {
     }
   }
 
+<<<<<<< Updated upstream
    /*
   """
    returns the text asscociated for the status and the user language
@@ -332,6 +337,8 @@ processQueue(id: string): void {
         return '';
     }
   }
+=======
+>>>>>>> Stashed changes
 }
 
 
