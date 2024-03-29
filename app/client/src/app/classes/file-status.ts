@@ -27,18 +27,6 @@ export enum FileProcessStatus {
   NORMALISING_TOKENS = "Inference: Normalising tokens",
   TRANSLATION = "Translation: Text data is being translated into english"
 
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 export enum FileErrorStatus {
