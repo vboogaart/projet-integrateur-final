@@ -165,6 +165,7 @@ def callback(ch, method, properties, body):
                 file_id=file_id,
                 error=error,
             )
+            return
     
         elif result["id"] is None:
             reject_message(ch, method) # The error is not user based
@@ -176,6 +177,7 @@ def callback(ch, method, properties, body):
     else:
         parsed = parse_json(file_content)
         save_data(parsed['text'], preprocess_req["id"])
+
 
     send_to_translation_queue(
         channel=channel,
