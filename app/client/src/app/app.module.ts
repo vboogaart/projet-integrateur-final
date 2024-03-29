@@ -16,6 +16,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { LanguageSelectorComponent } from './components/language-selector/language-selector.component';
+import { ConfirmationDialogComponent } from './components/confirmation-dialog/confirmation-dialog.component';
 
 @NgModule({
   declarations: [
@@ -24,6 +25,7 @@ import { LanguageSelectorComponent } from './components/language-selector/langua
     DashboardComponent,
     CommentDialogComponent,
     LanguageSelectorComponent,
+    ConfirmationDialogComponent,
   ],
   imports: [
     BrowserModule,

@@ -69,6 +69,10 @@ export class StorageService {
     return this.http.post(`${STORAGE_URL}/preprocess`, formData, { responseType: 'text' });
   }
 
+  public deleteFile(fileId: string): Observable<void> {
+    return this.http.delete<void>(`${STORAGE_URL}/files/${fileId}`);
+  }
+
   public downloadReport(reportId: string): Observable<Blob> {
     return this.downloadFileBlob(`${STORAGE_URL}/reports/${reportId}`);
   }

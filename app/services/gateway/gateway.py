@@ -182,6 +182,14 @@ def get_files_metadata():
     LOGGER.info(f'Get all files metadata {req.content}')
     return jsonify(req.json()), req.status_code
 
+@app.route('/files/<file_id>', methods=['DELETE']) # Module: WRITE API
+@cross_origin()
+@check_access(Role.HEALTHAGENT)
+def delete_file(file_id:str):
+    LOGGER.info(f'Delete file with id {file_id}')
+    req = requests.delete(f'http://{WRITE_API_URL}/delete_file_metadata', json={"id": file_id})
+    return jsonify(req.json()), req.status_code
+
 @app.route('/file_metadata/<filename>', methods=['GET']) # Module: READ API
 @cross_origin()
 @check_access(Role.HEALTHAGENT)

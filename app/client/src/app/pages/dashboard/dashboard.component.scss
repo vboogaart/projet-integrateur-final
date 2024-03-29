@@ -23,10 +23,10 @@ html, body {
   animation: fadeIn 1.5s ease-out forwards;
   background: linear-gradient(to bottom, black, black, black, black, white);
   height: 100%;
-  width: 100%;
   color: white;
   padding: 10px;
   padding-bottom: 40px;
+  overflow: hidden;
 }
 
 #dashboard > header h1 {
@@ -203,6 +203,7 @@ html, body {
   align-items: center;
   padding-left: 10%;
   padding-right: 40%;
+  overflow: hidden;
 }
 
 .file-input {
@@ -363,4 +364,16 @@ html, body {
   text-align: center;
   padding-left: 2%;
   font-size: 1em;
+}
+
+.add-comment-icon {
+  color: orange;
+}
+
+.download-icon {
+  color: blue;
+}
+
+.delete-icon {
+  color: orangered;
 }

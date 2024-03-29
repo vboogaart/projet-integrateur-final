@@ -15,6 +15,7 @@
     },
     "file": {
         "add": "Ajouter un fichier",
+        "deleteTitle": "Supprimer le fichier",
         "search": "Rechercher un fichier...",
         "number": "Fichier #",
         "sizeUnit": "Mo",
@@ -24,7 +25,12 @@
         "size": "Taille",
         "status": "Statut",
         "uploadSucceeded": "Le fichier a été téléversé avec succès",
-        "uploadFailed": "Une erreur est survenue lors du téléversement du fichier"
+        "uploadFailed": "Une erreur est survenue lors du téléversement du fichier",
+        "confirmDelete": "Êtes-vous sûr de vouloir supprimer le fichier ",
+        "delete": "Supprimer",
+        "cancel": "Annuler",
+        "deleteSucceeded": "Le fichier a été supprimé avec succès",
+        "deleteFailed": "Une erreur est survenue lors de la suppression du fichier"
     },
     "fileProcessStatus": {
         "In Preprocessing": "En prétraitement",
@@ -60,6 +66,7 @@
         "BIG_FILE" : "Error: le fichier fourni contient trop de texte"
     },
     "download": {
+        "title": "Télécharger",
         "finalReport": "Télécharger le rapport final",
         "pretrainingData": "Télécharger les données de prétraitement"
     },
@@ -71,7 +78,7 @@
     "healthAgent": "Agent de la santé",
     "comments": {
         "title": "Ajouter des commentaires",
-        "tooltip": "Ajouter des commentaires au rapport",
+        "tooltip": "Ajouter des commentaires",
         "modelPrediction": "Le modèle a prédit que le patient a un ",
         "lungCancer": "cancer du poumon",
         "withProbability": "avec une probabilité de",
@@ -115,5 +122,7 @@
     "wrongPreprocessFileType": "Erreur: Le fichier prétraité n'a pas le bon type",
     "unknown": "Erreur: Inconnue",
     "EMPTY_FILE" : "Erreur: le fichier ne contient pas de texte",
-    "BIG_FILE" : "Erreur: le fichier fourni contient trop de texte"
+    "BIG_FILE" : "Erreur: le fichier fourni contient trop de texte",
+    "delete": "Supprimer",
+    "refresh": "Rafraîchir"
 }

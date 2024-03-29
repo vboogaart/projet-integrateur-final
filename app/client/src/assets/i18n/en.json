@@ -15,6 +15,7 @@
     },
     "file": {
         "add": "Add File",
+        "deleteTitle": "Delete File",
         "search": "Search a file...",
         "number": "File #",
         "sizeUnit": "MB",
@@ -24,7 +25,12 @@
         "size": "Size",
         "status": "Status",
         "uploadSucceeded": "FileData uploaded successfully",
-        "uploadFailed": "An error occurred while uploading the file"
+        "uploadFailed": "An error occurred while uploading the file",
+        "confirmDelete": "Are you sure you want to delete the file ",
+        "delete": "Delete",
+        "cancel": "Cancel",
+        "deleteSucceeded": "FileData deleted successfully",
+        "deleteFailed": "An error occurred while deleting the file"
     },
     "fileProcessStatus": {
         "In Preprocessing": "In Preprocessing",
@@ -61,6 +67,7 @@
         "unknown": "Error: Unknown"
     },
     "download": {
+        "title": "Download",
         "finalReport": "Download final report",
         "pretrainingData": "Download pretraining data"
     },
@@ -70,7 +77,7 @@
     },
     "comments": {
         "title": "Add comments",
-        "tooltip": "Add comments to the final report",
+        "tooltip": "Add comments",
         "modelPrediction": "The model predicts that the patient has a ",
         "lungCancer": "lung cancer ",
         "withProbability": "with a probability of ",
@@ -115,5 +122,7 @@
     "wrongPreprocessFileType": "Error: The preprocessed file is not in a supported format",
     "EMPTY_FILE" : "Error: the given file contains no text",
     "BIG_FILE" : "Error: The given file is too big to be examined",
-    "unknown": "Error: Unknown"
+    "unknown": "Error: Unknown",
+    "delete": "Delete",
+    "refresh": "Refresh"
 }
