@@ -195,11 +195,7 @@ processQueue(id: string): void {
       case FileProcessStatus.SAVING_TEXT:
       case FileProcessStatus.EXTRACTING_PDF:
       case FileProcessStatus.OCR:
-<<<<<<< Updated upstream
       case FileProcessStatus.TRANSLATION:
-=======
-        case FileProcessStatus.TRANSLATION:
->>>>>>> Stashed changes
           return '2';
       case FileProcessStatus.WAITING_FOR_INFERENCE:
       case FileProcessStatus.ATTRIBUTIONS:
@@ -243,102 +239,6 @@ processQueue(id: string): void {
     }
   }
 
-<<<<<<< Updated upstream
-   /*
-  """
-   returns the text asscociated for the status and the user language
-  Returns
-  -------
-  string
-      status text
-  """  
-  */
-  // TODO: Change this to use the translation service
-  private getStatusText(status: FileStatus): string {
-    
-    switch (status) {
-      case FileProcessStatus.IN_PREPROCESSING:
-        if (this.isFrenchLanguage()) return 'En prétraitement...';
-        return 'In preprocessing...';
-      case FileProcessStatus.SAVING_FILE:
-        if (this.isFrenchLanguage()) return 'Prétraitement: sauvegarde des fichiers';
-        return FileProcessStatus.SAVING_FILE;
-      case FileProcessStatus.CONVERTING_FILE:
-        if (this.isFrenchLanguage()) return 'Prétraitement: convertissement des fichiers en texte';
-        return FileProcessStatus.CONVERTING_FILE;
-      case FileProcessStatus.WORD_DOCUMENT:
-          if (this.isFrenchLanguage()) return 'Prétraitement: Analyse du document Word';
-          return FileProcessStatus.WORD_DOCUMENT;
-      case FileProcessStatus.WORD_DOCUMENT:
-            if (this.isFrenchLanguage()) return 'En inférence...';
-            return 'In inference...';
-      case FileProcessStatus.OCR:
-        if (this.isFrenchLanguage()) return "Prétraitement: Reconnaissance Optique de Caractères";
-        return 'Preprocessing: doing OCR on pdf pages';
-      case FileProcessStatus.EXTRACTING_PDF:
-          if (this.isFrenchLanguage()) return "Prétraitement: Extraction des mots du fichier pdf";
-          return 'Preprocessing: extracting pdf words';
-      case FileProcessStatus.TRANSLATION:
-          if (this.isFrenchLanguage()) return "Translation: Texte en cours de traduction en anglais";
-          return 'Translation: Text data is being translated into english';
-      case FileProcessStatus.LABELS:
-            if (this.isFrenchLanguage()) return "Inférence: calculs des labels";
-            return 'Inference: computing labels';
-      case FileProcessStatus.ATTRIBUTIONS:
-              if (this.isFrenchLanguage()) return "Inférence: calculs des attributions";
-              return 'Inference: fetching attributions';
-      case FileProcessStatus.SAVING_RESULTS:
-                if (this.isFrenchLanguage()) return "Inférence: sauvegarde des résultats de l'inference";
-                return 'Inference: saving inference results';
-      case FileProcessStatus.ATTRIBUTES_NORM:
-          if (this.isFrenchLanguage()) return "Inférence: calcul de la norme d'attribution";
-          return 'Inference: Calculating token attribution norm';
-      case FileProcessStatus.NORMALISING_TOKENS:
-          if (this.isFrenchLanguage()) return "Inférence: normalisation des tokens";
-          return 'Inference: Normalising tokens';
-      case FileProcessStatus.INFERENCE:
-            if (this.isFrenchLanguage()) return "Inférence: éxécution de l'inférence";
-            return 'Inference: making inference';
-      case FileProcessStatus.EXTRACT_WORD:
-            if (this.isFrenchLanguage()) return "Prétraitement: Analyse du document Word";
-            return 'Preprocessing: analysing word document';
-      case FileProcessStatus.WAITING_FOR_INFERENCE:
-        if (this.isFrenchLanguage()) return 'En attente d\'inférence...';
-        return 'Waiting for inference...';
-      case FileProcessStatus.GENERATING_REPORT:
-        if (this.isFrenchLanguage()) return 'Génération du rapport...';
-        return 'Generating report...';
-      case FileProcessStatus.SUCCESS:
-        if (this.isFrenchLanguage()) return 'Succès';
-        return 'Success';
-      case FileProcessStatus.REFERENCE_SEQUENCE:
-        if (this.isFrenchLanguage()) return 'Inférence: Construction de la séquence de référence';
-        return 'Inference: Constructing Reference Sequence';
-      case FileProcessStatus.PACKAGING_ATTRIBUTIONS:
-        if (this.isFrenchLanguage()) return 'Inférence: Emballage des attributions';
-        return 'Inference: Packaging Attributions';
-      case FileProcessStatus.CONSTRUCTING_ATTRIBUTES:
-        if (this.isFrenchLanguage()) return 'Inférence: Construction des attributions';
-        return 'Inference: Constructing Attributions';
-      case FileErrorStatus.LANGUAGE_NOT_SUPPORTED:
-        if (this.isFrenchLanguage()) return 'Erreur: Language non supporté';
-        return 'Error: Language not supported';
-      case FileErrorStatus.WRONG_PREPROCESS_JSON_FORMAT:
-        if (this.isFrenchLanguage()) return "Erreur: JSON n'a pas le bon format";
-        return "Error: JSON does not have the correct format";
-      case FileErrorStatus.WRONG_PREPROCESS_FILE_TYPE:
-        if (this.isFrenchLanguage()) return "Erreur: Le fichier prétraité n'a pas le bon type";
-        return 'Error: The preprocessed file is not in a supported format';
-      case FileErrorStatus.UNKNOWN:
-        if (this.isFrenchLanguage()) return 'Erreur: Inconnue';
-        return 'Error: Unknown';
-      
-      default:
-        return '';
-    }
-  }
-=======
->>>>>>> Stashed changes
 }
 
 
