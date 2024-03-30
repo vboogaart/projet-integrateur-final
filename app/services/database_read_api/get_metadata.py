@@ -2,6 +2,8 @@ from pymongo import MongoClient
 from pymongo.database import Database
 import os
 
+from logger import setup_logger
+logger = setup_logger(name=__name__)
 """
 Process a get data request
 

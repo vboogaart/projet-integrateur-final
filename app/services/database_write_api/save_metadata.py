@@ -5,7 +5,6 @@ import uuid
 import jsonschema
 from schemas import FILE_METADATA_JSON_SCHEMA
 from logger  import setup_logger
-
 logger = setup_logger(__name__)
 
 """
@@ -84,10 +83,4 @@ Args:
 def execute_request(request_data: dict, db: Database) -> None:
     if not request_data.get("id"):
         request_data["id"] = str(uuid.uuid4())
-    
-    collection = db["file_metadata"]
-
-    if collection.find_one_and_update({"id": request_data["id"]}, {"$set": request_data}):
-        return
-    
-    collection.insert_one(request_data)
+    db["file_metadata"].update_one({"id": request_data.get("id")}, {"$set": request_data}, upsert=True)

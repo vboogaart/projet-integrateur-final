@@ -7,6 +7,7 @@ export interface FileData {
   uploadedDate: string;
   size: number;
   status: FileStatus;
+  completion: number;
 }
 
 export interface FileMetadata {
@@ -16,4 +17,5 @@ export interface FileMetadata {
   date_upload: string;
   file_size: number;
   status: string;
+  completion: number
 }

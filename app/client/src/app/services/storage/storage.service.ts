@@ -47,6 +47,7 @@ export class StorageService {
       uploadedDate: formatDate(metadata.date_upload, 'shortDate', 'en-US'),
       size: metadata.file_size,
       status: metadata.status as FileStatus,
+      completion: metadata.completion
     }
   }
 

@@ -19,3 +19,4 @@ models/public/test-results
 models/*/data/**
 models/*/config.json
 models/*/*.bin
+tests/data

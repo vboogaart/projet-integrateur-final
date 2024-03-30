@@ -16,10 +16,11 @@ import { timer } from "rxjs";
 import { MatDialog } from "@angular/material/dialog";
 import { CommentDialogComponent } from "@app/components/comment-dialog/comment-dialog.component";
 import { ReportService } from "@app/services/report/report.service";
+import { StatusHandlerService } from "@app/services/status-handler/status-handler.service";
 import { TranslateService } from "@ngx-translate/core";
 import { ConfirmationDialogComponent } from "@app/components/confirmation-dialog/confirmation-dialog.component";
 
-const TIME_INTERVAL = 10 * 1000;
+const TIME_INTERVAL = 1000 * 10;
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
@@ -64,6 +65,7 @@ export class DashboardComponent implements OnInit {
     private readonly snackbarService: SnackbarService,
     private readonly reportService: ReportService,
     private readonly dialog: MatDialog,
+    private readonly statusService: StatusHandlerService,
     private readonly translateService: TranslateService,
   ) {
     // TODO link this... this.checkAuthentication();
@@ -79,7 +81,14 @@ export class DashboardComponent implements OnInit {
       }),
     );
   }
-  
+  ngOnInit(): void {
+    // Call a function every second
+    setInterval(() => {
+      for (let i = 0; i < this.FILES.length; i++) {
+        this.statusService.processQueue(this.FILES[i].id)
+      }
+    }, 2000);
+  }
   ngAfterViewInit() {
     this.animateRoleText();
   }
@@ -110,91 +119,42 @@ export class DashboardComponent implements OnInit {
     }
   }
 
+  setStatusClass(status: FileStatus): string {
+    return this.statusService.setStatusClass(status)
+  }
   toggleLanguage(): void { // TODO refactor this, duplicata, in a component, but for now it's OK
     this.originalViewModelText = this.getViewModel();
     clearInterval(this.typeWriterInterval);
     this.animateRoleText();
   }
 
-  setStatusClass(status: FileStatus): string {
-    if (status in FileErrorStatus) {
-      return 'status-error';
-    }
-
-    switch (status) {
-      case FileProcessStatus.IN_PREPROCESSING:
-        return 'status-in-preprocessing';
-      case FileProcessStatus.WAITING_FOR_PREPROCESSING:
-        return 'status-waiting-for-preprocessing';
-      case FileProcessStatus.IN_INFERENCE:
-        return 'status-in-inference';
-      case FileProcessStatus.WAITING_FOR_INFERENCE:
-        return 'status-waiting-for-inference';
-      case FileProcessStatus.GENERATING_REPORT:
-        return 'status-generating-report';
-      case FileProcessStatus.SUCCESS:
-        return 'status-success';
-      default:
-        return '';
-    }
+  isInProgress(status: FileStatus): boolean {
+    return this.statusService.isInProgress(status)
   }
-
+  
   getIconForStatus(status: FileStatus): string {
-    if (status in FileErrorStatus) {
-      return 'error';
-    }
-
-    switch (status) {
-      case FileProcessStatus.SUCCESS:
-        return 'check_circle';
-      default:
-        return 'cog';
-    }
+    return this.statusService.getIconForStatus(status)
   }
+
+  printFileStatus(id: string): string {
+    return this.statusService.getStatus(id)
+  }
+
+  getTaskStatusId(fileStatus: FileStatus): string {
+    return this.statusService.getTaskStatusId(fileStatus)
+  }
+
 
   clearSearch() {
     this.search.reset();
     this.search.setValue('');
   }
 
-  isInProgress(status: FileStatus): boolean {
-    return status === FileProcessStatus.IN_PREPROCESSING ||
-           status === FileProcessStatus.WAITING_FOR_PREPROCESSING ||
-           status === FileProcessStatus.WAITING_FOR_INFERENCE ||
-           status === FileProcessStatus.IN_INFERENCE ||
-           status === FileProcessStatus.GENERATING_REPORT;
-  }
 
   isDone(status: FileStatus): boolean {
     return status === FileProcessStatus.SUCCESS || status in FileErrorStatus;
   }
 
-  printFileStatus(status: FileStatus): string {
-    switch (status) {
-      case FileProcessStatus.IN_PREPROCESSING:
-        return this.translateService.instant('fileProcessStatus.inPreprocessing');
-      case FileProcessStatus.WAITING_FOR_PREPROCESSING:
-        return this.translateService.instant('fileProcessStatus.waitingForPreprocessing');
-      case FileProcessStatus.IN_INFERENCE:
-        return this.translateService.instant('fileProcessStatus.inInference');
-      case FileProcessStatus.WAITING_FOR_INFERENCE:
-        return this.translateService.instant('fileProcessStatus.waitingForInference');
-      case FileProcessStatus.GENERATING_REPORT:
-        return this.translateService.instant('fileProcessStatus.generatingReport');
-      case FileProcessStatus.SUCCESS:
-        return this.translateService.instant('fileProcessStatus.success');
-      case FileErrorStatus.LANGUAGE_NOT_SUPPORTED:
-        return this.translateService.instant('fileErrorStatus.unsupportedLanguage');
-      case FileErrorStatus.WRONG_PREPROCESS_JSON_FORMAT:
-        return this.translateService.instant('fileErrorStatus.wrongJsonFormat');
-      case FileErrorStatus.WRONG_PREPROCESS_FILE_TYPE:
-        return this.translateService.instant('fileErrorStatus.wrongPreprocessFileType');
-      case FileErrorStatus.UNKNOWN:
-        return this.translateService.instant('fileErrorStatus.unknown');
-      default:
-        return '';
-    }
-  }
 
   convertDateToString(date: Date, forceFrench: boolean = false): string {
     const month = date.getMonth() + 1;
@@ -206,36 +166,11 @@ export class DashboardComponent implements OnInit {
     const isNeedingZeroOverflow = month < zeroOverflowMonthThreshold;
 
     const monthToString = isNeedingZeroOverflow ? '0' + month : month;
-
-    if (this.isFrenchLanguage() || forceFrench) return day + sep + monthToString + sep + year;
+    window.console.log(this.translateService.currentLang)
+    if (this.translateService.currentLang == "fr" || forceFrench) return day + sep + monthToString + sep + year;
     return monthToString + sep + day + sep + year;
   }
 
-  getTaskStatusId(fileStatus: FileStatus): string {
-    if (fileStatus in FileErrorStatus) {
-      return '';
-    }
-
-    switch (fileStatus) {
-      case FileProcessStatus.WAITING_FOR_PREPROCESSING:
-        return '1';
-      case FileProcessStatus.IN_PREPROCESSING:
-        return '2';
-      case FileProcessStatus.WAITING_FOR_INFERENCE:
-        return '3';
-      case FileProcessStatus.IN_INFERENCE:
-        return '4';
-      case FileProcessStatus.GENERATING_REPORT:
-      default:
-        return '5';
-    }
-  }
-
-  ngOnInit(): void {}
-
-  isFrenchLanguage(): boolean {
-    return this.translateService.currentLang === 'fr'; 
-  }
 
   logout(): void {
     this.authService.isAuthenticated$
@@ -279,29 +214,26 @@ export class DashboardComponent implements OnInit {
   }
 
   isDownloadMenuAvailable(file: FileData): boolean {
-    return this.authService.role === Role.BrainInnov || this.isFinalReportDownloadAvailable(file);
+    return this.authService.role === Role.BrainInnov || this.statusService.isFinalReportDownloadAvailable(file);
   }
 
   isCommentAvailable(file: FileData): boolean {
-    return this.isFinalReportDownloadAvailable(file) || this.isErrorInFile(file);
+    return this.statusService.isFinalReportDownloadAvailable(file) || this.isErrorInFile(file);
   }
 
   private isErrorInFile(file: FileData): boolean {
     return file.status in FileErrorStatus;
   }
 
-  private isFinalReportDownloadAvailable(file: FileData): boolean {
-    return file.status === FileProcessStatus.SUCCESS;
-  }
 
   getUserDownloadOptions(file: FileData): string[] {
     switch (this.authService.role) {
       case Role.BrainInnov:
-        if (this.isFinalReportDownloadAvailable(file)) return [this.printDownloadOption(FileDownloads.FINAL_REPORT), this.printDownloadOption(FileDownloads.PREPROCESSED)];
+        if (this.statusService.isFinalReportDownloadAvailable(file)) return [this.printDownloadOption(FileDownloads.FINAL_REPORT), this.printDownloadOption(FileDownloads.PREPROCESSED)];
         return [this.printDownloadOption(FileDownloads.PREPROCESSED)];
       case Role.Health:
       default:
-        if (this.isFinalReportDownloadAvailable(file)) return [this.printDownloadOption(FileDownloads.FINAL_REPORT)];
+        if (this.statusService.isFinalReportDownloadAvailable(file)) return [this.printDownloadOption(FileDownloads.FINAL_REPORT)];
         return [];
     }
   }
@@ -408,7 +340,10 @@ export class DashboardComponent implements OnInit {
         this.FILES = data.map(
             metadata => this.storageService.convertMetadataToFile(metadata)
           )
-
+          for (let i = 0; i < this.FILES.length; i++) {
+            this.statusService.updateStatus(this.FILES[i].id, this.FILES[i].status)
+          }
+        console.log(this.FILES)
         this.search.setValue(''); // To trigger list refresh on first load
       },
       error: (e) => { console.error(e);},
@@ -432,7 +367,7 @@ export class DashboardComponent implements OnInit {
     const name = file.name.toLowerCase();
     const size = file.size.toString();
     const date = file.uploadedDate;
-    const fileStatus = this.printFileStatus(file.status).toLowerCase();
+    const fileStatus = this.printFileStatus(file.id);
 
     if (!id || !author || !name || !size || !date || !fileStatus) return false;
 

@@ -139,7 +139,8 @@ FILE_METADATA_JSON_SCHEMA = {
         'status': { 'type': 'string' },
         'file_size': {'type': 'number'},
         'author': {'type': 'string'},
-        'date_upload':{'type':'string'}
+        'date_upload':{'type':'string'},
+        'completion': {'type': 'number'}
     },
     'required': ['id'],   
     "additionalProperties": False,

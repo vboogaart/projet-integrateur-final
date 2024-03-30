@@ -11,11 +11,13 @@ class FileError(Enum):
     LANGUAGE_NOT_SUPPORTED = 'LANGUAGE_NOT_SUPPORTED'
     WRONG_PREPROCESS_JSON_FORMAT = 'WRONG_PREPROCESS_JSON_FORMAT'
     WRONG_PREPROCESS_FILE_TYPE = 'WRONG_PREPROCESS_FILE_TYPE'
+    EMPTY_FILE = "EMPTY_FILE"
+    BIG_FILE = "BIG_FILE"
     UNKNOWN = 'UNKNOWN'
 
 def raise_file_error(file_id: str, error: FileError):
     try:
-        return requests.post(f'{WRITE_API_URL}/save_metadata', json={"status": error.value, "id": file_id })
+        return requests.post(f'{WRITE_API_URL}/save_metadata', json={"status": error.value, "id": file_id, "completion": 0 })
     except requests.exceptions.RequestException as e:
         LOGGER.error(f'Error writing file error: {e}')
         return None

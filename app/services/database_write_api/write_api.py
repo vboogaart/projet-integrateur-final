@@ -7,7 +7,6 @@ from save_translation import save_translation_wrapper
 from add_comments import insert_comments
 from delete_file_metadata import delete_file_metadata_wrapper
 from logger import setup_logger
-
 app = Flask(__name__)
 logger = setup_logger(name=__name__)
 

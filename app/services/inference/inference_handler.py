@@ -4,6 +4,8 @@ from captum.attr import GradientShap
 from captum.attr import configure_interpretable_embedding_layer, remove_interpretable_embedding_layer
 import torch
 from logger import setup_logger
+from task_progression import update_status
+from file_status import FileProcessStatus
 
 LOGGER = setup_logger(name=__name__)
 
@@ -58,18 +60,20 @@ class InferenceHandler:
 
         self.gs = GradientShap(foward_func)
 
-    def process(self, batch: list[str]) -> dict:
+    def process(self, batch: list[str], file_id: str) -> dict:
         """
         Processes a batch of text and returns the predictions and attributions.
 
         Args:
             batch (list[str]): The batch of text to process.
+            ids (list[str]): list of ids forming the batch.
 
         Returns:
             dict: A dictionary containing the predictions, attributions, errors, and attribution algorithm.
         """        
         predictions = self.predict(batch)
-        attributions, errors = self.get_attributions(batch)
+        update_status(file_id, FileProcessStatus.ATRIBUTIONS)
+        attributions, errors = self.get_attributions(batch, file_id)
         return [
             {
                 'prediction': prediction,
@@ -93,7 +97,7 @@ class InferenceHandler:
         LOGGER.debug('Computing batch predictions')
         return self.pipe(batch, **self.tokenizer_kwargs)
     
-    def get_attributions(self, batch):
+    def get_attributions(self, batch, file_id: str):
         """
         Computes the attributions for a batch of text.
 
@@ -126,13 +130,17 @@ class InferenceHandler:
                 return construct_ref_seq_inplace(input_ids, refs)
 
             for i, seq in enumerate(input_ids):
+                update_status(file_id, FileProcessStatus.REFERENCE_SEQUENCE, (i/ len(input_ids)) * 100)
                 construct_ref_seq_inplace(seq, refs[i])
         
             return refs
         
         def package_attribution(input_ids, attributions):
             packaged = []
+            i = 0
             for seq, seq_attr in zip(input_ids, attributions):
+                update_status(file_id, FileProcessStatus.PACKAGING_ATTRIBUTIONS,(i /len(input_ids) )* 100)
+                i += 1
                 current = []
                 tokens = self.tokenizer.convert_ids_to_tokens(seq)
                 for token, attribution in zip(tokens, seq_attr):
@@ -151,7 +159,7 @@ class InferenceHandler:
 
         ref_ids = construct_ref_seq(tokenized['input_ids'])
         emb_input_ids, emb_ref_ids = construct_embedded(tokenized['input_ids'], ref_ids)
-
+        update_status(file_id, FileProcessStatus.CONSTRUCTING_ATTRIBUTES)
         attributions, errors = self.gs.attribute(
             inputs=emb_input_ids,
             baselines=emb_ref_ids,
@@ -159,13 +167,13 @@ class InferenceHandler:
             target=self.model.config.label2id['LUNG_CANCER'],
             return_convergence_delta=True
         )
-        
         token_attributions = attributions.sum(dim=-1)
+        update_status(file_id, FileProcessStatus.ATTRIBUTES_NORM)
         token_attributions_norm = torch.norm(token_attributions, dim=-1)
+        update_status(file_id, FileProcessStatus.NORMALISING_TOKENS)
         token_attributions = torch.div(token_attributions, token_attributions_norm.reshape(-1, 1))
 
         remove_interpretable_embedding_layer(self.model, interpretable_embedding)
-
         return package_attribution(
             input_ids=tokenized['input_ids'],
             attributions=token_attributions.tolist()

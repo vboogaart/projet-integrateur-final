@@ -48,6 +48,7 @@ Example:
 def process_request(request_data : dict, db: Database) -> list:
     if not validate_request(request_data): return [400, "get data request params are not well formatted"]
     data = execute_request(request_data, db)
+    if not data: return [404, data]
     return [200, data]
 
 """
