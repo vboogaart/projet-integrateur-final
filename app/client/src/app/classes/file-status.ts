@@ -1,14 +1,11 @@
 export enum FileProcessStatus {
   WAITING_FOR_PREPROCESSING = 'Waiting for preprocessing',
-  IN_INFERENCE = 'In Inference',
-  WAITING_FOR_INFERENCE = 'Waiting for Inference',
   GENERATING_REPORT = 'Generating report',
   SUCCESS = 'Success',
   ATRIBUTIONS = "Inference: fetching attributions",
-  INFERENCE = "Inference: doing inference",
   LABELS = "Inference: computing labels",
   SAVING_RESULTS = "Inference: saving inference results",
-  SAVING_FILE = "reprocessing: saving-file",
+  SAVING_FILE = "Preprocessing: saving-file",
   CONVERTING_FILE = "Preprocessing: converting-file-to-text",
   WORD_DOCUMENT = "Preprocessing: analysing word document",
   EXTRACT_WORD = "Preprocessing: extracting text from word document",
@@ -25,8 +22,7 @@ export enum FileProcessStatus {
   CONSTRUCTING_ATTRIBUTES = "Inference: Constructing Attributions",
   ATTRIBUTES_NORM = "Inference: Calculating token attribution norm",
   NORMALISING_TOKENS = "Inference: Normalising tokens",
-  TRANSLATION = "Translation: Text data is being translated into english"
-
+  NONE=""
 }
 
 export enum FileErrorStatus {

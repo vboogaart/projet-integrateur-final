@@ -42,13 +42,17 @@ def convert_image_pdf(path: str) -> str:
         str: Extracted text from the images in the PDF.
     """
     LOGGER.info("EXTRACTING_PDF_IMAGES...")
-    images = convert_to_image(path)
-    text = ''
-    for image_path in images:
-        results = do_image_ocr(image_path)
-        for result in results[0]:
-            text += result[1][0]
-    return text
+    try :
+        images = convert_to_image(path)
+        text = ''
+        for image_path in images:
+            results = do_image_ocr(image_path)
+            for result in results[0]:
+                text += result[1][0]
+        return text
+    except Exception as e:
+        LOGGER.error(f'Error extracting pdf images: {e}')
+        return None
 
 def convert_to_image(path: str) -> list:
     """
