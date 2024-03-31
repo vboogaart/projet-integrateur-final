@@ -231,7 +231,7 @@ text_splitter = RecursiveCharacterTextSplitter(
     is_separator_regex=False,
 )
 
-channel.basic_qos(prefetch_count=BATCH_SIZE)
+channel.basic_qos(prefetch_count=1) # Used to process one message at time on worker
 channel.basic_consume(
     queue=os.environ['INFERENCE_QUEUE'],
     on_message_callback=lambda ch, method, properties, body: handle_message(ch, method, properties, body),
