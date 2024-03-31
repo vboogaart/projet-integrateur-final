@@ -30,7 +30,6 @@ export class StatusHandlerService {
     }
 
     switch (status) {
-      case FileProcessStatus.IN_PREPROCESSING:
       case FileProcessStatus.SAVING_FILE:
       case FileProcessStatus.CONVERTING_FILE:
       case FileProcessStatus.WORD_DOCUMENT:
@@ -73,8 +72,7 @@ export class StatusHandlerService {
   """  
   */
   isInProgress(status: FileStatus): boolean {
-    return status === FileProcessStatus.IN_PREPROCESSING ||
-           status === FileProcessStatus.WAITING_FOR_PREPROCESSING ||
+    return status === FileProcessStatus.WAITING_FOR_PREPROCESSING ||
            status === FileProcessStatus.WAITING_FOR_INFERENCE ||
            status === FileProcessStatus.SAVING_FILE ||
            status === FileProcessStatus.CONVERTING_FILE ||
@@ -187,7 +185,6 @@ processQueue(id: string): void {
     switch (fileStatus) {
       case FileProcessStatus.WAITING_FOR_PREPROCESSING:
           return '1';
-      case FileProcessStatus.IN_PREPROCESSING:
       case FileProcessStatus.SAVING_FILE:
       case FileProcessStatus.CONVERTING_FILE:
       case FileProcessStatus.WORD_DOCUMENT:

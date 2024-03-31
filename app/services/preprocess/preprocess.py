@@ -1,11 +1,10 @@
 import pika
 import os
-import time
-import jsonschema
 import json
+import jsonschema
 from schemas import PREPROCESSING_JSON_SCHEMA, TREATED_DATA_JSON_SCHEMA
 from logger import setup_logger
-from convert_file import convert_file, parse_json, is_req_valid, save_data
+from convert_file import convert_file, save_data
 from file_error import raise_file_error, FileError
 import requests
 from task_progression import update_status
@@ -158,21 +157,14 @@ def callback(ch, method, properties, body):
         LOGGER.warning(result)
 
         if result.get("error"):
-            if result.get("error") == "NO_TEXT": error = FileError.EMPTY_FILE
-            else: error = FileError.BIG_FILE
-            reject_message(ch, method) # The error is not user based
             raise_file_error(
                 file_id=file_id,
-                error=error,
+                error=result["error"],
             )
-            return
-    
-        elif result["id"] is None:
-            reject_message(ch, method) # The error is not user based
-            raise_file_error(
-                file_id=file_id,
-                error=FileError.UNKNOWN,
-            )
+            if result["error"] == FileError.UNKNOWN:
+                reject_message(ch, method) # The error is not user based
+            else: 
+                ch.basic_ack(delivery_tag=method.delivery_tag)
             return
     else:
         parsed = parse_json(file_content)
@@ -191,6 +183,40 @@ def callback(ch, method, properties, body):
 
     ch.basic_ack(delivery_tag=method.delivery_tag)
 
+def parse_json(body: str | bytes) -> dict | None:
+    """
+    Parse JSON data from a string or bytes.
+
+    Parameters:
+        body (str | bytes): The JSON data to parse.
+
+    Returns:
+        dict | None: The parsed JSON data if successful, None if parsing fails.
+    """
+    try:
+        return json.loads(body)
+    except ValueError as e:
+        LOGGER.error(f'Preprocessing msg not JSON: {e}')
+        return None
+
+def is_req_valid(req: dict, schema) -> bool:
+    """
+    Validate a request against a JSON schema.
+
+    Parameters:
+        req (dict): The request to validate.
+        schema: The JSON schema to validate against.
+
+    Returns:
+        bool: True if the request is valid according to the schema, False otherwise.
+    """
+    try:
+        jsonschema.validate(req, schema)
+        return True
+    except jsonschema.ValidationError as e:
+        LOGGER.error(f'Preprocessing Object Schema Validation Error {e.message}')
+        return False
+    
 channel.basic_qos(prefetch_count=1) # Used to process one message at time on worker
 channel.basic_consume(
     queue=os.environ['PREPROCESS_QUEUE'],

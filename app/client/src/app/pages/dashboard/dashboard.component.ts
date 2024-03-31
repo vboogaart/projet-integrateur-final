@@ -136,7 +136,7 @@ export class DashboardComponent implements OnInit {
     return this.statusService.getIconForStatus(status)
   }
 
-  printFileStatus(id: string): string {
+  getFileStatus(id: string): string {
     return this.statusService.getStatus(id)
   }
 
@@ -367,7 +367,7 @@ export class DashboardComponent implements OnInit {
     const name = file.name.toLowerCase();
     const size = file.size.toString();
     const date = file.uploadedDate;
-    const fileStatus = this.printFileStatus(file.id);
+    const fileStatus = this.getFileStatus(file.id);
 
     if (!id || !author || !name || !size || !date || !fileStatus) return false;
 
