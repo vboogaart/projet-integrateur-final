@@ -1,7 +1,6 @@
 from pymongo import MongoClient
 from pymongo.database import Database
 import os
-import re
 
 
 """
@@ -9,7 +8,7 @@ Process a get data request
 
 Args:
     request_data (dict): The request data containing information for fetching the processed data.
-    db (pymongo.Database) default = None: the mongoDB database on which to execute the operation 
+    db (pymongo.Database) default = None: The MongoDB database on which to execute the operation.
 
 Returns:
     list: A list containing two elements:
@@ -25,8 +24,9 @@ def get_report_wrapper(request_data: dict, db: Database = None) -> dict:
     if not db:
         client = MongoClient(os.environ["DATABASE_ENDPOINT"])
         db = client[os.environ["DATABASE_NAME"]]
-    
+
     return process_request(request_data, db)
+
 
 """
 Process a get data request.
@@ -44,10 +44,12 @@ Example:
     >>> print(result)
     [200, [list of MongoDB documents in JSON]]
 """
-def process_request(request_data : dict, db:Database) -> list:
-    if not validate_request(request_data): return [400, "get data request params are not well formatted"]
+def process_request(request_data: dict, db: Database) -> list:
+    if not validate_request(request_data):
+        return [400, "get data request params are not well formatted"]
     data = execute_request(request_data, db)
     return [200, data]
+
 
 """
 Validate an fetch request.
@@ -65,6 +67,7 @@ Example:
 def validate_request(request_data: dict) -> bool:
     return True
 
+
 """
 Executes the fetch data operation
 
@@ -80,7 +83,6 @@ def execute_request(request_data: dict, db: Database) -> list:
     return db["reports"].find(query, {"_id": 0})
 
 
-
 """
 Builds a dynamic query based on search parameters.
 
@@ -94,17 +96,22 @@ Example:
     >>> print(result)
     {"$and": [{id: 1}, {prediction_factors.lung_cancer: true}, {prediction_factors.liver_cancer: false}]}
 """
-def build_query(request_data : dict) -> dict:
+def build_query(request_data: dict) -> dict:
     operator = "$and"
-    if request_data.get("or"): operator = "$or"
+    if request_data.get("or"):
+        operator = "$or"
     query = {operator: []}
-    if request_data.get("id"): query[operator].append({"id": request_data.get("id") })
+    if request_data.get("id"):
+        query[operator].append({"id": request_data.get("id")})
     if request_data.get("prediction_factors"):
         for factor in request_data.get("prediction_factors").split(","):
             key, value = factor.split(":")
             query[operator].append({f"prediction_factors.{key}": {"$gt": float(value)}})
-    
-    if request_data.get("has_factor"): query[operator].append({f"prediction_factors.{request_data.get('has_factor')}": {"$exists": True}})
-    if request_data.get("probability"): query[operator].append({"prediction": {"$gt": float(request_data.get("probability"))}})
-    if not len(query[operator]): return {}
+
+    if request_data.get("has_factor"):
+        query[operator].append({f"prediction_factors.{request_data.get('has_factor')}": {"$exists": True}})
+    if request_data.get("probability"):
+        query[operator].append({"prediction": {"$gt": float(request_data.get("probability"))}})
+    if not len(query[operator]):
+        return {}
     return query

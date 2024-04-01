@@ -24,7 +24,7 @@ def get_color(value):
         return "rgba(255, 0, 0, {})".format(abs(value))
     else:
         return "rgba(255, 255, 255, 1.0)"
-    
+
 def generate_attributions_table(data, num_tokens=25):
     """
     Generate a table containing the tokens and their attributions.
@@ -38,10 +38,10 @@ def generate_attributions_table(data, num_tokens=25):
     """
     attributions = data["attributions"]
     sorted_attributions = sorted(attributions, key=lambda x: abs(x["attribution"]), reverse=True)[:num_tokens]
-    
+
     tokens = [item["token"] for item in sorted_attributions]
     attributions_values = [item["attribution"] for item in sorted_attributions]
-    
+
     table_data = {"Token": tokens, "Attribution": attributions_values}
     df = pd.DataFrame(table_data)
     return df
@@ -63,30 +63,33 @@ def generate_html_text(data, num_top_tokens=25):
     dom.append(f"<p>The used model, <strong>{data['model']}</strong>, predicts that the patient has:</p>")
     dom.append("<ul>")
     for label_info in data["results"]:
-        label = label_info["label"].replace("_", " ") 
+        label = label_info["label"].replace("_", " ")
         probability = label_info["score"]
         dom.append(f"<li>{label}: {probability:.2%}</li>")
     dom.append("</ul>")
-    dom.append(f"<p>The file was divided into {len(data['token_attributions'])} {'sections' if len(data['token_attributions']) > 1 else 'section'}, each of which was processed individually by the model.</p>")
+    dom.append(
+        f"<p>The file was divided into {len(data['token_attributions'])} \
+        {'sections' if len(data['token_attributions']) > 1 else 'section'}, \
+        each of which was processed individually by the model.</p>")
 
     dom.append("<h3>Word Importance</h3>")
     dom.append("<p>")
     dom.append("<strong>Legend: </strong>")
 
     dom.append("<span style='background-color: rgba(255, 0, 0, 1.0); "
-        "width: 10px; height: 10px; display: inline-block; "
-        "border: 1px solid black; margin-right: 5px;'></span> Negative"
-    )
+               "width: 10px; height: 10px; display: inline-block; "
+               "border: 1px solid black; margin-right: 5px;'></span> Negative"
+               )
 
     dom.append(" <span style='background-color: rgba(255, 255, 255, 1.0); "
-        "width: 10px; height: 10px; display: inline-block; "
-        "border: 1px solid black; margin-right: 5px;'></span> Neutral"
-    )
+               "width: 10px; height: 10px; display: inline-block; "
+               "border: 1px solid black; margin-right: 5px;'></span> Neutral"
+               )
 
     dom.append(" <span style='background-color: rgba(0, 255, 0, 1.0); "
-        "width: 10px; height: 10px; display: inline-block; "
-        "border: 1px solid black;'></span> Positive"
-    )
+               "width: 10px; height: 10px; display: inline-block; "
+               "border: 1px solid black;'></span> Positive"
+               )
 
     dom.append("</p>")
     dom.append("<p>")
@@ -106,14 +109,14 @@ def generate_html_text(data, num_top_tokens=25):
 
         dom.append("<h3>Attribution Information</h3>")
         dom.append(f"<p>The algorithm that has been used to compute the attributions is "
-            f"<strong>{attribution_info['attributionsAlgo']}</strong> "
-            f"and the global attributions error is {attribution_info['attributionsError']}</p>"
-        )
+                   f"<strong>{attribution_info['attributionsAlgo']}</strong> "
+                   f"and the global attributions error is {attribution_info['attributionsError']}</p>"
+                   )
 
         # ATTRIBUTIONS TABLE
         dom.append(f"<h3>Top {num_top_tokens} Tokens and Their Attributions</h3>")
         attributions_table = generate_attributions_table(attribution_info, num_top_tokens)
-        
+
         # Split the DataFrame into two equal parts
         half_len = len(attributions_table) // 2
         table1 = attributions_table.iloc[:half_len]
@@ -130,7 +133,9 @@ def generate_html_text(data, num_top_tokens=25):
         dom.append("<div style='flex: 1; margin-right: 10px;'>")
         dom.append("<style>")
         dom.append("th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }")
-        dom.append("table { border-collapse: collapse; width: 100%; margin-bottom: 20px;  border-bottom: 1px solid black;}")
+        dom.append("table { \
+            border-collapse: collapse; width: 100%; \
+            margin-bottom: 20px; border-bottom: 1px solid black;}")
         dom.append("th { background-color: #f2f2f2; }")
         dom.append("</style>")
         dom.append(html_table1)
@@ -139,17 +144,21 @@ def generate_html_text(data, num_top_tokens=25):
         dom.append(html_table2)
         dom.append("</div>")
         dom.append("</div>")
-        
+
         # ATTRIBUTIONS BAR CHART
-        top_attributions = sorted(attribution_info["attributions"], key=lambda x: abs(x["attribution"]), reverse=True)[:num_top_tokens]
+        top_attributions = sorted(attribution_info["attributions"], key=lambda x: abs(
+            x["attribution"]), reverse=True)[:num_top_tokens]
         top_tokens = [item["token"] for item in top_attributions]
         top_attributions_values = [item["attribution"] for item in top_attributions]
-       
+
         plt.figure(figsize=(10, 6))
-        plt.barh(top_tokens, top_attributions_values, color=np.where(np.array(top_attributions_values) < 0, 'red', 'green'))
+        plt.barh(top_tokens, top_attributions_values, color=np.where(
+            np.array(top_attributions_values) < 0, 'red', 'green'))
         plt.xlabel('Attribution Value')
         plt.ylabel('Token')
-        plt.title(f"Top {num_top_tokens} Tokens and Their Attributions for Section {i+1} of {len(data['token_attributions'])}")
+        plt.title(
+            f"Top {num_top_tokens} Tokens and Their Attributions \
+            for Section {i+1} of {len(data['token_attributions'])}")
         plt.tight_layout()
 
         buffer = BytesIO()
@@ -159,7 +168,9 @@ def generate_html_text(data, num_top_tokens=25):
         plt.close()
 
         dom.append("<div>")
-        dom.append(f"<img src='data:image/png;base64,{image_base64}' alt='Top {num_top_tokens} Tokens Bar Chart' style='width:100%; height:auto;'>")
+        dom.append(
+            f"<img src='data:image/png;base64,{image_base64}' alt='Top {num_top_tokens} \
+            Tokens Bar Chart' style='width:100%; height:auto;'>")
         dom.append("</div>")
         dom.append("</li>")
     dom.append("</ul>")

@@ -9,7 +9,6 @@ import requests
 from task_progression import update_status
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from file_status import FileProcessStatus
-from task_progression import update_status
 from queue_utils import QUEUE_ARGS, declare_dlx
 
 BATCH_SIZE = int(os.environ['INFERENCE_BATCH_SIZE'])
@@ -86,7 +85,7 @@ def reject_message(ch, method):
         delivery_tag=method.delivery_tag,
         requeue=False,
     )
-    
+
 def process_file(file_id: int, inference_handler: InferenceHandler):
     """
     Processes a file into chunks for inference.
@@ -99,8 +98,8 @@ def process_file(file_id: int, inference_handler: InferenceHandler):
     LOGGER.info('File Ready to be processed')
     data = get_text(file_id)
     chunks = text_splitter.split_text(data)
-    batch = [chunks[i:i + BATCH_SIZE] for i in range(0, len(chunks), BATCH_SIZE)] 
-   
+    batch = [chunks[i:i + BATCH_SIZE] for i in range(0, len(chunks), BATCH_SIZE)]
+
     results = []
     for i, items in enumerate(batch):
         update_status(id, FileProcessStatus.INFERENCE)
@@ -120,7 +119,7 @@ def process_file(file_id: int, inference_handler: InferenceHandler):
     update_status(id, FileProcessStatus.SAVING_RESULTS)
 
     save_predictions(file_id, predictions, data, attributions)
-    
+
     update_status(file_id, FileProcessStatus.SUCCESS)
 
     LOGGER.info('File inference done!')
@@ -164,7 +163,7 @@ def get_text(data_id: str):
     except requests.exceptions.RequestException as e:
         LOGGER.error(f'Error getting data from Minio: {e}')
         return None
-    
+
 def handle_message(ch, method, properties, body):
     """
     Handles a message received from the RabbitMQ queue.
@@ -177,17 +176,17 @@ def handle_message(ch, method, properties, body):
     """
     decoded = body.decode()
     LOGGER.info(f"Received message #{method.delivery_tag} {decoded}")
-    
+
     inference_req = parse_json(decoded)
-    
+
     if inference_req is None:
         reject_message(ch, method)
         return
-    
+
     if not is_req_valid(inference_req):
         reject_message(ch, method)
         return
-    
+
     process_file(inference_req["id"], inference_handler)
 
     ch.basic_ack(delivery_tag=method.delivery_tag)
@@ -206,20 +205,21 @@ def compute_average_label(results, chunks, file_length, labels_name, weighted=Fa
         list[dict]: The average score for all labels.
     """
     final_scores = []
-    
+
     if weighted:
         weights = [len(chunk)/file_length for chunk in chunks]
 
     for label in labels_name:
-        scores = [prediction['score'] for predictions in results for prediction in predictions if prediction['label'] == label]
-        
+        scores = [prediction['score']
+                  for predictions in results for prediction in predictions if prediction['label'] == label]
+
         if weighted:
             average_score = sum(score * weight for score, weight in zip(scores, weights))
         else:
             score_sum = sum(scores)
             num_elements = len(scores)
             average_score = score_sum/num_elements if score_sum != 0 else 0
-        
+
         final_scores.append({'label': label, 'score': average_score})
 
     return final_scores
@@ -234,7 +234,7 @@ text_splitter = RecursiveCharacterTextSplitter(
     is_separator_regex=False,
 )
 
-channel.basic_qos(prefetch_count=1) # Used to process one message at time on worker
+channel.basic_qos(prefetch_count=1)  # Used to process one message at time on worker
 channel.basic_consume(
     queue=os.environ['INFERENCE_QUEUE'],
     on_message_callback=lambda ch, method, properties, body: handle_message(ch, method, properties, body),

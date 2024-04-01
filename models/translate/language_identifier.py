@@ -5,8 +5,8 @@ import fasttext
 import os
 
 
-__author__:   str = "Équipe de développement BrainInnov inc."
-__version__:  str = "1.0.0"
+__author__: str = "Équipe de développement BrainInnov inc."
+__version__: str = "1.0.0"
 
 
 class LanguageLabel:
@@ -67,7 +67,7 @@ class LanguageIdentifier:
         Returns:
             str: The language tag of the given text.
         """
-        match self.identify_language(text):
+        match (self.identify_language(text)):  # noqa: E999
             case LanguageLabel.ENGLISH:
                 return LanguageTag.ENGLISH
             case LanguageLabel.FRENCH:
@@ -95,11 +95,12 @@ if __name__ == "__main__":
 
     # Single Language Identification
     sample_text: str = "Bonjour, comment ça va ?"
-    print(f"Text: {sample_text} is in {language_identifier.apply_single_language_identification(sample_text)} language.")
+    print(f"Text: {sample_text} is in {language_identifier.apply_single_language_identification(sample_text)} language.")  # noqa: E501
 
     # Batch Language Identification
     sample_texts: list[str] = ["Hello, how are you?",
                                "Bonjour, comment ça va ?",
                                "Hola, cómo estás?"]
 
-    print(f"Texts: {sample_texts} are in {language_identifier.apply_batch_language_identification(sample_texts)} languages.")
+    print(f"Texts: {sample_texts} are in {
+          language_identifier.apply_batch_language_identification(sample_texts)} languages.")

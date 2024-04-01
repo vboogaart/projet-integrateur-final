@@ -1,8 +1,8 @@
 PREPROCESSING_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
-        'path': { 'type': 'string' },
-        'id':{'type':'string'}
+        'path': {'type': 'string'},
+        'id': {'type': 'string'}
     },
     'required': ['path', 'id'],
     "additionalProperties": False,
@@ -23,18 +23,18 @@ TRANSLATION_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
         'id': {'type': 'string'},
-        'translation': { 'type': 'string' },
+        'translation': {'type': 'string'},
         'chunk_language_scores': {
             'type': 'array',
-            'items': { 
+            'items': {
                 'type': 'object',
                 'properties': {
-                    'text': { 'type': 'string' },
+                    'text': {'type': 'string'},
                     'language': {
                         'type': 'object',
                         'properties': {
-                            'label': { 'type': 'string' },
-                            'score': { 'type': 'number' },
+                            'label': {'type': 'string'},
+                            'score': {'type': 'number'},
                         },
                         'required': ['label', 'score'],
                         'additionalProperties': False,
@@ -52,33 +52,33 @@ TRANSLATION_JSON_SCHEMA = {
 USER_LOGIN_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
-        'username': { 'type': 'string' },
-        'password': { 'type': 'string' },
+        'username': {'type': 'string'},
+        'password': {'type': 'string'},
     },
-    'required': ['username', 'password'],   
+    'required': ['username', 'password'],
     "additionalProperties": False,
 }
 
 TREATED_DATA_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
-        'id': { 'type': 'string' },
-        'text': { 'type': 'string' },
+        'id': {'type': 'string'},
+        'text': {'type': 'string'},
     },
-    'required': ['text'],   
+    'required': ['text'],
     "additionalProperties": False,
 }
 
 REPORT_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
-        'id': { 'type': 'string' },
-        'model': { 'type': 'string' },
+        'id': {'type': 'string'},
+        'model': {'type': 'string'},
         'results': {
             'type': 'array',
-            'properties': {       
-                'label': { 'type': 'string' },
-                'score': { 'type': 'number' },
+            'properties': {
+                'label': {'type': 'string'},
+                'score': {'type': 'number'},
             },
             "additionalProperties": False,
             'required': [
@@ -94,27 +94,27 @@ REPORT_JSON_SCHEMA = {
                     'items': {
                         'type': 'object',
                         'properties': {
-                            'token': { 'type': 'string' },
-                            'attribution': { 'type': 'number' }
+                            'token': {'type': 'string'},
+                            'attribution': {'type': 'number'}
                         },
                         'required': ['token', 'attribution'],
-                        'additionalProperties': False,  
+                        'additionalProperties': False,
                     }
                 },
-                'attributionsError': { 'type': 'number' },
-                'attributionsAlgo': { 'type': 'string' },
+                'attributionsError': {'type': 'number'},
+                'attributionsAlgo': {'type': 'string'},
                 'prediction': {
                     'type': 'array',
                     'items': {
                         'type': 'object',
                         'properties': {
-                            'label': { 'type': 'string' },
-                            'score': { 'type': 'number' }
+                            'label': {'type': 'string'},
+                            'score': {'type': 'number'}
                         },
-                        'required': [ 'label', 'score']
+                        'required': ['label', 'score']
                     }
                 },
-                'chunks': { 'type': 'array' }
+                'chunks': {'type': 'array'}
             },
             'additionalProperties': False,
             'required': [
@@ -125,33 +125,33 @@ REPORT_JSON_SCHEMA = {
                 'chunks',
             ],
         },
-        'text': { 'type': 'string' },
+        'text': {'type': 'string'},
     },
-    'required': ['results', 'text'],   
+    'required': ['results', 'text'],
     "additionalProperties": False,
 }
 
 FILE_METADATA_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
-        'id': { 'type': 'string' },
-        'filename': { 'type': 'string' },
-        'status': { 'type': 'string' },
+        'id': {'type': 'string'},
+        'filename': {'type': 'string'},
+        'status': {'type': 'string'},
         'file_size': {'type': 'number'},
         'author': {'type': 'string'},
-        'date_upload':{'type':'string'},
+        'date_upload': {'type': 'string'},
         'completion': {'type': 'number'}
     },
-    'required': ['id'],   
+    'required': ['id'],
     "additionalProperties": False,
 }
 
 COMMENTS_JSON_SCHEMA = {
     'type': 'object',
     'properties': {
-        'id': { 'type': 'string' },
+        'id': {'type': 'string'},
         'comments': {'type': 'array', 'items': {'type': 'string'}, 'minItems': 1},
     },
-    'required': ['id', 'comments'],   
+    'required': ['id', 'comments'],
     "additionalProperties": False,
 }

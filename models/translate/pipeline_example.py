@@ -2,8 +2,8 @@ from language_identifier import LanguageIdentifier, LanguageTag
 from fr_to_en_translator import FrToEnTranslator
 
 
-__author__:   str = "Équipe de développement BrainInnov inc."
-__version__:  str = "1.0.0"
+__author__: str = "Équipe de développement BrainInnov inc."
+__version__: str = "1.0.0"
 
 
 if __name__ == "__main__":

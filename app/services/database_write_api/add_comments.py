@@ -3,7 +3,7 @@ from pymongo.database import Database
 import os
 import jsonschema
 from schemas import COMMENTS_JSON_SCHEMA
-from logger  import setup_logger
+from logger import setup_logger
 
 LOGGER = setup_logger(__name__)
 
@@ -12,7 +12,7 @@ Inserts comments into a report.
 
 Args:
     request_data (dict): The request data containing comments.
-    db (pymongo.Database) default = None: the mongoDB database on which to execute the operation 
+    db (pymongo.Database) default = None: The MongoDB database on which to execute the operation.
 
 Returns:
     dict: A response indicating the status and result of the operation.
@@ -21,8 +21,9 @@ def insert_comments(request_data: dict, db: Database = None) -> dict:
     if not db:
         client = MongoClient(os.environ["DATABASE_ENDPOINT"])
         db = client[os.environ["DATABASE_NAME"]]
-    
+
     return process_request(request_data, db)
+
 
 """
 Processes the request data and executes the comments insertion.
@@ -34,10 +35,12 @@ Args:
 Returns:
     list: A response list containing status code and result message.
 """
-def process_request(request_data : dict, db:Database) -> list:
-    if not validate_request(request_data): return [400, "Add comments request is not well formatted"]
+def process_request(request_data: dict, db: Database) -> list:
+    if not validate_request(request_data):
+        return [400, "Add comments request is not well formatted"]
     execute_request(request_data, db)
     return [201, "Comments have been added"]
+
 
 """
 Validates the format of the incoming request data.
@@ -55,6 +58,7 @@ def validate_request(request_data: dict) -> bool:
     except Exception as e:
         LOGGER.error(f'Incoming request is not well formatted - {e}')
         return False
+
 
 """
 Executes the MongoDB update operation to add comments to a report.

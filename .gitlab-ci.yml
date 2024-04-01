@@ -1,0 +1,23 @@
+image: python:3.9
+
+before_script:
+  - pip install flake8 jupytext
+
+stages:
+  - lint
+
+lint_python:
+  stage: lint
+  script:
+    - flake8 .
+
+lint_notebooks:
+  stage: lint
+  script:
+    - mkdir -p __temp_jupytext
+    - |
+      for nb in *.ipynb; do
+        jupytext --to py "${nb}" -o "__temp_jupytext/${nb%.ipynb}.py"
+      done
+    - flake8 __temp_jupytext
+    - rm -rf __temp_jupytext

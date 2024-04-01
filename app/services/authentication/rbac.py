@@ -4,11 +4,11 @@ from flask_login import current_user
 from flask_api import status
 
 class Role(IntEnum):
-    HEALTHAGENT= 1 
-    BRAININNOV = 2      
+    HEALTHAGENT = 1
+    BRAININNOV = 2
 
 class User:
-    def __init__(self, name:str, role: Role):
+    def __init__(self, name: str, role: Role):
         self.name = name
         self.access_level = role
 

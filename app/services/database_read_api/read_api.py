@@ -3,7 +3,6 @@ from flask import Flask, request, jsonify, abort
 from get_report import get_report_wrapper
 from get_data import get_data_wrapper
 from get_translation import get_translation_wrapper
-import sys
 from logger import setup_logger
 from get_metadata import get_file_metadata_wrapper
 
@@ -26,7 +25,7 @@ Example:
     True
 """
 def authenticate(incoming_request_data: dict) -> bool:
-     return True
+    return True
 
 
 """
@@ -42,26 +41,29 @@ Returns:
 @app.route("/get_data", methods=["GET"])
 def save_data_request() -> None:
     incoming_request_data = request.args
-    if not authenticate(incoming_request_data): 
+    if not authenticate(incoming_request_data):
         abort(401, description={"error": "Authentication failed", "message": "Authentification failed"})
-     
+
     logger.info('Processing request to save processed data')
     result = get_data_wrapper(incoming_request_data)
 
-    if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
+    if result[0] > 300:
+        abort(result[0], description={"error": "operation failed", "message": result[1]})
     return jsonify(list(result[1]))
 
 @app.route("/get_translation", methods=["GET"])
 def save_translation_request() -> None:
     incoming_request_data = request.args
-    if not authenticate(incoming_request_data): 
+    if not authenticate(incoming_request_data):
         abort(401, description={"error": "Authentication failed", "message": "Authentification failed"})
-     
+
     logger.info('Processing request to save processed data')
     result = get_translation_wrapper(incoming_request_data)
 
-    if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
+    if result[0] > 300:
+        abort(result[0], description={"error": "operation failed", "message": result[1]})
     return jsonify(list(result[1]))
+
 
 """
 Flask route to fetch metadata for  file.
@@ -77,9 +79,10 @@ def get_metadata() -> None:
     args = request.args
     [status, result] = get_file_metadata_wrapper(args)
     if status > 300:
-        abort(status, description={"error": "operation failed", "message": result })
-    
+        abort(status, description={"error": "operation failed", "message": result})
+
     return jsonify(list(result))
+
 
 """
 Flask route to fetch treated_data.
@@ -94,14 +97,16 @@ Returns:
 @app.route("/get_report", methods=["GET"])
 def save_report_request() -> None:
     incoming_request_data = request.args
-    if not authenticate(incoming_request_data): 
+    if not authenticate(incoming_request_data):
         abort(401, description={"error": "Authentication failed", "message": "Authentification failed"})
-    
+
     logger.info('Processing request to save report')
     result = get_report_wrapper(incoming_request_data)
 
-    if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
+    if result[0] > 300:
+        abort(result[0], description={"error": "operation failed", "message": result[1]})
     return jsonify(list(result[1]))
+
 
 """
 Flask route for authentification.
@@ -116,12 +121,14 @@ Returns:
 @app.route("/authenticate", methods=["GET"])
 def authentification_request() -> None:
     incoming_request_data = request.args
-    
+
     logger.info('Processing request to authenticate')
     result = get_report_wrapper(incoming_request_data)
 
-    if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
+    if result[0] > 300:
+        abort(result[0], description={"error": "operation failed", "message": result[1]})
     return jsonify(list(result[1]))
 
+
 if __name__ == "__main__":
-    app.run(host="0.0.0.0",port=os.environ["FLASK_PORT"], debug=1)
+    app.run(host="0.0.0.0", port=os.environ["FLASK_PORT"], debug=1)

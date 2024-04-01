@@ -94,7 +94,7 @@ def translate(item: dict, translation_handler: TranslationHandler):
     """
 
     LOGGER.info('Item Ready to be translated')
-    
+
     text = get_text(item['id'])
 
     try:
@@ -106,7 +106,7 @@ def translate(item: dict, translation_handler: TranslationHandler):
     LOGGER.debug(f'Translation: {translation}')
 
     save_translation(item['id'], translation, chunk_language_scores)
-    
+
     return None
 
 def save_translation(doc_id: str, translation: str, chunk_language_scores: list[dict]):
@@ -170,7 +170,7 @@ def get_text(data_id: str):
     except requests.exceptions.RequestException as e:
         LOGGER.error(f'Error getting data from Minio: {e}')
         return None
-    
+
 def handle_message(ch, method, properties, body, translation_handler: TranslationHandler):
     """
     Handles a message received from the RabbitMQ queue.
@@ -184,17 +184,16 @@ def handle_message(ch, method, properties, body, translation_handler: Translatio
     """
     decoded = body.decode()
     LOGGER.info(f"Received message #{method.delivery_tag} {decoded}")
-    
+
     translation_req = parse_json(decoded)
-    
+
     if translation_req is None:
         reject_message(ch, method)
         return
-    
+
     if not is_req_valid(translation_req):
         reject_message(ch, method)
         return
-    
 
     error = translate(translation_req, translation_handler)
     if error:
@@ -202,18 +201,19 @@ def handle_message(ch, method, properties, body, translation_handler: Translatio
             file_id=translation_req['id'],
             error=error,
         )
-        ch.basic_ack(delivery_tag=method.delivery_tag) # ack user error
+        ch.basic_ack(delivery_tag=method.delivery_tag)  # ack user error
         return
 
     LOGGER.info(f'Translation done for doc: {translation_req["id"]}')
 
     send_to_inference_queue(
         channel=channel,
-        message={ 'id': translation_req['id'] },
+        message={'id': translation_req['id']},
         tag=method.delivery_tag
     )
 
     ch.basic_ack(delivery_tag=method.delivery_tag)
+
 
 translation_handler = TranslationHandler(
     batch_size=TRANSLATION_BATCH_SIZE
@@ -222,7 +222,8 @@ translation_handler = TranslationHandler(
 channel.basic_qos(prefetch_count=1)
 channel.basic_consume(
     queue=os.environ['TRANSLATION_QUEUE'],
-    on_message_callback=lambda ch, method, properties, body: handle_message(ch, method, properties, body, translation_handler),
+    on_message_callback=lambda ch, method, properties, body: handle_message(
+        ch, method, properties, body, translation_handler),
 )
 
 channel.start_consuming()

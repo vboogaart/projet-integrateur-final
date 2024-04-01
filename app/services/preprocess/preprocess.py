@@ -136,25 +136,25 @@ def callback(ch, method, properties, body):
     if not is_req_valid(preprocess_req, PREPROCESSING_JSON_SCHEMA):
         reject_message(ch, method)
         return
-    
+
     file_id = preprocess_req["id"]
 
     path = preprocess_req["path"]
     extension = preprocess_req["path"].split(".")[-1]
-    
+
     file_content = get_data(path)
     LOGGER.info(f'File length: {len(file_content)}')
-    
+
     if extension == 'json' and not is_req_valid(parse_json(file_content), TREATED_DATA_JSON_SCHEMA):
         raise_file_error(
             file_id=file_id,
             error=FileError.WRONG_PREPROCESS_JSON_FORMAT,
         )
-        ch.basic_ack(delivery_tag=method.delivery_tag) # The error is user based
+        ch.basic_ack(delivery_tag=method.delivery_tag)  # The error is user based
         return
 
     data = {"file_content": file_content, "extension": extension, "id": file_id}
-    
+
     if extension != 'json':
         result = preprocess(data)
         LOGGER.warning(result)
@@ -165,18 +165,17 @@ def callback(ch, method, properties, body):
                 error=result["error"],
             )
             if result["error"] == FileError.UNKNOWN:
-                reject_message(ch, method) # The error is not user based
-            else: 
+                reject_message(ch, method)  # The error is not user based
+            else:
                 ch.basic_ack(delivery_tag=method.delivery_tag)
             return
     else:
         parsed = parse_json(file_content)
         save_data(parsed['text'], preprocess_req["id"])
 
-
     send_to_translation_queue(
         channel=channel,
-        message= { 'id': preprocess_req["id"] },
+        message={'id': preprocess_req["id"]},
         tag=method.delivery_tag
     )
 
@@ -219,8 +218,9 @@ def is_req_valid(req: dict, schema) -> bool:
     except jsonschema.ValidationError as e:
         LOGGER.error(f'Preprocessing Object Schema Validation Error {e.message}')
         return False
-    
-channel.basic_qos(prefetch_count=1) # Used to process one message at time on worker
+
+
+channel.basic_qos(prefetch_count=1)  # Used to process one message at time on worker
 channel.basic_consume(
     queue=os.environ['PREPROCESS_QUEUE'],
     on_message_callback=callback,
