@@ -9,6 +9,7 @@ from file_error import raise_file_error, FileError
 import requests
 from task_progression import update_status
 from file_status import FileProcessStatus
+from queue_utils import QUEUE_ARGS, declare_dlx
 
 LOGGER = setup_logger(name=__name__)
 WRITE_API_URL = f'http://{os.environ["WRITE_API_URL"]}'
@@ -28,7 +29,8 @@ connection = pika.BlockingConnection(
 )
 channel = connection.channel()
 
-channel.queue_declare(queue=os.environ['PREPROCESS_QUEUE'], durable=True)
+declare_dlx(channel)
+channel.queue_declare(queue=os.environ['PREPROCESS_QUEUE'], durable=True, arguments=QUEUE_ARGS)
 
 LOGGER.info('Waiting for messages.')
 
@@ -122,6 +124,7 @@ def callback(ch, method, properties, body):
     Returns:
         None
     """
+
     decoded = body.decode()
     LOGGER.info(f"Received message #{method.delivery_tag} {decoded}")
     preprocess_req = parse_json(decoded)

@@ -10,6 +10,7 @@ from task_progression import update_status
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from file_status import FileProcessStatus
 from task_progression import update_status
+from queue_utils import QUEUE_ARGS, declare_dlx
 
 BATCH_SIZE = int(os.environ['INFERENCE_BATCH_SIZE'])
 WRITE_API_URL = f'http://{os.environ["WRITE_API_URL"]}'
@@ -34,7 +35,8 @@ connection = pika.BlockingConnection(
 
 channel = connection.channel()
 
-channel.queue_declare(queue=os.environ['INFERENCE_QUEUE'], durable=True)
+declare_dlx(channel)
+channel.queue_declare(queue=os.environ['INFERENCE_QUEUE'], durable=True, arguments=QUEUE_ARGS)
 
 LOGGER.info('Waiting for messages.')
 
@@ -112,9 +114,11 @@ def process_file(file_id: int, inference_handler: InferenceHandler):
     labels_name = inference_handler.model.config.label2id.keys()
     file_length = len(data)
     update_status(id, FileProcessStatus.LABELS)
+
     predictions = compute_average_label(prediction_result, chunks, file_length, labels_name, weighted=False)
     LOGGER.debug(f'Final Prediction: {predictions}')
     update_status(id, FileProcessStatus.SAVING_RESULTS)
+
     save_predictions(file_id, predictions, data, attributions)
     
     update_status(file_id, FileProcessStatus.SUCCESS)
@@ -183,7 +187,6 @@ def handle_message(ch, method, properties, body):
     if not is_req_valid(inference_req):
         reject_message(ch, method)
         return
-    
     
     process_file(inference_req["id"], inference_handler)
 
