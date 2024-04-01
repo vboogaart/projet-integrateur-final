@@ -26,15 +26,15 @@ id2label = {
 """
 LOCAL_MODEL_DIR: str = '../data/weights'
 
-tokenizer = BertTokenizer.from_pretrained(LOCAL_MODEL_DIR, 
+tokenizer = BertTokenizer.from_pretrained(LOCAL_MODEL_DIR,
                                           use_fast=True)
 
 config = BertConfig.from_pretrained(LOCAL_MODEL_DIR)
 config.num_labels = len(class_label.names)
 
-model = BertForSequenceClassification.from_pretrained(LOCAL_MODEL_DIR, 
+model = BertForSequenceClassification.from_pretrained(LOCAL_MODEL_DIR,
                                                       config=config,
-                                                      local_files_only=True, 
+                                                      local_files_only=True,
                                                       ignore_mismatched_sizes=True)
 """
 model = BertForSequenceClassification.from_pretrained(

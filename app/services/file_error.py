@@ -17,7 +17,10 @@ class FileError(Enum):
 
 def raise_file_error(file_id: str, error: FileError):
     try:
-        return requests.post(f'{WRITE_API_URL}/save_metadata', json={"status": error.value, "id": file_id, "completion": 0 })
+        return requests.post(f'{WRITE_API_URL}/save_metadata',
+                             json={"status": error.value,
+                                   "id": file_id,
+                                   "completion": 0})
     except requests.exceptions.RequestException as e:
         LOGGER.error(f'Error writing file error: {e}')
         return None

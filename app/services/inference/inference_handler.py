@@ -30,7 +30,6 @@ class InferenceHandler:
         get_attributions: Computes the attributions for a batch of text.
     """
 
-    
     def __init__(self):
 
         self.model = BertForSequenceClassification.from_pretrained(MODEL_PATH)
@@ -38,7 +37,7 @@ class InferenceHandler:
         self.model.zero_grad()
 
         self.max_token_length = self.model.config.max_position_embeddings
-        self.tokenizer_kwargs = { 'padding': True, 'truncation': True, 'max_length': self.max_token_length }
+        self.tokenizer_kwargs = {'padding': True, 'truncation': True, 'max_length': self.max_token_length}
         self.tokenizer = BertTokenizer.from_pretrained(TOKENIZER_PATH, use_fast=True)
 
         self.pipe = TextClassificationPipeline(
@@ -49,18 +48,18 @@ class InferenceHandler:
 
         def foward_func(
             inputs_embeds,
-            token_type_ids=None, 
+            token_type_ids=None,
             attention_mask=None,
         ):
             return self.model(
                 inputs_embeds=inputs_embeds,
-                token_type_ids=token_type_ids, 
+                token_type_ids=token_type_ids,
                 attention_mask=attention_mask,
             ).logits
 
         self.gs = GradientShap(foward_func)
 
-    def process(self, batch: list[str], file_id: str) -> dict:
+    def process(self, batch: list[str], file_id: str) -> list:
         """
         Processes a batch of text and returns the predictions and attributions.
 
@@ -69,8 +68,8 @@ class InferenceHandler:
             ids (list[str]): list of ids forming the batch.
 
         Returns:
-            dict: A dictionary containing the predictions, attributions, errors, and attribution algorithm.
-        """        
+            list: A list containing the predictions, attributions, errors, and attribution algorithm.
+        """
         predictions = self.predict(batch)
         update_status(file_id, FileProcessStatus.ATRIBUTIONS)
         attributions, errors = self.get_attributions(batch, file_id)
@@ -96,7 +95,7 @@ class InferenceHandler:
         """
         LOGGER.debug('Computing batch predictions')
         return self.pipe(batch, **self.tokenizer_kwargs)
-    
+
     def get_attributions(self, batch, file_id: str):
         """
         Computes the attributions for a batch of text.
@@ -120,6 +119,7 @@ class InferenceHandler:
 
         def construct_ref_seq(input_ids):
             ref_token_id = self.tokenizer.pad_token_id
+
             def construct_ref_seq_inplace(sequence, seq_refs):
                 for j, item in enumerate(sequence):
                     if item in self.tokenizer.all_special_ids:
@@ -130,27 +130,27 @@ class InferenceHandler:
                 return construct_ref_seq_inplace(input_ids, refs)
 
             for i, seq in enumerate(input_ids):
-                update_status(file_id, FileProcessStatus.REFERENCE_SEQUENCE, (i/ len(input_ids)) * 100)
+                update_status(file_id, FileProcessStatus.REFERENCE_SEQUENCE, (i / len(input_ids)) * 100)
                 construct_ref_seq_inplace(seq, refs[i])
-        
+
             return refs
-        
+
         def package_attribution(input_ids, attributions):
             packaged = []
             i = 0
             for seq, seq_attr in zip(input_ids, attributions):
-                update_status(file_id, FileProcessStatus.PACKAGING_ATTRIBUTIONS,(i /len(input_ids) )* 100)
+                update_status(file_id, FileProcessStatus.PACKAGING_ATTRIBUTIONS, (i / len(input_ids)) * 100)
                 i += 1
                 current = []
                 tokens = self.tokenizer.convert_ids_to_tokens(seq)
                 for token, attribution in zip(tokens, seq_attr):
                     if token not in self.tokenizer.all_special_tokens:
-                        current.append({ 'token': token, 'attribution': attribution })
+                        current.append({'token': token, 'attribution': attribution})
                 packaged.append(current)
             return packaged
-        
+
         LOGGER.debug('Computing batch token attributions')
-    
+
         tokenized = self.tokenizer(
             batch,
             **self.tokenizer_kwargs,

@@ -9,8 +9,8 @@ import time
 import sys
 
 
-__author__:   str = "Équipe de développement BrainInnov inc."
-__version__:  str = "2.0.0"
+__author__: str = "Équipe de développement BrainInnov inc."
+__version__: str = "2.0.0"
 
 
 class PlatformConstant:
@@ -88,7 +88,7 @@ class TextStyle:
             severity (Severity): The severity of the message.
             do_sep (bool): Whether to print a separator or not.
         """
-        match (severity):
+        match (severity):  # noqa: E999
             case Severity.HEADER:
                 print(TextStyle.BOLD,
                       TextStyle.BLUE,
@@ -250,8 +250,8 @@ class DriveDownloader:
         os.remove(file_path_in_new_folder)
         TextStyle.print(f"Zip file '{file}' has been processed and its contents have been moved to \
             '{new_folder_path}' successfully.",
-                        Severity.INFO,
-                        True)
+            Severity.INFO,
+            True)
 
     @staticmethod
     def _move_other_file(target_path: str, file: str) -> None:
@@ -438,8 +438,7 @@ class DriveDownloader:
 
         while True:
             try:
-                choice = input(TextStyle.BOLD + TextStyle.GREEN +
-                               "\n> Your Choice: " + TextStyle.RESET)
+                choice = input(TextStyle.BOLD + TextStyle.GREEN + "\n> Your Choice: " + TextStyle.RESET)
                 print()
                 if args is not None and until(choice, args) or args is None and until(choice):
                     break

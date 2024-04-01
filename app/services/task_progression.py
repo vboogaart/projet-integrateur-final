@@ -1,3 +1,4 @@
+from logger import setup_logger
 import os
 import aiohttp
 import json
@@ -5,9 +6,8 @@ from file_status import FileProcessStatus
 import asyncio
 WRITE_API_URL = f"http://{os.environ['WRITE_API_URL']}"
 
-from logger  import setup_logger
 logger = setup_logger(__name__)
-def update_status(file_id: str, status: str, completion = 0) -> None:
+def update_status(file_id: str, status: str, completion=0) -> None:
     """
     update_progression function which will update task completion status
 
@@ -21,7 +21,7 @@ def update_status(file_id: str, status: str, completion = 0) -> None:
     """
     asyncio.run(send_request(file_id, status, completion))
 
-async def send_request(file_id: str, status: FileProcessStatus, completion = 0) -> None:
+async def send_request(file_id: str, status: FileProcessStatus, completion=0) -> None:
     """
     update_progression function which will update task completion status
 
@@ -35,7 +35,7 @@ async def send_request(file_id: str, status: FileProcessStatus, completion = 0) 
     """
     try:
         headers = {'Content-Type': 'application/json'}
-        data=json.dumps({"status": f"{status.value}", "id":file_id, "completion": completion})
+        data = json.dumps({"status": f"{status.value}", "id": file_id, "completion": completion})
         async with aiohttp.ClientSession(trust_env=True) as session:
             async with session.post(f'{WRITE_API_URL}/save_metadata', data=data, headers=headers):
                 pass

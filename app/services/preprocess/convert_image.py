@@ -28,7 +28,7 @@ def do_image_ocr(path: str) -> list:
                 digital_text.append(line)
                 continue
             handwritten_text.append(line)
-    
+
     return [digital_text, handwritten_text]
 
 def convert_image_pdf(path: str) -> str:
@@ -42,7 +42,7 @@ def convert_image_pdf(path: str) -> str:
         str: Extracted text from the images in the PDF.
     """
     LOGGER.info("EXTRACTING_PDF_IMAGES...")
-    try :
+    try:
         images = convert_to_image(path)
         text = ''
         for image_path in images:
@@ -68,8 +68,8 @@ def convert_to_image(path: str) -> list:
     pages = convert_from_path(pdfs, 350)
     image_list = []
     for page in pages:
-        image_name = "./temp" + str(uuid.uuid1()) + ".jpg"  
+        image_name = "./temp" + str(uuid.uuid1()) + ".jpg"
         page.save(image_name, "JPEG")
-        image_list.append(image_name) 
-    
+        image_list.append(image_name)
+
     return image_list

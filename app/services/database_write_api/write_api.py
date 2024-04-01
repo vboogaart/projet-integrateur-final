@@ -1,5 +1,5 @@
 import os
-from flask import Flask, request, jsonify, abort
+from flask import Flask, request, jsonify, abort, Response
 from save_report import save_report_wrapper
 from save_treated_data import save_data_wrapper
 from save_metadata import save_metadata
@@ -24,7 +24,7 @@ Example:
     True
 """
 def authenticate(incoming_request_data: dict) -> bool:
-     return True
+    return True
 
 
 """
@@ -38,16 +38,18 @@ Returns:
 
 """
 @app.route("/save_data", methods=["PUT"])
-def save_data_request() -> None:
+def save_data_request() -> Response:
     incoming_request_data = request.json
-    if not authenticate(incoming_request_data): 
+    if not authenticate(incoming_request_data):
         abort(401, description={"error": "Authentication failed", "message": "Authentification failed"})
-     
+
     logger.info('Processing request to save processed data')
     result = save_data_wrapper(incoming_request_data)
 
-    if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
+    if result[0] > 300:
+        abort(result[0], description={"error": "operation failed", "message": result[1]})
     return jsonify(result[1])
+
 
 """
 Flask route to save treated_data.
@@ -60,16 +62,18 @@ Returns:
 
 """
 @app.route("/save_translation", methods=["PUT"])
-def save_translation() -> None:
+def save_translation() -> Response:
     incoming_request_data = request.json
-    if not authenticate(incoming_request_data): 
+    if not authenticate(incoming_request_data):
         abort(401, description={"error": "Authentication failed", "message": "Authentification failed"})
-    
+
     logger.info('Processing request to save translation')
     result = save_translation_wrapper(incoming_request_data)
 
-    if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
+    if result[0] > 300:
+        abort(result[0], description={"error": "operation failed", "message": result[1]})
     return jsonify({"message": result[1]})
+
 
 """
 Flask route to save treated_data.
@@ -82,16 +86,18 @@ Returns:
 
 """
 @app.route("/save_report", methods=["PUT"])
-def save_report_request() -> None:
+def save_report_request() -> Response:
     incoming_request_data = request.json
-    if not authenticate(incoming_request_data): 
+    if not authenticate(incoming_request_data):
         abort(401, description={"error": "Authentication failed", "message": "Authentification failed"})
-    
+
     logger.info('Processing request to save report')
     result = save_report_wrapper(incoming_request_data)
 
-    if result[0] > 300: abort(result[0], description={"error": "operation failed", "message": result[1]})
+    if result[0] > 300:
+        abort(result[0], description={"error": "operation failed", "message": result[1]})
     return jsonify({"message": result[1]})
+
 
 """
 Flask route to save metadata.
@@ -102,13 +108,15 @@ Returns:
     HTTP: A HTTP Response with the HTTP code and a descriptive message
 """
 @app.route("/save_metadata", methods=["POST"])
-def save_file_metadata() -> None:
+def save_file_metadata() -> Response:
     body = request.json
     logger.info('Processing request to save metadata')
     [status, result] = save_metadata(body)
 
-    if status > 300: abort(status, description={"error": "operation failed", "message": result})
+    if status > 300:
+        abort(status, description={"error": "operation failed", "message": result})
     return jsonify({"message": result})
+
 
 """
 Flask route to add comments to a report.
@@ -119,13 +127,15 @@ Returns:
     HTTP: A HTTP Response with the HTTP code and a descriptive message
 """
 @app.route("/add_comments", methods=["POST"])
-def add_comments() -> None:
+def add_comments() -> Response:
     body = request.json
     logger.info('Processing request to add comments to report')
     [status, result] = insert_comments(body)
 
-    if status > 300: abort(status, description={"error": "operation failed", "message": result})
+    if status > 300:
+        abort(status, description={"error": "operation failed", "message": result})
     return jsonify({"message": result})
+
 
 """
 Flask route to delete file metadata.
@@ -136,14 +146,16 @@ Returns:
     HTTP: A HTTP Response with the HTTP code and a descriptive message
 """
 @app.route("/delete_file_metadata", methods=["DELETE"])
-def delete_file_metadata() -> None:
+def delete_file_metadata() -> Response:
     body = request.json
     logger.info('Processing request to delete file')
     [status, result] = delete_file_metadata_wrapper(body)
 
-    if status > 300: abort(status, description={"error": "operation failed", "message": result})
+    if status > 300:
+        abort(status, description={"error": "operation failed", "message": result})
     return jsonify({"message": result})
+
 
 if __name__ == "__main__":
     logger = setup_logger(name=__name__)
-    app.run(host="0.0.0.0",port=os.environ["FLASK_PORT"], debug=1)
+    app.run(host="0.0.0.0", port=os.environ["FLASK_PORT"], debug=1)

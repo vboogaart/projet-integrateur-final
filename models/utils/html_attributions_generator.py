@@ -68,10 +68,10 @@ def format_classname(classname):
 def format_special_tokens(token):
     """
     Formats special tokens by adding a '#' symbol at the beginning and removing the '<' and '>' characters.
-    
+
     Args:
         token (str): The token to be formatted.
-        
+
     Returns:
         str: The formatted token.
     """
@@ -146,7 +146,8 @@ def visualize_text(
     Generates an HTML table visualization of text data records.
 
     Args:
-        datarecords (Iterable[viz.VisualizationDataRecord]): An iterable of VisualizationDataRecord objects representing the text data records.
+        datarecords (Iterable[viz.VisualizationDataRecord]):    An iterable of VisualizationDataRecord objects
+                                                                representing the text data records.
         legend (bool, optional): Specifies whether to include a legend in the visualization. Defaults to True.
 
     Returns:

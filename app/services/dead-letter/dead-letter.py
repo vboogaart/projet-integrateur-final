@@ -66,7 +66,7 @@ def is_req_valid(req: dict, schema):
     except jsonschema.ValidationError as e:
         LOGGER.error(f'Inference Object Schema Validation Error {e.message}')
         return False
-    
+
 def handle_message(ch, method, properties, body):
     """
     Handles a message received from the RabbitMQ queue.
@@ -79,13 +79,14 @@ def handle_message(ch, method, properties, body):
     """
     decoded = body.decode()
     LOGGER.debug(f"Received message #{method.delivery_tag} {decoded}")
-    
+
     req = parse_json(decoded)
-    
-    if not req is None and 'id' in req:
+
+    if req is not None and 'id' in req:
         raise_file_error(req["id"], FileError.UNKNOWN)
 
     ch.basic_ack(delivery_tag=method.delivery_tag)
+
 
 channel.basic_consume(
     queue=DEAD_LETTER_QUEUE,
