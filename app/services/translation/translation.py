@@ -8,6 +8,7 @@ from file_error import FileError, raise_file_error
 from languages import UnsupportedLanguage
 import requests
 from translation_handler import TranslationHandler
+from queue_utils import QUEUE_ARGS, declare_dlx
 
 WRITE_API_URL = f'http://{os.environ["WRITE_API_URL"]}'
 READ_API_URL = f'http://{os.environ["READ_API_URL"]}/get_data'
@@ -31,7 +32,8 @@ connection = pika.BlockingConnection(
 
 channel = connection.channel()
 
-channel.queue_declare(queue=os.environ['TRANSLATION_QUEUE'], durable=True)
+declare_dlx(channel)
+channel.queue_declare(queue=os.environ['TRANSLATION_QUEUE'], durable=True, arguments=QUEUE_ARGS)
 
 LOGGER.info('Waiting for messages.')
 
