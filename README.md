@@ -55,7 +55,7 @@ openssl rand -base64 64 | tr -d '\n'
 
 3. Démarrage du serveur
 
-Pour instancier les conteneurs, exécuter dans le dossier *app/services/* la commande :
+Pour instancier les conteneurs, exécuter dans le dossier *app/* la commande :
 
 ```bash
 docker-compose up --build
@@ -100,11 +100,9 @@ docker compose down -v
     }
     ```
 
-    En réponse, il y aura le Jason Web Token (JWT) nécessaire pour effectuer d'autres requêtes.
+    En réponse, il y aura le JSON Web Token (JWT) nécessaire pour effectuer d'autres requêtes.
 
 2. Les routes disponibles sont :
-- Obtenir une note clinique brute:\
-    [GET] ht<span>tp://<span>localhost:80/preprocess/filename
 
 - Téléverser une note clinique brute:\
     [POST] ht<span>tp://<span>localhost:80/preprocess/
@@ -113,15 +111,32 @@ docker compose down -v
     ```json
         {"data": fichier_à_téléverser.pdf}
     ```
-- Obtenir une note clinique prétraitée:\
-    [GET] TBD    
+- Obtenir une note clinique prétraitée (sous format json):\
+    [GET] ht<span>tp://<span>localhost:80/preprocess/**filename**
 
-- Obtenir le nom des fichiers traités:\
-    [GET] ht<span>tp://<span>localhost:80/files/\ 
+- Obtenir les metadonnées associés aux documents dans le système:\
+    [GET] ht<span>tp://<span>localhost:80/files
+
+- Obtenir les metadonnées associés à un document dans le système:\
+    [GET] ht<span>tp://<span>localhost:80/file_metadata/**filename**
+
+- Supprimer un document du système:\
+    [DELETE] ht<span>tp://<span>localhost:80/files/**file_id**
 
 - Obtenir un rapport:\
-    [GET] ht<span>tp://<span>localhost:80/reports/id
+    [GET] ht<span>tp://<span>localhost:80/reports/**file_id**
+    
+- Ajouter des commentaires à un rapport:\
+    [POST] ht<span>tp://<span>localhost:80/reports/**id**/comments
 
+- Obtenir les prédictions associés à un rapport:\
+    [GET] ht<span>tp://<span>localhost:80/reports/info/**file_id**
+
+- Obtenir tous les rapports générés:\
+    [GET] ht<span>tp://<span>localhost:80/reports
+
+- Obtenir une note clinique brute:\
+    [GET] ht<span>tp://<span>localhost:80/file/**filename**
 
 ### Accès aux jeux de données et poids des modèles
 
