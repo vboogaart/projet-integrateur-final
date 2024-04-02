@@ -102,7 +102,7 @@ def process_file(file_id: int, inference_handler: InferenceHandler):
 
     results = []
     for i, items in enumerate(batch):
-        update_status(id, FileProcessStatus.INFERENCE)
+        update_status(file_id, FileProcessStatus.INFERENCE)
         LOGGER.debug(f'Processing batch {i+1}/{len(batch)}.')
         res = inference_handler.process(items, file_id)
         results.append(res)
@@ -112,12 +112,10 @@ def process_file(file_id: int, inference_handler: InferenceHandler):
     prediction_result = [result['prediction'] for result in attributions]
     labels_name = inference_handler.model.config.label2id.keys()
     file_length = len(data)
-    update_status(id, FileProcessStatus.LABELS)
-
+    update_status(file_id, FileProcessStatus.LABELS)
     predictions = compute_average_label(prediction_result, chunks, file_length, labels_name, weighted=False)
     LOGGER.debug(f'Final Prediction: {predictions}')
-    update_status(id, FileProcessStatus.SAVING_RESULTS)
-
+    update_status(file_id, FileProcessStatus.SAVING_RESULTS)
     save_predictions(file_id, predictions, data, attributions)
 
     update_status(file_id, FileProcessStatus.SUCCESS)

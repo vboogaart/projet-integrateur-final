@@ -57,7 +57,6 @@ export class AuthService {
      * @returns The response from the server.
      */
     public login(credentials: Credentials) {
-      console.log('creds:', credentials);
       const res = this.http.post(`${environment.proxyUrl}/login`, credentials);
       res.subscribe({
           next: (response) => {

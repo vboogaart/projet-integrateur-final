@@ -118,38 +118,4 @@ export class HomepageComponent implements OnInit {
     }
     return this.username.valid && this.password.valid;
   }
-
-  // public test() {
-  //   const data_id = 1;
-
-  //   // Examples for storage service
-  //   this.storageService.getFiles();
-
-  //   // Examples for preprocess service
-  //   this.preprocessService.getRawData(data_id).subscribe({
-  //     next: (data: unknown) => { console.log(data);},
-  //     error: (e: unknown) => { console.error(e);},
-  //   });
-
-  //   const rawData = {data: "test", date: new Date()};
-  //   this.preprocessService.sendData(rawData).subscribe({
-  //     next: (response: string) => { console.log(response);},
-  //     error: (e: HttpErrorResponse) => { console.error(e);},
-  //   });
-  //   // Examples for report service
-  //   this.reportService.getReport(1).subscribe({
-  //     next: (data: unknown) => { console.log(data);},
-  //     error: (e: unknown) => { console.error(e);},
-  //   });
-
-  //   this.reportService.getReports().subscribe({
-  //     next: (data: unknown) => { console.log(data);},
-  //     error: (e: unknown) => { console.error(e);},
-  //   });
-
-  //   this.reportService.addCommentToReport(data_id, "This is a comment!").subscribe({
-  //     next: (data: unknown) => { console.log(data);},
-  //     error: (e: unknown) => { console.error(e);},
-  //   });
-  // }
 }

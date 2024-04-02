@@ -168,6 +168,12 @@ processQueue(id: string): void {
   isFinalReportDownloadAvailable(file: FileData): boolean {
     return file.status === FileProcessStatus.SUCCESS;
   }
+
+  isPreprocessDownloadAvailable(file: FileData): boolean {
+    return !(file.status in FileErrorStatus) && 
+        this.getTaskStatusId(file.status) > 
+        this.getTaskStatusId(FileProcessStatus.TRANSLATION);
+  }
   /*
   """
    returns the the css class associated with the status
