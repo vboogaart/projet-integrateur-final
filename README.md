@@ -9,41 +9,85 @@
 - Olivier SAINT-CYR
 - Einstein Franck TIOMO EPONGO
 
-## Architecture
 
-### >>> app <<<
-- **Description**: contient l'application développée qui intègre le modèle IA.
+## Application
+- **Description**: contient l'application développée qui intègre les modèles de detection de langages, la traduction et le modèle de diagnostic du cancer du poumon.
 
 #### Dépendances
 - Plusieurs dépendances sont nécessaires pour rouler le projet. 
 
-- Il faut donc un ordinateur où **[Docker](https://docs.docker.com/get-docker/)** et **[Node.js](https://nodejs.org/en/download)** sont installés.
+- Il faut donc un ordinateur où ces dépendances sont installées.
+    - **[Docker](https://docs.docker.com/get-docker/)**
+    - **[Node.js](https://nodejs.org/en/download)**
+    - Python 3.10 minimalement installé. Afin de nous facilité la vie nous utilisons [Anaconda](https://www.anaconda.com/download).
 
-#### Utilisation
-A. Pour partir le **l'application dorsale (*backend*)**, voici les étapes à effectuer:
+#### Démarrage
 
-1. Télécharger les checkpoints du modèle à utiliser pour l'inférence.
-2. Copier les fichiers dans le répertoire */Modele/bert/*
-3. Exécuter la commande à partir du dossier */app* :
-    
-        python export_checkpoint.py
-4. Copier le fichier *.env template*, le renommer à .env et remplir les champs indiqués.
+Avant de partir quoi que ce soit il faut que vous installer les dépendances de la section Dépendances
 
-5. Pour instancier les conteneurs, exécuter dans le dossier *app/services/* la commande :
+1. Télécharger et placer les weights aux bons endroits.
 
-        docker-compose up --build
+Télécharger les weigths de tous les modèles à l'aide du script models/utils/drive_downloader.py
+```bash
+cd models/utils
+pip install -r requirements.txt
+python drive_downloader.py
+```
 
-    *À noter que la première fois que les images sont construits et les dépendances installées, cela prends environ 10 minutes. La fois d'après, le temps nécessaire sera de 1 minute.*
+Sélectionner l'option 2 (Download Weights)\
+Après le téléchargement selectionner q pour quitter.\
+Ensuite placer les modèles à leur emplacements
+```bash
+bash mv_model_weights.sh
+```
+
+2. Configurer les variables d'environnements.
+Copier et renommer le ficher .env.template à .env
+```bash
+cd ../../app
+cp .env.template .env
+```
+Remplir les variables d'environnements dans le fichier .env. \
+Vous pouvez utiliser cette commande pour générer un string aléatoire de 64 caractères pour le SECRET_KEY
+```bash
+openssl rand -base64 64 | tr -d '\n'
+```
+
+3. Démarrage du serveur
+
+Pour instancier les conteneurs, exécuter dans le dossier *app/services/* la commande :
+
+```bash
+docker-compose up --build
+```
+
+    *À noter que la première fois que les images sont construites et les dépendances installées, cela prend environ 10 minutes. La fois d'après, le temps nécessaire sera de 1 minute.*
 
 Le backend est accessible à l'adresse http://localhost:80/
 
-B. Pour partir le **client**, la commande à exécuter est:
+4. Démarrage du client (dans un autre terminal)
+Pour partir le **client**, la commande à exécuter est: \
+À partir du root du projet
+```bash
+cd app/client
+npm ci
+npm start
+```
+Il sera accessible à l'adresse suivante: http://localhost:4200
 
-    npm start
+Pour la connexion vous pouvez utiliser cet utilisateur:
+> Nom d'utilisateur: brainInnov \
+> Mot de passe: test
 
-Il sera accessible à l'addresse suivante: http://localhost:4200
+5. Suppression des données (hard reset)
 
-C. **API**
+Vous pouvez faire cette commande pour détruire les volumes docker.\
+**Attention la commande suivante va détruire toutes les données**
+```bash
+docker compose down -v
+```
+
+#### Utilisation de l'API
 1. Pour envoyer une requête à l'API, l'utilisateur doit s'être préalablement authentifié en envoyant une requête à 
     [POST] http://localhost:80/login 
 
@@ -79,13 +123,13 @@ C. **API**
     [GET] ht<span>tp://<span>localhost:80/reports/id
 
 
-### >>> models <<<
+### Accès aux jeux de données et poids des modèles
 
 - Pour télécharger les jeux de données et points de contrôle (ou poids des modèles), veuillez exécuter le fichier *Python* utilitaire **drive_downloader.py** au sein de `/models/utils/`. Déplacez votre invité de commandes au sein de ce répertoire et exécutez la commande suivante :
 
         python drive_downloader.py
 
-#### Architecture
+#### Architecture des modèles
 
 - **cancer_classifier**: Modèle **[BIOBert](https://www.kaggle.com/code/firozchowdury/bert-unbased-fine-tuning-for-text-classification)** pour l'inférence sur la détection préliminaire du cancer du poumon.
 
