@@ -2,7 +2,6 @@ export enum FileProcessStatus {
   WAITING_FOR_PREPROCESSING = 'Waiting for preprocessing',
   GENERATING_REPORT = 'Generating report',
   SUCCESS = 'Success',
-  ATRIBUTIONS = "Inference: fetching attributions",
   LABELS = "Inference: computing labels",
   SAVING_RESULTS = "Inference: saving inference results",
   SAVING_FILE = "Preprocessing: saving-file",

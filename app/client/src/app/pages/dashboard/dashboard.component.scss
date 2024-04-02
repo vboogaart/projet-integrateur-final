@@ -377,3 +377,9 @@ html, body {
 .delete-icon {
   color: orangered;
 }
+
+.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+  color: grey !important;
+}

@@ -20,7 +20,7 @@ import { StatusHandlerService } from "@app/services/status-handler/status-handle
 import { TranslateService } from "@ngx-translate/core";
 import { ConfirmationDialogComponent } from "@app/components/confirmation-dialog/confirmation-dialog.component";
 
-const TIME_INTERVAL = 1000 * 10;
+const TIME_INTERVAL = 1000 * 2;
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
@@ -50,7 +50,8 @@ export class DashboardComponent implements OnInit {
   FILES: FileData[] = [];
 
   private typeWriterInterval: any;
-
+  private source = timer(0, TIME_INTERVAL);
+  private timer: Subscription = new Subscription();
   SUPPORTED_FILES: string[] = [
     'application/pdf',
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -59,7 +60,6 @@ export class DashboardComponent implements OnInit {
 
   constructor(
     private readonly router: AppRoutingModule,
-    private readonly languageService: LanguageService,
     public readonly authService: AuthService,
     private readonly storageService: StorageService,
     private readonly snackbarService: SnackbarService,
@@ -68,10 +68,7 @@ export class DashboardComponent implements OnInit {
     private readonly statusService: StatusHandlerService,
     private readonly translateService: TranslateService,
   ) {
-    // TODO link this... this.checkAuthentication();
-    timer(0, TIME_INTERVAL).subscribe(() => {this.refreshData();});
     this.originalViewModelText = this.translateService.instant('brainInnovAgent');
-
     this.FILES.sort((a: FileData, b: FileData): number => b.id < a.id ? -1 : 1);
     this.filteredFiles = this.search.valueChanges.pipe(
       startWith(''),
@@ -79,16 +76,18 @@ export class DashboardComponent implements OnInit {
         const name = typeof value === 'string' ? value : value?.name;
         return name ? this.filter(name) : this.FILES.slice();
       }),
-    );
-  }
-  ngOnInit(): void {
-    // Call a function every second
-    setInterval(() => {
-      for (let i = 0; i < this.FILES.length; i++) {
-        this.statusService.processQueue(this.FILES[i].id)
-      }
-    }, 2000);
-  }
+      );
+    }
+    
+    ngOnInit(): void {
+      setInterval(() => {
+        for (let i = 0; i < this.FILES.length; i++) {
+          this.statusService.processQueue(this.FILES[i].id)
+        }
+      }, 2000);
+      this.timer.add(this.source.subscribe(() => {this.refreshData(); console.log(this.FILES);}));
+    }
+
   ngAfterViewInit() {
     this.animateRoleText();
   }
@@ -122,11 +121,6 @@ export class DashboardComponent implements OnInit {
   setStatusClass(status: FileStatus): string {
     return this.statusService.setStatusClass(status)
   }
-  toggleLanguage(): void { // TODO refactor this, duplicata, in a component, but for now it's OK
-    this.originalViewModelText = this.getViewModel();
-    clearInterval(this.typeWriterInterval);
-    this.animateRoleText();
-  }
 
   isInProgress(status: FileStatus): boolean {
     return this.statusService.isInProgress(status)
@@ -137,7 +131,7 @@ export class DashboardComponent implements OnInit {
   }
 
   getFileStatus(id: string): string {
-    return this.statusService.getStatus(id)
+    return 'fileProcessStatus.'+this.statusService.getStatus(id)
   }
 
   getTaskStatusId(fileStatus: FileStatus): string {
@@ -155,24 +149,8 @@ export class DashboardComponent implements OnInit {
     return status === FileProcessStatus.SUCCESS || status in FileErrorStatus;
   }
 
-
-  convertDateToString(date: Date, forceFrench: boolean = false): string {
-    const month = date.getMonth() + 1;
-    const year = date.getFullYear();
-    const day = date.getDate();
-    const sep = '-';
-
-    const zeroOverflowMonthThreshold = 10;
-    const isNeedingZeroOverflow = month < zeroOverflowMonthThreshold;
-
-    const monthToString = isNeedingZeroOverflow ? '0' + month : month;
-    window.console.log(this.translateService.currentLang)
-    if (this.translateService.currentLang == "fr" || forceFrench) return day + sep + monthToString + sep + year;
-    return monthToString + sep + day + sep + year;
-  }
-
-
   logout(): void {
+    this.timer.unsubscribe();
     this.authService.isAuthenticated$
       .pipe(take(2))  // get current val and next
       .subscribe((isAuthenticated: boolean) => {
@@ -214,26 +192,34 @@ export class DashboardComponent implements OnInit {
   }
 
   isDownloadMenuAvailable(file: FileData): boolean {
-    return this.authService.role === Role.BrainInnov || this.statusService.isFinalReportDownloadAvailable(file);
+    return this.getUserDownloadOptions(file).length > 0;
   }
 
   isCommentAvailable(file: FileData): boolean {
-    return this.statusService.isFinalReportDownloadAvailable(file) || this.isErrorInFile(file);
+    return this.statusService.isFinalReportDownloadAvailable(file);
   }
-
-  private isErrorInFile(file: FileData): boolean {
-    return file.status in FileErrorStatus;
-  }
-
 
   getUserDownloadOptions(file: FileData): string[] {
     switch (this.authService.role) {
       case Role.BrainInnov:
-        if (this.statusService.isFinalReportDownloadAvailable(file)) return [this.printDownloadOption(FileDownloads.FINAL_REPORT), this.printDownloadOption(FileDownloads.PREPROCESSED)];
-        return [this.printDownloadOption(FileDownloads.PREPROCESSED)];
+        if (this.statusService.isFinalReportDownloadAvailable(file) && 
+            this.statusService.isPreprocessDownloadAvailable(file)
+          ){
+          return [
+            this.printDownloadOption(FileDownloads.FINAL_REPORT), 
+            this.printDownloadOption(FileDownloads.PREPROCESSED)
+          ];
+        }
+
+        if (this.statusService.isPreprocessDownloadAvailable(file)) {
+          return [this.printDownloadOption(FileDownloads.PREPROCESSED)];
+        }
+        return [];
       case Role.Health:
       default:
-        if (this.statusService.isFinalReportDownloadAvailable(file)) return [this.printDownloadOption(FileDownloads.FINAL_REPORT)];
+        if (this.statusService.isFinalReportDownloadAvailable(file)) {
+          return [this.printDownloadOption(FileDownloads.FINAL_REPORT)];
+        }
         return [];
     }
   }
@@ -343,7 +329,6 @@ export class DashboardComponent implements OnInit {
           for (let i = 0; i < this.FILES.length; i++) {
             this.statusService.updateStatus(this.FILES[i].id, this.FILES[i].status)
           }
-        console.log(this.FILES)
         this.search.setValue(''); // To trigger list refresh on first load
       },
       error: (e) => { console.error(e);},
