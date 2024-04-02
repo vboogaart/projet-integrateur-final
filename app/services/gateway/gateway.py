@@ -125,8 +125,12 @@ def download_preprocessed_data(filename: str):
     file_id = get_id(filename)
     LOGGER.info(f'Download Preprocessing Data for file {filename} with id:{file_id}')
 
-    response = requests.get(f'http://{READ_API_URL}/get_data?id={file_id}').json()[0]
-    return Response(json.dumps(response,
+    response = requests.get(f'http://{READ_API_URL}/get_data?id={file_id}').json()
+
+    if len(response) == 0:
+        return jsonify("File not found"), status.HTTP_404_NOT_FOUND
+
+    return Response(json.dumps(response[0],
                                indent=4),
                     mimetype='application/octet-stream',
                     headers={"Content-Disposition": f"attachment;filename={filename}"})
