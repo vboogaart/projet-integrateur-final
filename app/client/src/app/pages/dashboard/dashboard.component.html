@@ -235,7 +235,7 @@
               matTooltip="{{ 'download.title' | translate }}"
               [disabled]="!isDownloadMenuAvailable(file)"
               >
-              <mat-icon [ngClass]="isCommentAvailable(file) ? 'download-icon':'disabled'">download</mat-icon>
+              <mat-icon [ngClass]="isDownloadMenuAvailable(file) ? 'download-icon':'disabled'">download</mat-icon>
             </button>
             <mat-menu #menu="matMenu">
               <button class="options-menu-dropdown" mat-menu-item *ngFor="let downloadOption of getUserDownloadOptions(file)" (click)="download(downloadOption, file)">
