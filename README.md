@@ -53,7 +53,46 @@ Vous pouvez utiliser cette commande pour générer un string aléatoire de 64 ca
 openssl rand -base64 64 | tr -d '\n'
 ```
 
-3. Démarrage du serveur
+3. Configuration des ressources du serveurs
+
+Dans le fichier **compose.yaml**, modifier les configurations aux lignes suivantes afin d'allouer les ressources disponibles conformément à votre système.
+- Module de traduction (ligne 99)
+```
+...
+    environment:
+        PYTHONUNBUFFERED: 1
+    ->  TRANSLATION_BATCH_SIZE: 4 # Adjust according to the host
+        WRITE_API_URL: "database_write_api:9095"
+...
+```
+```
+...
+    resources:
+        limits:
+    ->      cpus: "5"   # Adjust according to the host
+    ->      memory: 8GB # Adjust according to the host
+...
+```
+- Module d'inférence (ligne 125)
+```
+...
+    environment:
+        PYTHONUNBUFFERED: 1
+    ->  INFERENCE_BATCH_SIZE: 8 # Adjust according to the host
+        WRITE_API_URL: "database_write_api:9095"
+...
+```
+```
+...
+    resources:
+        limits:
+    ->      cpus: "10"  # Adjust according to the host
+    ->      memory: 8GB # Adjust according to the host
+...
+```
+Note: Si vous avez de la difficulté à partir le serveur, réduire les ressources allouées.
+
+4. Démarrage du serveur
 
 Pour instancier les conteneurs, exécuter dans le dossier *app/* la commande :
 
@@ -65,7 +104,7 @@ docker-compose up --build
 
 Le backend est accessible à l'adresse http://localhost:80/
 
-4. Démarrage du client (dans un autre terminal)
+5. Démarrage du client (dans un autre terminal)
 Pour partir le **client**, la commande à exécuter est: \
 À partir du root du projet
 ```bash
@@ -79,7 +118,7 @@ Pour la connexion vous pouvez utiliser cet utilisateur:
 > Nom d'utilisateur: brainInnov \
 > Mot de passe: test
 
-5. Suppression des données (hard reset)
+6. Suppression des données (hard reset)
 
 Vous pouvez faire cette commande pour détruire les volumes docker.\
 **Attention la commande suivante va détruire toutes les données**
