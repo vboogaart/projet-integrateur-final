@@ -122,15 +122,39 @@ def download_file(filename: str):
 @cross_origin()
 @check_access(Role.BRAININNOV)
 def download_preprocessed_data(filename: str):
+    def get_data(url: str):
+        try:
+            response = requests.get(url)
+            if response.status_code != 200:
+                return None
+
+            parsed = response.json()
+
+            if not len(parsed):
+                return None
+
+            return parsed[0]
+        except requests.exceptions.RequestException as e:
+            LOGGER.error(f'An error occured when get {url}: {e}')
+            return None
+
     file_id = get_id(filename)
     LOGGER.info(f'Download Preprocessing Data for file {filename} with id:{file_id}')
 
-    response = requests.get(f'http://{READ_API_URL}/get_data?id={file_id}').json()
+    preprocessed = get_data(f'http://{READ_API_URL}/get_data?id={file_id}')
 
-    if len(response) == 0:
+    if not preprocessed:
         return jsonify("File not found"), status.HTTP_404_NOT_FOUND
 
-    return Response(json.dumps(response[0],
+    translation_data = get_data(f'http://{READ_API_URL}/get_translation?id={file_id}')
+    translation = translation_data if translation_data else {}
+
+    body = {
+        **preprocessed,
+        **translation,
+    }
+
+    return Response(json.dumps(body,
                                indent=4),
                     mimetype='application/octet-stream',
                     headers={"Content-Disposition": f"attachment;filename={filename}"})
