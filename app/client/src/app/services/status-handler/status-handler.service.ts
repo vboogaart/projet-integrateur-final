@@ -37,11 +37,11 @@ export class StatusHandlerService {
       case FileProcessStatus.SAVING_TEXT:
       case FileProcessStatus.EXTRACTING_PDF:
       case FileProcessStatus.OCR:
+      case FileProcessStatus.TRANSLATION:
           return 'status-in-preprocessing';
       case FileProcessStatus.WAITING_FOR_PREPROCESSING:
           return 'status-waiting-for-preprocessing';
-      case FileProcessStatus.WAITING_FOR_INFERENCE:
-          return 'status-waiting-for-inference';
+      case FileProcessStatus.IN_INFERENCE:
       case FileProcessStatus.ATTRIBUTIONS:
       case FileProcessStatus.INFERENCE:
       case FileProcessStatus.REFERENCE_SEQUENCE:
@@ -52,15 +52,15 @@ export class StatusHandlerService {
       case FileProcessStatus.LABELS:
       case FileProcessStatus.SAVING_RESULTS:
           return 'status-in-inference';
-      case FileProcessStatus.WAITING_FOR_TRANSLATION:
-          return 'status-waiting-for-translation';
-      case FileProcessStatus.TRANSLATION:
-          return 'status-translate';
+      case FileProcessStatus.WAITING_FOR_INFERENCE:
+          return 'status-waiting-for-inference';
+      case FileProcessStatus.GENERATING_REPORT:
+          return 'status-generating-report';
       case FileProcessStatus.SUCCESS:
           return 'status-success';
       default:
           return '';
-    }
+  }
   }
 /*
   """
@@ -74,7 +74,6 @@ export class StatusHandlerService {
   isInProgress(status: FileStatus): boolean {
     return status === FileProcessStatus.WAITING_FOR_PREPROCESSING ||
            status === FileProcessStatus.WAITING_FOR_INFERENCE ||
-           status === FileProcessStatus.WAITING_FOR_TRANSLATION ||
            status === FileProcessStatus.SAVING_FILE ||
            status === FileProcessStatus.CONVERTING_FILE ||
            status === FileProcessStatus.WORD_DOCUMENT ||
@@ -91,7 +90,9 @@ export class StatusHandlerService {
            status === FileProcessStatus.SAVING_RESULTS ||
            status === FileProcessStatus.ATTRIBUTES_NORM ||
            status === FileProcessStatus.NORMALISING_TOKENS ||
-           status === FileProcessStatus.TRANSLATION
+           status === FileProcessStatus.IN_INFERENCE ||
+           status === FileProcessStatus.TRANSLATION ||
+           status === FileProcessStatus.GENERATING_REPORT;
   }
 /*
   """
@@ -197,10 +198,8 @@ processQueue(id: string): void {
       case FileProcessStatus.SAVING_TEXT:
       case FileProcessStatus.EXTRACTING_PDF:
       case FileProcessStatus.OCR:
-          return '2';
-      case FileProcessStatus.WAITING_FOR_TRANSLATION:
       case FileProcessStatus.TRANSLATION:
-          return '3';
+          return '2';
       case FileProcessStatus.WAITING_FOR_INFERENCE:
       case FileProcessStatus.ATTRIBUTIONS:
       case FileProcessStatus.INFERENCE:
@@ -210,10 +209,13 @@ processQueue(id: string): void {
       case FileProcessStatus.LABELS:
       case FileProcessStatus.ATTRIBUTES_NORM:
       case FileProcessStatus.NORMALISING_TOKENS:
+          return '3';
+      case FileProcessStatus.IN_INFERENCE:
+      case FileProcessStatus.GENERATING_REPORT:
           return '4';
       default:
           console.log(`Unknown status: ${fileStatus}`);
-          return '-';
+          return '5';
   }
   }
    /*

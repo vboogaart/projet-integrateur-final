@@ -179,7 +179,7 @@ def callback(ch, method, properties, body):
         tag=method.delivery_tag
     )
 
-    update_status(preprocess_req["id"], FileProcessStatus.WAITING_FOR_TRANSLATION)
+    update_status(preprocess_req["id"], FileProcessStatus.WAITING_FOR_INFERENCE)
 
     LOGGER.info(f'Preprocess done for msg #{method.delivery_tag}')
 

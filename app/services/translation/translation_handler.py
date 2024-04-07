@@ -36,7 +36,6 @@ class TranslationHandler:
         update_status(file_id, FileProcessStatus.TRANSLATION, 90)
         translation = self._merge_translated_chunks(translated_chunks)
         update_status(file_id, FileProcessStatus.TRANSLATION, 100)
-        update_status(file_id, FileProcessStatus.WAITING_FOR_INFERENCE)
         return translation, chunk_lang_scores
 
     def _split_text(self, text: str, text_size=DEFAULT_CHUNK_SIZE) -> list[str]:

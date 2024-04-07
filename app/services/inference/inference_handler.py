@@ -71,7 +71,7 @@ class InferenceHandler:
             list: A list containing the predictions, attributions, errors, and attribution algorithm.
         """
         predictions = self.predict(batch)
-        update_status(file_id, FileProcessStatus.ATTRIBUTIONS)
+        update_status(file_id, FileProcessStatus.ATRIBUTIONS)
         attributions, errors = self.get_attributions(batch, file_id)
         return [
             {
