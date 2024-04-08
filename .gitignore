@@ -8,15 +8,12 @@ app/services/inference/model
 app/services/translation/model
 *.pyc
 
-models/bert
-models/cancer-classifier/test-results/**
 models/data/datasets/**
 models/data/weights/*
-models/public/wandb
-models/public/db
-models/public/test_cases
-models/public/test-results
-models/*/data/**
-models/*/config.json
-models/*/*.bin
+models/cancer_classifier/wandb
+models/cancer_classifier/db
+models/cancer_classifier/test_cases
+models/cancer_classifier/test-results
+models/cancer_classifier/harness-test-cases
+
 tests/data

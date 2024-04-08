@@ -6,7 +6,7 @@ from captum.attr import GradientShap
 from captum.attr import configure_interpretable_embedding_layer, remove_interpretable_embedding_layer
 from captum.attr import visualization as viz
 import math
-from attribution_html_generator import AttributionsDataRecord, visualize_text
+from .html_attributions_generator import AttributionsDataRecord, visualize_text
 
 DEFAULT_SAMPLE_SIZE = 10
 
