@@ -1,8 +1,7 @@
 from transformers import BertTokenizer, BertForSequenceClassification
 import os
 
-# TODO, REPLACE 'CHECKPOINT_PATH' BY?: LOCAL_MODEL_DIR = '../data/weights'
-CHECKPOINT_PATH = '../data/weights/biobert-pub-v2-syn-chunk-2024-03-17-17-12-29'
+LOCAL_MODEL_DIR = '../data/weights/biobert-pub-v6-combined-syn'
 WEIGHTS_DIR = '../../app/services/inference/model'
 
 TOKENIZER = 'dmis-lab/biobert-base-cased-v1.2'
@@ -22,7 +21,7 @@ id2label = {
 }
 
 model = BertForSequenceClassification.from_pretrained(
-    CHECKPOINT_PATH, label2id=label2id, id2label=id2label)
+    LOCAL_MODEL_DIR, label2id=label2id, id2label=id2label)
 
 tokenizer = BertTokenizer.from_pretrained(TOKENIZER)
 

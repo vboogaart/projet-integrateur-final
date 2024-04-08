@@ -27,7 +27,7 @@ Avant de partir quoi que ce soit il faut que vous installer les dépendances de 
 
 1. Télécharger et placer les weights aux bons endroits.
 
-Télécharger les weigths de tous les modèles à l'aide du script models/utils/drive_downloader.py
+Télécharger les weights de tous les modèles à l'aide du script models/utils/drive_downloader.py
 ```bash
 cd models/utils
 pip install -r requirements.txt

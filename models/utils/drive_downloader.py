@@ -31,7 +31,7 @@ class Filename:
     TRANSLATE: str = 'translate.zip'
     LANGUAGE_IDENTIFIER: str = 'lid.176.bin'
     BIOBERT_INITIAL: str = 'biobert-base-cased-v1.2.zip'
-    BIOBERT_LATEST: str = 'biobert-pub-v2-syn-chunk-2024-03-17-17-12-29.zip'
+    BIOBERT_LATEST: str = 'biobert-pub-v6-combined-syn.zip'
 
 
 class ScreenWiper:

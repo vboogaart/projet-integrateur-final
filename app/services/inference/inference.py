@@ -14,7 +14,7 @@ from queue_utils import QUEUE_ARGS, declare_dlx
 BATCH_SIZE = int(os.environ['INFERENCE_BATCH_SIZE'])
 WRITE_API_URL = f'http://{os.environ["WRITE_API_URL"]}'
 READ_API_URL = f'http://{os.environ["READ_API_URL"]}/get_translation'
-MODEL_NAME = "biobert-v2"
+MODEL_NAME = "biobert-v6-combined-syn"
 
 LOGGER = setup_logger(name=__name__)
 
