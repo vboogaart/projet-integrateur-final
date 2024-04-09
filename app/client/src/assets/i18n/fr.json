@@ -33,11 +33,9 @@
         "deleteFailed": "Une erreur est survenue lors de la suppression du fichier"
     },
     "fileProcessStatus": {
-        "In Preprocessing": "En prétraitement",
         "Waiting for preprocessing": "En attente de prétraitement",
-        "In Inference": "En inférence",
         "Waiting for Inference": "En attente d'inférence",
-        "Generating report": "Génération de rapport",
+        "Waiting for Translation": "En attente de la traduction",
         "Success": "Succès",
         "Inference: fetching attributions": "Inférence : récupération des attributions",
         "Inference: doing inference": "Inférence : réalisation de l'inférence",
@@ -56,7 +54,6 @@
         "Inference: Calculating token attribution norm": "Inférence : calcul de la norme d'attribution des jetons",
         "Inference: Normalising tokens": "Inférence : normalisation des jetons",
         "Translation: Text data is being translated into english": "Traduction : les données textuelles sont en cours de traduction en anglais",
-        "NONE" : "",
 
         "LANGUAGE_NOT_SUPPORTED": "Erreur: Language non supporté",
         "WRONG_PREPROCESS_JSON_FORMAT": "Erreur: JSON n'a pas le bon format",

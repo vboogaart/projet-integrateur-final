@@ -326,9 +326,9 @@ export class DashboardComponent implements OnInit {
         this.FILES = data.map(
             metadata => this.storageService.convertMetadataToFile(metadata)
           )
-          for (let i = 0; i < this.FILES.length; i++) {
-            this.statusService.updateStatus(this.FILES[i].id, this.FILES[i].status)
-          }
+        for (let i = 0; i < this.FILES.length; i++) {
+          this.statusService.updateStatus(this.FILES[i].id, this.FILES[i].status)
+        }
         this.search.setValue(''); // To trigger list refresh on first load
       },
       error: (e) => { console.error(e);},
