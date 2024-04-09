@@ -126,6 +126,7 @@ REPORT_JSON_SCHEMA = {
             ],
         },
         'text': {'type': 'string'},
+        'feedback': {'type': 'array', 'items': {'type': 'string'}},
     },
     'required': ['results', 'text'],
     "additionalProperties": False,
