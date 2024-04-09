@@ -6,6 +6,7 @@ from logger import setup_logger
 
 LOGGER = setup_logger(name=__name__)
 
+
 def do_image_ocr(path: str) -> list:
     """
     Perform OCR (Optical Character Recognition) on an image.
@@ -16,7 +17,7 @@ def do_image_ocr(path: str) -> list:
     Returns:
         list: A list containing digital and handwritten text recognized from the image.
     """
-    ocr = PaddleOCR(use_angle_cls=False, lang='fr')
+    ocr = PaddleOCR(use_angle_cls=False, lang="fr")
     image = cv2.imread(path)
     results = ocr.ocr(image, cls=True)
     digital_text = []
@@ -31,6 +32,7 @@ def do_image_ocr(path: str) -> list:
 
     return [digital_text, handwritten_text]
 
+
 def convert_image_pdf(path: str) -> str:
     """
     Convert images embedded in a PDF to text using OCR.
@@ -44,15 +46,16 @@ def convert_image_pdf(path: str) -> str:
     LOGGER.info("EXTRACTING_PDF_IMAGES...")
     try:
         images = convert_to_image(path)
-        text = ''
+        text = ""
         for image_path in images:
             results = do_image_ocr(image_path)
             for result in results[0]:
                 text += result[1][0]
         return text
     except Exception as e:
-        LOGGER.error(f'Error extracting pdf images: {e}')
+        LOGGER.error(f"Error extracting pdf images: {e}")
         return None
+
 
 def convert_to_image(path: str) -> list:
     """

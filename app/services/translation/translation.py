@@ -1,7 +1,7 @@
 import pika
 import os
-import jsonschema
 import json
+from json_utils import is_req_valid, parse_json
 from schemas import TRANSLATION_REQ_JSON_SCHEMA
 from logger import setup_logger
 from file_error import FileError, raise_file_error
@@ -37,38 +37,6 @@ channel.queue_declare(queue=os.environ['TRANSLATION_QUEUE'], durable=True, argum
 
 LOGGER.info('Waiting for messages.')
 
-def parse_json(body: str):
-    """
-    Parses a JSON string into a Python dictionary.
-
-    Args:
-        body (str): The JSON string to be parsed.
-
-    Returns:
-        dict: The parsed JSON as a Python dictionary, or None if the string is not valid JSON.
-    """
-    try:
-        return json.loads(body)
-    except ValueError:
-        LOGGER.error('Translation msg not JSON')
-        return None
-
-def is_req_valid(req: dict):
-    """
-    Validates an translation request against a JSON schema.
-
-    Args:
-        req (dict): The translation request to be validated.
-
-    Returns:
-        bool: True if the request is valid, False otherwise.
-    """
-    try:
-        jsonschema.validate(req, schema=TRANSLATION_REQ_JSON_SCHEMA)
-        return True
-    except jsonschema.ValidationError as e:
-        LOGGER.error(f'Translation Object Schema Validation Error {e.message}')
-        return False
 
 def reject_message(ch, method):
     """
@@ -191,7 +159,7 @@ def handle_message(ch, method, properties, body, translation_handler: Translatio
         reject_message(ch, method)
         return
 
-    if not is_req_valid(translation_req):
+    if not is_req_valid(translation_req, schema=TRANSLATION_REQ_JSON_SCHEMA):
         reject_message(ch, method)
         return
 

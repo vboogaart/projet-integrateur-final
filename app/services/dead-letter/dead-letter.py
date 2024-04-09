@@ -1,7 +1,6 @@
 import pika
 import os
-import jsonschema
-import json
+from json_utils import parse_json
 from logger import setup_logger
 from queue_utils import QUEUE_ARGS, declare_dlx
 from file_error import FileError, raise_file_error
@@ -34,38 +33,6 @@ channel.queue_bind(
 
 LOGGER.info('Waiting for messages.')
 
-def parse_json(body: str):
-    """
-    Parses a JSON string into a Python dictionary.
-
-    Args:
-        body (str): The JSON string to be parsed.
-
-    Returns:
-        dict: The parsed JSON as a Python dictionary, or None if the string is not valid JSON.
-    """
-    try:
-        return json.loads(body)
-    except ValueError:
-        LOGGER.error('Inference msg not JSON')
-        return None
-
-def is_req_valid(req: dict, schema):
-    """
-    Validates an inference request against a JSON schema.
-
-    Args:
-        req (dict): The inference request to be validated.
-
-    Returns:
-        bool: True if the request is valid, False otherwise.
-    """
-    try:
-        jsonschema.validate(req, schema=schema)
-        return True
-    except jsonschema.ValidationError as e:
-        LOGGER.error(f'Inference Object Schema Validation Error {e.message}')
-        return False
 
 def handle_message(ch, method, properties, body):
     """

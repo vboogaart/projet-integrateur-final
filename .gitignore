@@ -7,7 +7,7 @@ app/.env
 app/services/inference/model
 app/services/translation/model
 *.pyc
-
+tests/.env
 models/data/datasets/**
 models/data/weights/*
 models/cancer_classifier/wandb

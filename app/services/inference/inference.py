@@ -1,7 +1,7 @@
 import pika
 import os
-import jsonschema
 import json
+from json_utils import is_req_valid, parse_json
 from schemas import INFERENCE_JSON_SCHEMA
 from logger import setup_logger
 from inference_handler import InferenceHandler
@@ -39,38 +39,6 @@ channel.queue_declare(queue=os.environ['INFERENCE_QUEUE'], durable=True, argumen
 
 LOGGER.info('Waiting for messages.')
 
-def parse_json(body: str):
-    """
-    Parses a JSON string into a Python dictionary.
-
-    Args:
-        body (str): The JSON string to be parsed.
-
-    Returns:
-        dict: The parsed JSON as a Python dictionary, or None if the string is not valid JSON.
-    """
-    try:
-        return json.loads(body)
-    except ValueError:
-        LOGGER.error('Inference msg not JSON')
-        return None
-
-def is_req_valid(req: dict):
-    """
-    Validates an inference request against a JSON schema.
-
-    Args:
-        req (dict): The inference request to be validated.
-
-    Returns:
-        bool: True if the request is valid, False otherwise.
-    """
-    try:
-        jsonschema.validate(req, schema=INFERENCE_JSON_SCHEMA)
-        return True
-    except jsonschema.ValidationError as e:
-        LOGGER.error(f'Inference Object Schema Validation Error {e.message}')
-        return False
 
 def reject_message(ch, method):
     """
@@ -181,7 +149,7 @@ def handle_message(ch, method, properties, body):
         reject_message(ch, method)
         return
 
-    if not is_req_valid(inference_req):
+    if not is_req_valid(inference_req, INFERENCE_JSON_SCHEMA):
         reject_message(ch, method)
         return
 

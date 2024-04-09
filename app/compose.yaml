@@ -44,6 +44,7 @@ services:
 
     rabbitmq:
       image: rabbitmq:3.12-management-alpine
+      container_name: rabbitmq
       environment:
         RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME}
         RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
@@ -77,6 +78,7 @@ services:
           condition: service_healthy
   
     preprocess:
+      container_name: preprocess
       build:
         dockerfile: ./preprocess/Dockerfile
         context: ./services/
@@ -97,6 +99,7 @@ services:
           condition: service_healthy
     
     translation:
+      container_name: translation
       build:
         dockerfile: ./translation/Dockerfile
         context: ./services/
@@ -123,6 +126,7 @@ services:
             memory: 8GB
 
     inference:
+      container_name: inference
       build:
         dockerfile: ./inference/Dockerfile
         context: ./services/
@@ -148,6 +152,7 @@ services:
             memory: 8GB
 
     report_api:
+      container_name: report_api
       build:
         dockerfile: ./reports/Dockerfile
         context: ./services/
@@ -164,6 +169,7 @@ services:
           condition: service_started
 
     database_write_api:
+       container_name: database_write_api
        build:
          dockerfile: ./database_write_api/Dockerfile
          context: ./services/
@@ -183,6 +189,7 @@ services:
             condition: service_started
 
     database_read_api:
+       container_name: database_read_api
        build:
          dockerfile: ./database_read_api/Dockerfile
          context: ./services/
@@ -217,6 +224,7 @@ services:
           - ./services/database/mongo-data-init.js:/docker-entrypoint-initdb.d/mongo-data-init.js:ro
 
     raw-storage:
+      container_name: raw-storage
       build: 
         context: ./services
         dockerfile: ./blob_storage/Dockerfile
@@ -232,6 +240,7 @@ services:
         - minio
 
     minio:
+      container_name: minio
       image: minio/minio
       environment:
         MINIO_ROOT_USER: ${MINIO_ROOT_USER}
