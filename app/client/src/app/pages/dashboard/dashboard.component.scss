@@ -106,13 +106,13 @@ html, body {
   }
 }
 
-.status-in-preprocessing, .status-waiting-for-inference, .status-in-inference, .status-waiting-for-preprocessing, .status-generating-report {
+.status-in-preprocessing, .status-waiting-for-inference, .status-waiting-for-translation, .status-in-inference, .status-waiting-for-preprocessing, .status-translate {
   // opacity: 0.5;
   animation: eternalBlob 5s infinite;
   justify-content: space-evenly;
 }
 
-.status-in-preprocessing, .status-in-inference, .status-waiting-for-preprocessing, .status-waiting-for-inference, .status-generating-report, .status-error, .status-success {
+.status-in-preprocessing, .status-in-inference, .status-waiting-for-preprocessing, .status-waiting-for-inference, .status-translate, .status-error, .status-success, .status-waiting-for-translation {
   padding: 2%;
   color: white;
   font-family: Consolas, monaco, monospace;
@@ -135,11 +135,11 @@ html, body {
   color: black;
 }
 
-.status-waiting-for-inference, .status-waiting-for-preprocessing {
+.status-waiting-for-inference, .status-waiting-for-preprocessing, .status-waiting-for-translation {
   background-color: rgb(119, 116, 127);
 }
 
-.status-generating-report {
+.status-translate {
   background-color: blue;
 }
 

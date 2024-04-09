@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { FileErrorStatus, FileProcessStatus, FileStatus } from "@app/classes/file-status";
+import { FileErrorStatus, FileProcessStatus, FileStatus, INFERENCE_STATUSES, PREPROCESS_STATUSES, TRANSLATION_STATUSES } from "@app/classes/file-status";
 import { LanguageService } from '../../services/language/language.service';
 import { FileData } from '@app/classes/file';
 import { Language } from '@app/classes/language';
@@ -17,51 +17,49 @@ export class StatusHandlerService {
   constructor(private readonly languageService: LanguageService,) { }
 /*
   """
-   makes the association between a status and a state class, used for css i think
+  Makes the association between a status and a state class.
   Returns
   -------
   string
      the class of the status
   """  
   */
-  setStatusClass(status: FileStatus): string {
-    if (status in FileErrorStatus) {
+  setStatusClass(fileStatus: FileStatus): string {
+    if (fileStatus in FileErrorStatus) {
       return 'status-error';
     }
 
-    switch (status) {
-      case FileProcessStatus.SAVING_FILE:
-      case FileProcessStatus.CONVERTING_FILE:
-      case FileProcessStatus.WORD_DOCUMENT:
-      case FileProcessStatus.EXTRACT_WORD:
-      case FileProcessStatus.SAVING_TEXT:
-      case FileProcessStatus.EXTRACTING_PDF:
-      case FileProcessStatus.OCR:
-      case FileProcessStatus.TRANSLATION:
-          return 'status-in-preprocessing';
-      case FileProcessStatus.WAITING_FOR_PREPROCESSING:
-          return 'status-waiting-for-preprocessing';
-      case FileProcessStatus.IN_INFERENCE:
-      case FileProcessStatus.ATTRIBUTIONS:
-      case FileProcessStatus.INFERENCE:
-      case FileProcessStatus.REFERENCE_SEQUENCE:
-      case FileProcessStatus.PACKAGING_ATTRIBUTIONS:
-      case FileProcessStatus.CONSTRUCTING_ATTRIBUTES:
-      case FileProcessStatus.ATTRIBUTES_NORM:
-      case FileProcessStatus.NORMALISING_TOKENS:
-      case FileProcessStatus.LABELS:
-      case FileProcessStatus.SAVING_RESULTS:
-          return 'status-in-inference';
-      case FileProcessStatus.WAITING_FOR_INFERENCE:
-          return 'status-waiting-for-inference';
-      case FileProcessStatus.GENERATING_REPORT:
-          return 'status-generating-report';
-      case FileProcessStatus.SUCCESS:
-          return 'status-success';
-      default:
-          return '';
+    if (fileStatus === FileProcessStatus.WAITING_FOR_PREPROCESSING) {
+      return 'status-waiting-for-preprocessing';
+    }
+
+    if (PREPROCESS_STATUSES.includes(fileStatus as FileProcessStatus)) {
+      return 'status-in-preprocessing';
+    }
+
+    if (fileStatus === FileProcessStatus.WAITING_FOR_TRANSLATION){
+      return 'status-waiting-for-translation';
+    }
+    
+    if(TRANSLATION_STATUSES.includes(fileStatus as FileProcessStatus)) {
+      return 'status-translate';
+    }
+
+    if (fileStatus === FileProcessStatus.WAITING_FOR_INFERENCE){
+      return 'status-waiting-for-inference';
+    }
+    
+    if (INFERENCE_STATUSES.includes(fileStatus as FileProcessStatus)) {
+      return 'status-in-inference';
+    }
+
+    if (fileStatus === FileProcessStatus.SUCCESS) {
+      return 'status-success';
+    }
+
+    return '';
   }
-  }
+
 /*
   """
    Checks if a status indicates whether it is in progress 
@@ -74,26 +72,12 @@ export class StatusHandlerService {
   isInProgress(status: FileStatus): boolean {
     return status === FileProcessStatus.WAITING_FOR_PREPROCESSING ||
            status === FileProcessStatus.WAITING_FOR_INFERENCE ||
-           status === FileProcessStatus.SAVING_FILE ||
-           status === FileProcessStatus.CONVERTING_FILE ||
-           status === FileProcessStatus.WORD_DOCUMENT ||
-           status === FileProcessStatus.EXTRACT_WORD ||
-           status === FileProcessStatus.SAVING_TEXT ||
-           status === FileProcessStatus.REFERENCE_SEQUENCE ||
-           status === FileProcessStatus.PACKAGING_ATTRIBUTIONS ||
-           status === FileProcessStatus.CONSTRUCTING_ATTRIBUTES ||
-           status === FileProcessStatus.EXTRACTING_PDF ||
-           status === FileProcessStatus.OCR ||
-           status === FileProcessStatus.ATTRIBUTIONS ||
-           status === FileProcessStatus.INFERENCE ||
-           status === FileProcessStatus.LABELS ||
-           status === FileProcessStatus.SAVING_RESULTS ||
-           status === FileProcessStatus.ATTRIBUTES_NORM ||
-           status === FileProcessStatus.NORMALISING_TOKENS ||
-           status === FileProcessStatus.IN_INFERENCE ||
-           status === FileProcessStatus.TRANSLATION ||
-           status === FileProcessStatus.GENERATING_REPORT;
+           status === FileProcessStatus.WAITING_FOR_TRANSLATION ||
+           PREPROCESS_STATUSES.includes(status as FileProcessStatus) ||
+           INFERENCE_STATUSES.includes(status as FileProcessStatus) ||
+           TRANSLATION_STATUSES.includes(status as FileProcessStatus);
   }
+
 /*
   """
    puts a new status in the queue 
@@ -104,17 +88,24 @@ export class StatusHandlerService {
   */
   updateStatus(id: string, newStatus: FileStatus): void {
     if (newStatus === FileProcessStatus.SUCCESS){
-      if (this.queue.hasOwnProperty(id)) this.deleteProgressTracker(id)
+      if (this.queue.hasOwnProperty(id)) {
+        this.deleteProgressTracker(id)
+      }
       this.lastStatus[id] = newStatus
       return
     }
+
     if (!this.queue.hasOwnProperty(id)) {
       this.queue[id] = []
       this.currentStatus[id] = FileProcessStatus.NONE
       this.lastStatus[id] = FileProcessStatus.NONE
     }
-    if (newStatus !== this.currentStatus[id]) this.queue[id].push(newStatus);
+
+    if (newStatus !== this.currentStatus[id]) {
+      this.queue[id].push(newStatus);
+    }
   }
+
 /*
   """
    Deletes the unnecesary data if task is complete
@@ -127,6 +118,7 @@ export class StatusHandlerService {
       delete this.queue[id]
       delete this.currentStatus[id]
   }
+
 /*
   """
    Returns the status of the task
@@ -137,8 +129,9 @@ export class StatusHandlerService {
   """  
   */
   getStatus(id: string): string {
-    if (!this.currentStatus.hasOwnProperty(id) && this.lastStatus.hasOwnProperty(id)) return this.lastStatus[id];
-      
+    if (!this.currentStatus.hasOwnProperty(id) && this.lastStatus.hasOwnProperty(id)) {
+      return this.lastStatus[id];
+    }
     return this.currentStatus[id];
   }
 
@@ -151,7 +144,7 @@ export class StatusHandlerService {
       status class
   """  
   */
-processQueue(id: string): void {
+  processQueue(id: string): void {
     if (this.queue.hasOwnProperty(id) &&  this.queue[id].length > 0) {
       const newStatus = this.queue[id].shift()
       
@@ -161,64 +154,59 @@ processQueue(id: string): void {
       } 
     }
   }
+
   isFrenchLanguage(): boolean {
     return this.languageService.getLanguage() === Language.FR;
   }
-  
+    
   isFinalReportDownloadAvailable(file: FileData): boolean {
     return file.status === FileProcessStatus.SUCCESS;
   }
 
   isPreprocessDownloadAvailable(file: FileData): boolean {
     return !(file.status in FileErrorStatus) && 
-        this.getTaskStatusId(file.status) > 
-        this.getTaskStatusId(FileProcessStatus.TRANSLATION);
+      this.getTaskStatusId(file.status) > 
+      this.getTaskStatusId(FileProcessStatus.TRANSLATION);
   }
-  /*
+
+/*
   """
-   returns the the css class associated with the status
+    returns the the css class associated with the status
   Returns
   -------
   string
-      status class
+    status class
   """  
   */
   getTaskStatusId(fileStatus: FileStatus): string {
-    if (fileStatus in FileErrorStatus) {
+    if (fileStatus in FileErrorStatus || fileStatus === FileProcessStatus.SUCCESS) {
       return '';
     }
 
-    switch (fileStatus) {
-      case FileProcessStatus.WAITING_FOR_PREPROCESSING:
-          return '1';
-      case FileProcessStatus.SAVING_FILE:
-      case FileProcessStatus.CONVERTING_FILE:
-      case FileProcessStatus.WORD_DOCUMENT:
-      case FileProcessStatus.EXTRACT_WORD:
-      case FileProcessStatus.SAVING_TEXT:
-      case FileProcessStatus.EXTRACTING_PDF:
-      case FileProcessStatus.OCR:
-      case FileProcessStatus.TRANSLATION:
-          return '2';
-      case FileProcessStatus.WAITING_FOR_INFERENCE:
-      case FileProcessStatus.ATTRIBUTIONS:
-      case FileProcessStatus.INFERENCE:
-      case FileProcessStatus.REFERENCE_SEQUENCE:
-      case FileProcessStatus.PACKAGING_ATTRIBUTIONS:
-      case FileProcessStatus.CONSTRUCTING_ATTRIBUTES:
-      case FileProcessStatus.LABELS:
-      case FileProcessStatus.ATTRIBUTES_NORM:
-      case FileProcessStatus.NORMALISING_TOKENS:
-          return '3';
-      case FileProcessStatus.IN_INFERENCE:
-      case FileProcessStatus.GENERATING_REPORT:
-          return '4';
-      default:
-          console.log(`Unknown status: ${fileStatus}`);
-          return '5';
+    if (fileStatus === FileProcessStatus.WAITING_FOR_PREPROCESSING) {
+      return '1';
+    }
+
+    if (PREPROCESS_STATUSES.includes(fileStatus as FileProcessStatus)) {
+      return '2';
+    }
+
+    if (fileStatus === FileProcessStatus.WAITING_FOR_TRANSLATION ||
+        TRANSLATION_STATUSES.includes(fileStatus as FileProcessStatus)
+      ) {
+      return '3';
+    }
+    
+    if (fileStatus === FileProcessStatus.WAITING_FOR_INFERENCE ||
+        INFERENCE_STATUSES.includes(fileStatus as FileProcessStatus)) {
+      return '4';
+    }
+
+    console.log(`Unknown status: ${fileStatus}`);
+    return '-';
   }
-  }
-   /*
+  
+/*
   """
    returns icon for the status 
   Returns
@@ -241,7 +229,4 @@ processQueue(id: string): void {
         return 'cog';
     }
   }
-
 }
-
-
