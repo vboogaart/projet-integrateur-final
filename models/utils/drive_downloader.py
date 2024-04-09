@@ -151,7 +151,8 @@ class DriveDownloaderConstants:
         Filename.BIOBERT_INITIAL: '1FtIrXaysiRu4jH6doqqk8z093GFrazE0',
         Filename.BIOBERT_LATEST: '12nYb6tyWRsDPOfEUl_QTrZYprO6oM2TM',
     }
-    UPSERT_FOLDER_PARENT_DIRECTORY: str = '../data/'
+    PARENT_DIRECTORY_NAME: str = 'data'
+    UPSERT_FOLDER_PARENT_DIRECTORY: str = os.path.join('..', PARENT_DIRECTORY_NAME, '')
     DATASETS_FOLDER_NAME: str = 'datasets'
     WEIGHTS_FOLDER_NAME: str = 'weights'
     MENU_REFRESH_DELAY: float = 1.25
@@ -248,10 +249,9 @@ class DriveDownloader:
                                                    dir))
 
         os.remove(file_path_in_new_folder)
-        TextStyle.print(f"Zip file '{file}' has been processed and its contents have been moved to \
-            '{new_folder_path}' successfully.",
-            Severity.INFO,
-            True)
+        TextStyle.print(f"Zip file '{file}' has been processed and its contents have been moved to '{new_folder_path}' successfully.",  # noqa: E501
+                        Severity.INFO,
+                        True)
 
     @staticmethod
     def _move_other_file(target_path: str, file: str) -> None:
