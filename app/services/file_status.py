@@ -9,7 +9,7 @@ class FileProcessStatus(Enum):
     SAVING_TEXT = "Preprocessing: saving extracted text"
     EXTRACTING_PDF = "Preprocessing: extracting pdf words"
     OCR = "Preprocessing: doing OCR on pdf pages"
-    WAITING_FOR_TRANSLATION = 'Waiting for Translation',
+    WAITING_FOR_TRANSLATION = "Waiting for Translation"
     TRANSLATION = "Translation: Text data is being translated into english"
     WAITING_FOR_INFERENCE = 'Waiting for Inference'
     ATTRIBUTIONS = "Inference: fetching attributions"
@@ -21,5 +21,5 @@ class FileProcessStatus(Enum):
     CONSTRUCTING_ATTRIBUTES = "Inference: Constructing Attributions"
     ATTRIBUTES_NORM = "Inference: Calculating token attribution norm"
     NORMALISING_TOKENS = "Inference: Normalising tokens"
-    SUCCESS = 'Success'
+    SUCCESS = "Success"
     NONE = ""
