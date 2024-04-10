@@ -179,7 +179,7 @@ export class StatusHandlerService {
   """  
   */
   getTaskStatusId(fileStatus: FileStatus): string {
-    if (fileStatus in FileErrorStatus || fileStatus === FileProcessStatus.SUCCESS) {
+    if (fileStatus in FileErrorStatus) {
       return '';
     }
 
@@ -202,6 +202,10 @@ export class StatusHandlerService {
       return '4';
     }
 
+    if (fileStatus === FileProcessStatus.SUCCESS) {
+      return '5';
+    }
+    
     console.log(`Unknown status: ${fileStatus}`);
     return '-';
   }
