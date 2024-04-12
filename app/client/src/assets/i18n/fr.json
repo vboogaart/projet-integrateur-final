@@ -11,7 +11,8 @@
         "invalidUsername": "Nom d'utilisateur invalide",
         "invalidPassword": "Mot de passe invalide",
         "hidePassword": "Cacher le mot de passe",
-        "logout": "Se déconnecter"
+        "logout": "Se déconnecter",
+        "loginFailed": "E-mail ou mot de passe non reconnu. Veuillez réessayer."
     },
     "file": {
         "add": "Ajouter un fichier",

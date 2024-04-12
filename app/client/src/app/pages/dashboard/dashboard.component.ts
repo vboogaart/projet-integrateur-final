@@ -85,7 +85,7 @@ export class DashboardComponent implements OnInit {
           this.statusService.processQueue(this.FILES[i].id)
         }
       }, 2000);
-      this.timer.add(this.source.subscribe(() => {this.refreshData(); console.log(this.FILES);}));
+      this.timer.add(this.source.subscribe(() => {this.refreshData();}));
     }
 
   ngAfterViewInit() {
