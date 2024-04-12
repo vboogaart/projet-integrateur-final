@@ -9,6 +9,7 @@
     <div id="main-title-wrapper">
       <h1>{{ 'auth.login' | translate }}</h1>
     </div>
+    <div *ngIf="!areCredentialsValid && submitLoginClicked" class="login-error">{{ 'auth.loginFailed' | translate }}</div>
     <mat-form-field appearance="fill">
       <mat-label>{{ 'auth.username' | translate }}</mat-label>
       <input matInput [formControl]="username" value="this.getCredentialsRichPresence()" required>

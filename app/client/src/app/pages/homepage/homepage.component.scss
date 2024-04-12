@@ -144,3 +144,17 @@ button[disabled] {
   right: 1rem;
   top: 1rem;
 }
+
+.login-error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.8rem;
+  margin-bottom: 2rem;
+  border-radius: 5px;
+  background-color: #fcebed;
+  color: white;
+  padding: 0.5rem;
+  border: .0625rem solid #d0021b;
+  color: #d0021b;
+}	

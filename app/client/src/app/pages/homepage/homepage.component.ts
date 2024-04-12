@@ -44,6 +44,8 @@ export class HomepageComponent implements OnInit {
     }
   }
   hidePassword = true;
+  submitLoginClicked = false;
+  areCredentialsValid = false;
 
   constructor(
     private readonly authService: AuthService,
@@ -89,6 +91,8 @@ export class HomepageComponent implements OnInit {
       password: this.password.value,
     } as Credentials;
 
+    this.submitLoginClicked = true;
+
     if (!this.isValidLogin(userCreds)) return;
 
     this.authService.isAuthenticated$
@@ -96,6 +100,10 @@ export class HomepageComponent implements OnInit {
       .subscribe((isAuthenticated: boolean) => {
         if (isAuthenticated) {
           this.router.navigate(__Routes.DASHBOARD);
+          this.areCredentialsValid = true;
+        }
+        else {
+          this.areCredentialsValid = false;
         }
       });
 

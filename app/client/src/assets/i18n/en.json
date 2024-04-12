@@ -11,7 +11,8 @@
         "invalidUsername": "Invalid username",
         "invalidPassword": "Invalid password",
         "hidePassword": "Hide password",
-        "logout": "Logout"
+        "logout": "Logout",
+        "loginFailed": "Unrecognized email or password. Please try again."
     },
     "file": {
         "add": "Add File",
