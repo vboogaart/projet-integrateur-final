@@ -15,6 +15,15 @@ LOGGER = setup_logger(name=__name__)
 @app.route('/reports/<file_id>', methods=['GET'])
 @cross_origin()
 def get_report(file_id):
+    """
+    Retrieves a report with the given file ID.
+
+    Args:
+        file_id (str): The ID of the file to retrieve the report for.
+
+    Returns:
+        flask.Response: The response containing the generated PDF report.
+    """
     LOGGER.info('Reports API: Get report request received.')
     response = requests.get(f'http://{READ_API_URL}/get_report?id={file_id}')
     data = json.loads(response.content)[0]
@@ -24,6 +33,19 @@ def get_report(file_id):
 @app.route('/reports/info/<file_id>', methods=['GET'])
 @cross_origin()
 def get_report_infos(file_id):
+    """
+    Retrieves report information for a given file ID.
+
+    Args:
+        file_id (str): The ID of the file to retrieve report information for.
+
+    Returns:
+        dict: A dictionary containing the report information.
+
+    Raises:
+        None
+
+    """
     LOGGER.info('Reports API: Get report info request received.')
     response = requests.get(f'http://{READ_API_URL}/get_report?id={file_id}')
     data = {'predictions': json.loads(response.content)[0]['results']}
@@ -32,6 +54,12 @@ def get_report_infos(file_id):
 @app.route('/reports', methods=['GET'])
 @cross_origin()
 def get_reports():
+    """
+    Retrieves all reports and generates a zip file containing PDF reports.
+
+    Returns:
+        The generated zip file containing the PDF reports.
+    """
     LOGGER.info('Reports API: Get all reports request received.')
     response = requests.get(f'http://{READ_API_URL}/get_report')
     data_list = json.loads(response.content)

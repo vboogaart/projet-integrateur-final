@@ -45,6 +45,20 @@ connection = pika.BlockingConnection(
 channel = connection.channel()
 
 def get_id(filename: str) -> tuple[int, str]:
+    """
+    Retrieves the ID for a given filename from the API.
+
+    Args:
+        filename (str): The name of the file.
+
+    Returns:
+        tuple[int, str]: A tuple containing the ID and the filename.
+            The ID is an integer and the filename is a string.
+
+    Raises:
+        Exception: If there is an error retrieving the ID.
+
+    """
     try:
         response = requests.get(f'http://{READ_API_URL}/get_metadata', params={"filename": filename})
         return response.json()[0]['id']
@@ -57,6 +71,15 @@ def get_id(filename: str) -> tuple[int, str]:
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
 def insert_comment(id):
+    """
+    Inserts a comment to a report.
+
+    Args:
+        id (int): The ID of the report.
+
+    Returns:
+        tuple: A tuple containing the JSON response and the status code of the request.
+    """
     LOGGER.info(f'Insert comment to report {id}')
     comments = request.json
     req_add_comments = requests.post(f'http://{WRITE_API_URL}/add_comments', json={"id": id, "comments": comments})
@@ -66,6 +89,13 @@ def insert_comment(id):
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
 def download_reports():
+    """
+    Downloads all reports from the REPORT_API_URL and returns a zip file containing the reports.
+
+    Returns:
+        If the download is successful, returns the zip file as an attachment.
+        If the download fails, returns the error response and status code from the REPORT_API_URL.
+    """
     LOGGER.info('Download all reports')
     response = requests.get(f'http://{REPORT_API_URL}/reports')
     if response.status_code == 200:
@@ -83,6 +113,18 @@ def download_reports():
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
 def get_report_info(file_id):
+    """
+    Retrieves the report information for a given file ID.
+
+    Args:
+        file_id (str): The ID of the file to retrieve the report information for.
+
+    Returns:
+        tuple: A tuple containing the response content and status code. The response content
+               will be the report information if the request is successful, otherwise it will
+               be the error message. The status code will indicate the success or failure of
+               the request.
+    """
     LOGGER.info(f'Get report info for id {file_id}')
     response = requests.get(f'http://{REPORT_API_URL}/reports/info/{file_id}')
     LOGGER.info(f'Report info: {response.content}')
@@ -95,6 +137,17 @@ def get_report_info(file_id):
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
 def download_report(file_id):
+    """
+    Downloads a report with the given file ID.
+
+    Args:
+        file_id (str): The ID of the report file to download.
+
+    Returns:
+        If the download is successful, returns the report file as a PDF attachment.
+        If the download fails, returns the error response and status code.
+
+    """
     LOGGER.info(f'Download report with id {file_id}')
     response = requests.get(f'http://{REPORT_API_URL}/reports/{file_id}')
     if response.status_code == 200:
@@ -112,6 +165,15 @@ def download_report(file_id):
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
 def download_file(filename: str):
+    """
+    Downloads a file from the raw storage.
+
+    Args:
+        filename (str): The name of the file to download.
+
+    Returns:
+        Response: The file content as a response object with appropriate headers.
+    """
     LOGGER.info(f'Download Raw File {filename}')
     response = requests.get(f'http://{RAW_STORAGE_URL}/raw/{filename}')
     return Response(response.content,
@@ -122,6 +184,15 @@ def download_file(filename: str):
 @cross_origin()
 @check_access(Role.BRAININNOV)
 def download_preprocessed_data(filename: str):
+    """
+    Download preprocessed data for a given filename.
+
+    Args:
+        filename (str): The name of the file to download.
+
+    Returns:
+        Response: The response object containing the downloaded data.
+    """
     def get_data(url: str):
         try:
             response = requests.get(url)
@@ -163,6 +234,12 @@ def download_preprocessed_data(filename: str):
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
 def load_data():
+    """
+    Load data from a file and perform necessary operations.
+
+    Returns:
+        A tuple containing the response JSON and the status code.
+    """
     def get_or_create_metadata(filename: str, file_size: int):
         req_metadata = requests.get(f'http://{READ_API_URL}/get_metadata', params={"filename": filename})
         if req_metadata.status_code != 200 or not len(req_metadata.json()):
@@ -210,6 +287,12 @@ def load_data():
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
 def get_files_metadata():
+    """
+    Retrieves the metadata of all files from the read API.
+
+    Returns:
+        A JSON response containing the metadata of all files.
+    """
     req = requests.get(f'http://{READ_API_URL}/get_metadata')
     LOGGER.info(f'Get all files metadata {req.content}')
     return jsonify(req.json()), req.status_code
@@ -218,6 +301,15 @@ def get_files_metadata():
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
 def delete_file(file_id: str):
+    """
+    Deletes a file with the given file ID.
+
+    Args:
+        file_id (str): The ID of the file to be deleted.
+
+    Returns:
+        tuple: A tuple containing the JSON response and the status code of the request.
+    """
     LOGGER.info(f'Delete file with id {file_id}')
     req = requests.delete(f'http://{WRITE_API_URL}/delete_file_metadata', json={"id": file_id})
     return jsonify(req.json()), req.status_code
@@ -226,17 +318,42 @@ def delete_file(file_id: str):
 @cross_origin()
 @check_access(Role.HEALTHAGENT)
 def get_file_metadata(filename: str):
+    """
+    Retrieves the metadata of a file from the read API.
+
+    Args:
+        filename (str): The name of the file.
+
+    Returns:
+        tuple: A tuple containing the JSON response and the HTTP status code.
+    """
     req = requests.get(f'http://{READ_API_URL}/get_metadata?filename={filename}')
     return jsonify(req.json()), req.status_code
 
 @app.route('/login', methods=['POST'])
 @cross_origin()
 def login():
+    """
+    Logs in a new user.
+
+    Returns:
+        The logged-in user.
+
+    """
     LOGGER.info(f'Login New User {request}')
     return login_user_from_request(request)
 
 @login_manager.request_loader  # Executed when @check_access is called
 def load_user(request):
+    """
+    Load the user from the request and log them in.
+
+    Args:
+        request: The request object containing user information.
+
+    Returns:
+        The loaded user object if found, None otherwise.
+    """
     user = get_user_from_request(request)
     if not user:
         return None
@@ -244,6 +361,17 @@ def load_user(request):
     return user
 
 def _create_file_metadata(filename: str, file_size: int, file_id=None) -> dict:
+    """
+    Create metadata for a file.
+
+    Args:
+        filename (str): The name of the file.
+        file_size (int): The size of the file in bytes.
+        file_id (str, optional): The ID of the file. If not provided, a new UUID will be generated.
+
+    Returns:
+        dict: The metadata for the file, including the date of upload, filename, ID, author, status, and file size.
+    """
     file_id = str(uuid.uuid4()) if not file_id else file_id
     return {
         "date_upload": str(date.today()),
@@ -255,6 +383,17 @@ def _create_file_metadata(filename: str, file_size: int, file_id=None) -> dict:
 
 
 def _publish_to_preprocess_queue(path: str, file_id: str):
+    """
+    Publishes a message to the preprocess queue.
+
+    Args:
+        path (str): The path of the file.
+        file_id (str): The ID of the file.
+
+    Returns:
+        None
+    """
+
     body = json.dumps({
         'path': path,
         'id': file_id

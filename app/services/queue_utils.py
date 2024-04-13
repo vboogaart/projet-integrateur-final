@@ -6,4 +6,13 @@ QUEUE_ARGS = {
 }
 
 def declare_dlx(channel):
+    """
+    Declare a dead-letter exchange on the given channel.
+
+    Args:
+        channel: The channel to declare the dead-letter exchange on.
+
+    Returns:
+        None
+    """
     channel.exchange_declare(QUEUE_ARGS['x-dead-letter-exchange'], 'direct')
