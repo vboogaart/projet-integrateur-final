@@ -164,3 +164,19 @@ def valid_format(object_list: list, schema: dict) -> bool:
     except Exception as error:
         print(error)
         return False
+
+def add_comment(file_id: str, comment: str, token: str) -> list:
+    try:
+        response = submit_gateway_request(f'{GATEWAY_URL}/reports/{file_id}/comments', 'post', token, [comment])
+        return response
+    except Exception as e:
+        print(e)
+        return None
+
+def delete_file(file_id: str, token: str) -> list:
+    try:
+        response = submit_gateway_request(f'{GATEWAY_URL}/files/{file_id}', 'delete', token)
+        return response
+    except Exception as e:
+        print(e)
+        return None
