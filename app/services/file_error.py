@@ -16,6 +16,16 @@ class FileError(Enum):
     UNKNOWN = 'UNKNOWN'
 
 def raise_file_error(file_id: str, error: FileError):
+    """
+    Raises a file error and saves the metadata to the write API.
+
+    Args:
+        file_id (str): The ID of the file.
+        error (FileError): The type of file error.
+
+    Returns:
+        requests.Response or None: The response from the write API if successful, None otherwise.
+    """
     try:
         return requests.post(f'{WRITE_API_URL}/save_metadata',
                              json={"status": error.value,

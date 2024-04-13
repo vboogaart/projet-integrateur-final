@@ -15,7 +15,7 @@ from file_status import FileProcessStatus
 from file_error import FileError
 
 LOGGER = setup_logger(name=__name__)
-TWO_HUNDRED_KB = 200000
+MAX_FILE_SIZE = 200000
 
 
 def convert_file(file_bytes: bytes, extension: str, file_id: str) -> dict:
@@ -71,7 +71,7 @@ def convert_docx(path: str, file_id: str) -> dict:
         if not text:
             data_id = save_data("", file_id)
             return {"error": FileError.EMPTY_FILE}
-        if sys.getsizeof(text) > TWO_HUNDRED_KB:
+        if sys.getsizeof(text) > MAX_FILE_SIZE:
             data_id = save_data("TOO_MUCH_TEXT", file_id)
             return {"error": FileError.BIG_FILE}
 
@@ -106,7 +106,7 @@ def convert_pdf(path: str, file_id: str) -> dict:
         if not text or len(text) < 5:
             data_id = save_data("", file_id)
             return {"error": FileError.EMPTY_FILE}
-        if sys.getsizeof(text) > TWO_HUNDRED_KB:
+        if sys.getsizeof(text) > MAX_FILE_SIZE:
             data_id = save_data("TOO_MUCH_TEXT", file_id)
             return {"error": FileError.BIG_FILE}
 
@@ -140,7 +140,7 @@ def convert_json(path: str, file_id: str) -> dict:
     if not text:
         data_id = save_data("", file_id)
         return {"error": FileError.EMPTY_FILE}
-    if sys.getsizeof(text) > TWO_HUNDRED_KB:
+    if sys.getsizeof(text) > MAX_FILE_SIZE:
         data_id = save_data("TOO_MUCH_TEXT", file_id)
         return {"error": FileError.BIG_FILE}
 

@@ -8,6 +8,14 @@ class Role(IntEnum):
     BRAININNOV = 2
 
 class User:
+    """
+    Represents a user in the system.
+
+    Attributes:
+        name (str): The name of the user.
+        access_level (Role): The role or access level of the user.
+    """
+
     def __init__(self, name: str, role: Role):
         self.name = name
         self.access_level = role
@@ -34,6 +42,25 @@ class User:
         return self.access_level >= access_level
 
 def check_access(access_level):
+    """
+    Decorator function that checks if the current user has the specified access level.
+
+    Args:
+        access_level (str): The access level required for the decorated function.
+
+    Returns:
+        function: The decorated function.
+
+    Raises:
+        None
+
+    Examples:
+        @check_access('admin')
+        def admin_only_function():
+            # Function code here
+            pass
+
+    """
     def decorator(f):
         @wraps(f)
         def decorated_function(*args, **kwargs):
