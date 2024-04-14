@@ -149,7 +149,7 @@ class DriveDownloaderConstants:
         Filename.TRANSLATE: '1r1viPJ-1Ucb8CgPLtuLTCuJCOl4kC3oF',
         Filename.LANGUAGE_IDENTIFIER: '1z95x_filSfHVvTMi7vv6jF76AETQFvb7',
         Filename.BIOBERT_INITIAL: '1FtIrXaysiRu4jH6doqqk8z093GFrazE0',
-        Filename.BIOBERT_LATEST: '12nYb6tyWRsDPOfEUl_QTrZYprO6oM2TM',
+        Filename.BIOBERT_LATEST: '1Va_yMEpex1VeNQSzvqiEYuX8fZC5t_-O',
     }
     PARENT_DIRECTORY_NAME: str = 'data'
     UPSERT_FOLDER_PARENT_DIRECTORY: str = os.path.join('..', PARENT_DIRECTORY_NAME, '')
