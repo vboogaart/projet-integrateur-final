@@ -47,7 +47,8 @@ Copier et renommer le ficher .env.template à .env
 cd ../../app
 cp .env.template .env
 ```
-Remplir les variables d'environnements dans le fichier .env. \
+Ouvrir le fichier .env et remplacer les variables d'environnements. Si elles ne sont pas remplacées, le système est prône à une faille de sécurité. \
+
 Vous pouvez utiliser cette commande pour générer un string aléatoire de 64 caractères pour le SECRET_KEY
 ```bash
 openssl rand -base64 64 | tr -d '\n'
