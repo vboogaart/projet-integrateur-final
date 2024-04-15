@@ -127,7 +127,6 @@ def get_report_info(file_id):
     """
     LOGGER.info(f'Get report info for id {file_id}')
     response = requests.get(f'http://{REPORT_API_URL}/reports/info/{file_id}')
-    LOGGER.info(f'Report info: {response.content}')
     if response.status_code == 200:
         return response.content, response.status_code
     else:
@@ -294,7 +293,6 @@ def get_files_metadata():
         A JSON response containing the metadata of all files.
     """
     req = requests.get(f'http://{READ_API_URL}/get_metadata')
-    LOGGER.info(f'Get all files metadata {req.content}')
     return jsonify(req.json()), req.status_code
 
 @app.route('/files/<file_id>', methods=['DELETE'])  # Module: WRITE API

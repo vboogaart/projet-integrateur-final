@@ -83,32 +83,7 @@ def save_report_request() -> None:
 
     """
     incoming_request_data = request.args
-    # TODO remove dead code
-    # if not authenticate(incoming_request_data):
-    #     abort(401, description={"error": "Authentication failed", "message": "Authentification failed"})
-
     LOGGER.info('Processing request to save report')
-    result = get_report_wrapper(incoming_request_data)
-
-    if result[0] > 300:
-        abort(result[0], description={"error": "operation failed", "message": result[1]})
-    return jsonify(list(result[1]))
-
-@app.route("/authenticate", methods=["GET"])
-def authentification_request() -> None:
-    """
-    Flask route for authentification.
-
-    Configuration:
-        route: /authenticate
-        supported HTTP methods: GET
-    Returns:
-        HTTP: A HTTP Response with the HTTP code and a descriptive message
-
-    """
-    incoming_request_data = request.args
-
-    LOGGER.info('Processing request to authenticate')
     result = get_report_wrapper(incoming_request_data)
 
     if result[0] > 300:

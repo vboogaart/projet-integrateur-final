@@ -4,7 +4,6 @@ import report_generator as ReportGenerator
 import requests
 import zipfile
 from flask import Flask, send_file
-from flask_cors import cross_origin
 from logger import setup_logger
 
 READ_API_URL = 'database_read_api:9093'
@@ -13,7 +12,6 @@ app = Flask(__name__)
 LOGGER = setup_logger(name=__name__)
 
 @app.route('/reports/<file_id>', methods=['GET'])
-@cross_origin()
 def get_report(file_id):
     """
     Retrieves a report with the given file ID.
@@ -31,7 +29,6 @@ def get_report(file_id):
     return send_file('report.pdf', mimetype='application/pdf')
 
 @app.route('/reports/info/<file_id>', methods=['GET'])
-@cross_origin()
 def get_report_infos(file_id):
     """
     Retrieves report information for a given file ID.
@@ -52,7 +49,6 @@ def get_report_infos(file_id):
     return data
 
 @app.route('/reports', methods=['GET'])
-@cross_origin()
 def get_reports():
     """
     Retrieves all reports and generates a zip file containing PDF reports.
