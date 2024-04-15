@@ -84,7 +84,6 @@ def save_translation(doc_id: str, translation: str, chunk_language_scores: list[
 
     Args:
         doc_id (str): The ID of the document.
-        text (str): The original text.
         translation (str): The translated text.
         chunk_language_scores (list[dict]): The list of chunk language scores.
     """
@@ -99,11 +98,11 @@ def save_translation(doc_id: str, translation: str, chunk_language_scores: list[
 
 def send_to_inference_queue(channel, message: dict, tag):
     """
-    Send data to the translation queue.
+    Sends a message to the inference queue.
 
-    Parameters:
-        channel: The channel to use for sending the data.
-        data (str): The data to send.
+    Args:
+        channel: The channel to use for publishing the message.
+        message (dict): The message to be sent, in dictionary format.
         tag: The tag associated with the message.
 
     Returns:
@@ -124,12 +123,13 @@ def send_to_inference_queue(channel, message: dict, tag):
 
 def get_text(data_id: str):
     """
-    Fetches data from the read API.
+    Retrieves the text associated with the given data ID.
 
     Args:
-        filename (str): The name of the file to be fetched.
+        data_id (str): The ID of the data to retrieve.
+
     Returns:
-        str: The fetched data.
+        str or None: The text associated with the data ID, or None if an error occurred.
     """
     try:
         response = requests.get(READ_API_URL, params={'id': data_id})
@@ -142,14 +142,17 @@ def get_text(data_id: str):
 
 def handle_message(ch, method, properties, body, translation_handler: TranslationHandler):
     """
-    Handles a message received from the RabbitMQ queue.
+    Handles the received message for translation.
 
     Args:
-        ch: The RabbitMQ channel.
-        method: The RabbitMQ method containing delivery tag information.
-        properties: The RabbitMQ message properties.
+        ch: The channel object.
+        method: The method object.
+        properties: The properties object.
         body: The message body.
-        batcher (MessageBatcher): The message batcher object.
+        translation_handler: The TranslationHandler object.
+
+    Returns:
+        None
     """
     decoded = body.decode()
     LOGGER.info(f"Received message #{method.delivery_tag} {decoded}")

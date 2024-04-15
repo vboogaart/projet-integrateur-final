@@ -26,6 +26,16 @@ class TranslationHandler:
         )
 
     def translate(self, text, file_id: str):
+        """
+        Translates the given text using the specified file ID.
+
+        Args:
+            text (str): The text to be translated.
+            file_id (str): The ID of the file being translated.
+
+        Returns:
+            tuple: A tuple containing the translated text and the language scores of the text chunks.
+        """
         update_status(file_id, FileProcessStatus.TRANSLATION)
         chunks = self._split_text(text)
 
@@ -43,6 +53,17 @@ class TranslationHandler:
         return translation, chunk_lang_scores
 
     def _split_text(self, text: str, text_size=DEFAULT_CHUNK_SIZE) -> list[str]:
+        """
+        Splits the given text into chunks of a specified size.
+
+        Args:
+            text (str): The text to be split.
+            text_size (int, optional): The size of each chunk. Defaults to DEFAULT_CHUNK_SIZE.
+
+        Returns:
+            list[str]: A list of text chunks.
+
+        """
         words = text.split(" ")
         chunks = []
         chunk = []
@@ -63,18 +84,49 @@ class TranslationHandler:
         return chunks
 
     def _are_chunk_languages_valid(self, chunk_languages_scores: list[dict]):
+        """
+        Check if the languages in the given list of chunk languages scores are valid.
+
+        Args:
+            chunk_languages_scores (list[dict]): A list of dictionaries representing
+                the scores of different languages for each chunk.
+
+        Returns:
+            bool: True if all the languages are valid, False otherwise.
+        """
         for chunk in chunk_languages_scores:
             if chunk["language"]["label"] == Language.OTHER.value:
                 return False
         return True
 
     def _detect_text_language(self, chunks: list[str]) -> list[dict]:
+        """
+        Detects the language of each text chunk in the given list.
+
+        Args:
+            chunks (list[str]): A list of text chunks.
+
+        Returns:
+            list[dict]: A list of dictionaries containing the text chunk and its detected language.
+        """
         return [
             {"text": chunk, "language": self._detect_language(chunk)}
             for chunk in chunks
         ]
 
     def _detect_language(self, text: str) -> dict[str, str]:
+        """
+        Detects the language of the given text.
+
+        Args:
+            text (str): The text to detect the language of.
+
+        Returns:
+            dict[str, str]: A dictionary containing the detected language label and score.
+                The dictionary has the following keys:
+                - 'label': The language label.
+                - 'score': The confidence score of the detected language.
+        """
         cleaned_text = text.replace("\n", " ")
         [(label)], (prob) = self.language_detector.predict(cleaned_text)
 
@@ -83,6 +135,16 @@ class TranslationHandler:
         return {"label": language, "score": prob[0].item()}
 
     def _translate_chunks(self, chunk_language_scores: dict, file_id: str) -> list[str]:
+        """
+        Translates the chunks of text in the given language scores dictionary.
+
+        Args:
+            chunk_language_scores (dict): A dictionary containing the language scores for each chunk.
+            file_id (str): The ID of the file.
+
+        Returns:
+            list[str]: A list of translated chunks.
+        """
         chunk_idx_to_translate = [
             idx
             for idx, chunk in enumerate(chunk_language_scores)
@@ -100,4 +162,14 @@ class TranslationHandler:
         return translated_chunks
 
     def _merge_translated_chunks(self, translated_chunks: list[str]) -> str:
+        """
+        Merge a list of translated chunks into a single string.
+
+        Args:
+            translated_chunks (list[str]): A list of translated chunks.
+
+        Returns:
+            str: The merged string.
+
+        """
         return " ".join(translated_chunks)
