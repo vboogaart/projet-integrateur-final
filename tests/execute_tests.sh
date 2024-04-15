@@ -7,7 +7,7 @@ cd ../app
 (sh ../tests/launch_backend.sh) &
 sleep 60
 cd ../tests
-# pytest  ./integration_tests
+pytest  ./integration_tests
 pytest  ./data_integrity_tests
 pkill -P $$
 cd ../app
