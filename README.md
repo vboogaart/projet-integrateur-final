@@ -36,18 +36,18 @@ python drive_downloader.py
 
 Sélectionner l'option 2 (Download Weights)\
 Après le téléchargement selectionner q pour quitter.\
-Ensuite placer les modèles à leur emplacements
+Ensuite, placer les modèles à leur emplacements en exécutant la commande: 
 ```bash
 bash mv_model_weights.sh
 ```
 
-2. Configurer les variables d'environnements.
-Copier et renommer le ficher .env.template à .env
+2. Configurer les variables d'environnements.\
+Copier et renommer le ficher .env.template à .env en exécutant les 2 commandes:
 ```bash
 cd ../../app
 cp .env.template .env
 ```
-Ouvrir le fichier .env et remplacer les variables d'environnements. Si elles ne sont pas remplacées, le système est prône à une faille de sécurité. \
+Ouvrir le fichier .env et remplacer les variables d'environnements. Si elles ne sont pas remplacées, le système est prône à une faille de sécurité.
 
 Vous pouvez utiliser cette commande pour générer un string aléatoire de 64 caractères pour le SECRET_KEY
 ```bash
@@ -98,10 +98,13 @@ Note: Si vous avez de la difficulté à partir le serveur, réduire les ressourc
 Pour instancier les conteneurs, exécuter dans le dossier *app/* la commande :
 
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
-
-    *À noter que la première fois que les images sont construites et les dépendances installées, cela prend environ 10 minutes. La fois d'après, le temps nécessaire sera de 1 minute.*
+Sur **Linux**, exécuter la command suivante:
+```bash
+sudo docker compose up --build
+```
+*À noter que la première fois que les images sont construites et les dépendances installées, cela prend environ 10 minutes. La fois d'après, le temps nécessaire sera de 1 minute.*
 
 Le backend est accessible à l'adresse http://localhost:80/
 
@@ -119,6 +122,8 @@ Pour la connexion vous pouvez utiliser cet utilisateur:
 > Nom d'utilisateur: brainInnov \
 > Mot de passe: test
 
+Les autres informations de connexions possibles peuvent être trouvées dans *app/services/authentication/mongo-auth-init.js*
+
 6. Suppression des données (hard reset)
 
 Vous pouvez faire cette commande pour détruire les volumes docker.\
@@ -126,7 +131,10 @@ Vous pouvez faire cette commande pour détruire les volumes docker.\
 ```bash
 docker compose down -v
 ```
-
+Sur **Linux**, exécuter la command suivante:
+```bash
+sudo docker compose down -v
+```
 #### Utilisation de l'API
 1. Pour envoyer une requête à l'API, l'utilisateur doit s'être préalablement authentifié en envoyant une requête à 
     [POST] http://localhost:80/login 
