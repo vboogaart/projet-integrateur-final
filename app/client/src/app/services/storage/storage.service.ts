@@ -29,15 +29,6 @@ export class StorageService {
     const request = this.http.get<FileMetadata[]>(`${STORAGE_URL}/files`);
     return request;
   }
-
-  /**
-   * Retrieves one file metadata.
-   * @returns An observable that emits the retrieved files.
-   */
-  public getFileMetadata(): Observable<FileMetadata[]> {
-    const request = this.http.get<FileMetadata[]>(`${STORAGE_URL}/files`);
-    return request;
-  }
     
   public convertMetadataToFile(metadata: FileMetadata): FileData {
     return {

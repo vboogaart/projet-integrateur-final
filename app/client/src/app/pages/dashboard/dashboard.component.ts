@@ -6,7 +6,7 @@ import { __Routes } from "@app/classes/routes";
 import { Observable, Subject, Subscription, map, startWith, take } from "rxjs";
 import { Language } from "@app/classes/language";
 import { FileErrorStatus, FileProcessStatus, FileStatus } from "@app/classes/file-status";
-import { FileData } from "@app/classes/file";
+import { FileData, FileMetadata } from "@app/classes/file";
 import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
 import { FormControl } from "@angular/forms";
 import { StorageService } from '@app/services/storage/storage.service';
@@ -109,6 +109,10 @@ export class DashboardComponent implements OnInit {
     this.typeWriterInterval = setInterval(typeWriter, speed);
   }
 
+  trackByFn(index: number, item: FileData) {
+    return item.id;
+  }
+
   getViewModel(): string {
     switch (this.authService.role) {
       case Role.BrainInnov:
@@ -140,7 +144,6 @@ export class DashboardComponent implements OnInit {
 
 
   clearSearch() {
-    this.search.reset();
     this.search.setValue('');
   }
 
@@ -185,7 +188,6 @@ export class DashboardComponent implements OnInit {
         this.refreshData();
       },
       error: (e) => {
-        console.log(e);
         this.snackbarService.error(`${this.translateService.instant("file.uploadFailed")}: ${e.error}`, 'Ok', 2500);
       },
     })
@@ -301,6 +303,10 @@ export class DashboardComponent implements OnInit {
     });
   }
 
+  canDelete(file: FileData) {
+    return this.statusService.isFinalReportDownloadAvailable(file) || file.status in FileErrorStatus;
+  }
+
   deleteFile(file: FileData) {
     this.dialog.open(ConfirmationDialogComponent, {
       disableClose: true,
@@ -329,7 +335,10 @@ export class DashboardComponent implements OnInit {
         for (let i = 0; i < this.FILES.length; i++) {
           this.statusService.updateStatus(this.FILES[i].id, this.FILES[i].status)
         }
-        this.search.setValue(''); // To trigger list refresh on first load
+
+        if (!this.search.value) {
+          this.search.setValue(''); // To trigger list refresh on first load
+        }
       },
       error: (e) => { console.error(e);},
     });
