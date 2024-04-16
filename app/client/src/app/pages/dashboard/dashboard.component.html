@@ -78,6 +78,9 @@
     </mat-card>
 
     <mat-grid-list cols="3" rowHeight="1.5:1" [@tileAnimation] *ngIf="isGridView">
+      <mat-card *ngIf="FILES.length === 0" class="no-data">
+        {{ 'table.noData' | translate }}
+      </mat-card>
       <mat-grid-tile *ngFor="let file of filteredFiles | async; let i = index; trackBy: trackByFn">
         <mat-card class="card">
           <div class="menu-wrapper">
@@ -182,6 +185,11 @@
 
     <section *ngIf="!isGridView" id="list-view">
       <table mat-table [dataSource]="filteredFiles" aria-describedby="tableDescription" [trackBy]="trackByFn" [@tileAnimation]>
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+            {{ 'table.noData' | translate }}
+          </td>
+        </tr>
 
         <ng-container matColumnDef="id">
           <th mat-header-cell *matHeaderCellDef> {{ 'file.number' | translate }} </th>
