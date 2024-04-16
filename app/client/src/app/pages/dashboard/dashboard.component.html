@@ -23,7 +23,7 @@
         <button mat-raised-button (click)="fileUpload.click()" style="background: rgba(255, 0, 0, 0.1); font-weight: bold; color: black;">
           <mat-icon>upload</mat-icon> {{ 'file.add' | translate }}
         </button>
-        <input type="file" class="file-input" [accept]="SUPPORTED_FILES" (change)="uploadFile($event)" #fileUpload />
+        <input type="file" class="file-input" [accept]="SUPPORTED_FILES" onclick="this.value = null" (change)="uploadFile($event)" #fileUpload />
 
       </div>
 
@@ -51,7 +51,7 @@
             <mat-icon>close</mat-icon>
           </button>
           <mat-autocomplete #auto="matAutocomplete" [displayWith]="displaySearch">
-            <mat-option class="search-option" *ngFor="let filteredFile of filteredFiles| async | slice:0:5; let i = index " [value]="filteredFile">
+            <mat-option class="search-option" *ngFor="let filteredFile of filteredFiles| async | slice:0:5; let i = index; trackBy: trackByFn" [value]="filteredFile">
               <span>
                 <mat-icon>arrow_forward</mat-icon>
                 {{ 'file.number' | translate }}{{ i.toString() }} 
@@ -78,7 +78,7 @@
     </mat-card>
 
     <mat-grid-list cols="3" rowHeight="1.5:1" [@tileAnimation] *ngIf="isGridView">
-      <mat-grid-tile *ngFor="let file of filteredFiles | async; let i = index">
+      <mat-grid-tile *ngFor="let file of filteredFiles | async; let i = index; trackBy: trackByFn">
         <mat-card class="card">
           <div class="menu-wrapper">
             <div></div>
@@ -113,7 +113,7 @@
             <div>
               <button 
                 mat-icon-button
-                *ngIf="isCommentAvailable(file)"
+                *ngIf="canDelete(file)"
                 matTooltip="{{ 'delete' | translate }}"
                 (click)="deleteFile(file)">
                 <mat-icon class="delete-icon">delete</mat-icon>
@@ -181,7 +181,7 @@
     </mat-grid-list>
 
     <section *ngIf="!isGridView" id="list-view">
-      <table mat-table [dataSource]="filteredFiles" aria-describedby="tableDescription" [@tileAnimation]>
+      <table mat-table [dataSource]="filteredFiles" aria-describedby="tableDescription" [trackBy]="trackByFn" [@tileAnimation]>
 
         <ng-container matColumnDef="id">
           <th mat-header-cell *matHeaderCellDef> {{ 'file.number' | translate }} </th>
@@ -267,7 +267,7 @@
               mat-icon-button
               matTooltip="{{ 'delete' | translate }}"
               (click)="deleteFile(file)">
-              <mat-icon class="delete-icon">delete</mat-icon>
+              <mat-icon [ngClass]="canDelete(file) ? 'delete-icon':'disabled'">delete</mat-icon>
             </button>
           </td>
         </ng-container>
