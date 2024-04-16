@@ -91,5 +91,8 @@
     "lungCancer": "Lung cancer",
     "other": "Other",
     "delete": "Delete",
-    "refresh": "Refresh"
+    "refresh": "Refresh",
+    "table": {
+        "noData": "No file found."
+    }
 }

@@ -93,5 +93,8 @@
     "lungCancer": "Cancer du poumon",
     "other": "Autre",
     "delete": "Supprimer",
-    "refresh": "Rafraîchir"
+    "refresh": "Rafraîchir",
+    "table": {
+        "noData": "Aucun fichier n'a été trouvé."
+    }
 }
